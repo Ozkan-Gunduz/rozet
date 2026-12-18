@@ -23,6 +23,7 @@
               <ul>
                 <li><a href="#overview" @click.prevent="scrollTo('overview')" :class="{ active: activeSection === 'overview' }">{{ $t('overview') }}</a></li>
                 <li><a href="#quickstart" @click.prevent="scrollTo('quickstart')" :class="{ active: activeSection === 'quickstart' }">{{ $t('quick_start') }}</a></li>
+                <li><a href="#short-urls" @click.prevent="scrollTo('short-urls')" :class="{ active: activeSection === 'short-urls' }">{{ $t('short_urls') }}</a></li>
               </ul>
             </div>
             <div class="nav-section">
@@ -64,13 +65,33 @@
             <h2>{{ $t('quick_start') }}</h2>
             <p>{{ $t('here_s_a_simple_example_to_get_started') }}</p>
             <div class="code-block">
-              <pre><code>https://rozet.dev/api/badges/generate?primaryLabel=%C3%87AY%20%C4%B0LE&secondaryLabel=DERLEND%C4%B0&primaryBGColor=%23E30A17&secondaryBGColor=%231F2937</code></pre>
+              <pre><code>https://rozet.dev/b/çay_ile/derlendi?c=e30a17,1f2937</code></pre>
             </div>
             <p>{{ $t('open_this_url_in_your_browser_to_see_a') }}</p>
             <p>{{ $t('use_it_in_markdown') }}</p>
             <div class="code-block">
-              <pre><code>![Rozet](https://rozet.dev/api/badges/generate?primaryLabel=%C3%A7ay%20ile&secondaryLabel=derlendi)</code></pre>
+              <pre><code>![Rozet](https://rozet.dev/b/%C3%A7ay_ile/derlendi)</code></pre>
             </div>
+          </section>
+
+          <!-- Short URLs -->
+          <section id="short-urls" class="doc-section">
+            <h2>{{ $t('short_urls') }}</h2>
+            <p>{{ $t('short_urls_intro') }}</p>
+            <div class="code-block">
+              <pre><code>https://rozet.dev/b/çay_ile/derlendi
+https://rozet.dev/b/mesai/dışında/yazıldı?c=e30a17,1f2937,2674a4
+https://rozet.dev/b/spring_boot/ile?i=spring&amp;lang=en</code></pre>
+            </div>
+            <ul>
+              <li>{{ $t('short_urls_segments') }}</li>
+              <li>{{ $t('short_urls_underscore') }}</li>
+              <li><code>c</code> {{ $t('short_urls_c') }}</li>
+              <li><code>t</code> {{ $t('short_urls_t') }}</li>
+              <li><code>i</code> {{ $t('short_urls_i') }}</li>
+              <li>{{ $t('short_urls_long_params') }}</li>
+            </ul>
+            <p><img :src="exampleBadges.short" :alt="$t('example_alt_short')" /></p>
           </section>
 
           <!-- Endpoint -->
@@ -845,6 +866,7 @@ const isMobile = computed(() => {
 
 // Example badge URLs
 const exampleBadges = {
+  short: '/b/%C3%A7ay_ile/derlendi?c=e30a17,1f2937',
   simple: '/api/badges/generate?primaryLabel=%C3%A7ay%20ile&secondaryLabel=derlendi',
   colors: '/api/badges/generate?primaryLabel=MADE&secondaryLabel=WITH&primaryBGColor=%23FF6B6B&primaryTextColor=%23FFFFFF&secondaryBGColor=%234ECDC4&secondaryTextColor=%23FFFFFF',
   threePanels: '/api/badges/generate?panels=3&primaryLabel=BUILT&secondaryLabel=WITH&tertiaryLabel=LOVE&primaryBGColor=%2331C4F3&secondaryBGColor=%23389AD5&tertiaryBGColor=%232674A4',
@@ -866,7 +888,7 @@ function scrollTo(sectionId: string) {
 
 // Track active section on scroll
 const handleScroll = () => {
-  const sections = ['overview', 'quickstart', 'endpoint', 'parameters', 'response', 'examples', 'styling', 'errors'];
+  const sections = ['overview', 'quickstart', 'short-urls', 'endpoint', 'parameters', 'response', 'examples', 'styling', 'errors'];
   
   for (const sectionId of sections) {
     const element = document.getElementById(sectionId);

@@ -596,6 +596,7 @@ import TextStyler from '~/components/TextStyler.vue';
 import IconPicker from '~/components/IconPicker.vue';
 import { transformBadgeText, parseBadgeLang, DEFAULT_BADGE_LANG } from '#shared/utils/badgeText';
 import type { BadgeLang } from '#shared/utils/badgeText';
+import { buildShortBadgePath } from '#shared/utils/shortBadgeUrl';
 
 const svgRef = ref<SVGElement | null>(null);
 const primaryTextRef = ref<SVGTextElement | null>(null);
@@ -812,7 +813,7 @@ const badgeWidth = computed(() => {
     return primaryWidth.value + secondaryWidth.value;
 });
 
-const apiUrl = computed(() => {
+const badgeParams = computed(() => {
     const params = new URLSearchParams();
     params.append('panels', panels.value.toString());
     params.append('lang', badgeLang.value);
@@ -979,8 +980,19 @@ const apiUrl = computed(() => {
         }
     }
     
-    return `${typeof window !== 'undefined' ? window.location.origin : ''}/api/badges/generate?${params.toString()}`;
+    return params;
 });
+const siteOrigin = () => (typeof window !== 'undefined' ? window.location.origin : '');
+
+// Long form, kept for the share link and as a fallback
+const longApiUrl = computed(() => `${siteOrigin()}/api/badges/generate?${badgeParams.value.toString()}`);
+
+// Short form (/b/çay_ile/derlendi?c=...) whenever the labels allow it
+const apiUrl = computed(() => {
+    const shortPath = buildShortBadgePath(Object.fromEntries(badgeParams.value.entries()));
+    return shortPath ? `${siteOrigin()}${shortPath}` : longApiUrl.value;
+});
+
 
 function getTransformedText(text: string, transform: string): string {
     return transformBadgeText(text, transform, badgeLang.value);
