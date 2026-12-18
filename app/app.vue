@@ -22,8 +22,6 @@ const show = ref(false);
         <NuxtRouteAnnouncer />
         <NuxtPage />
 
-        <FeedbackChatBubble />
-
         <CookieNotice />
 
         <Skew :show />

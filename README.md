@@ -1,3 +1,20 @@
+# For the Badge — Türkiye fork'u
+
+Bu fork, kapanan [For the Badge](https://github.com/forthebadge/for-the-badge) projesinin sadeleştirilmiş ve Türkçeye uyarlanmış sürümüdür.
+
+- **Sadece badge:** hesaplar, PIN, ödeme (Stripe), admin paneli, ödüller, geri bildirim, arka plan silme ve PDF/OCR araçları kaldırıldı. Veritabanı (D1) ve KV gerekmez, gizli anahtar (secret) yoktur.
+- **Türkçe büyük/küçük harf:** `lang` parametresi eklendi (varsayılan `tr`). `çay ile` → `ÇAY İLE`; İngilizce metinler için `lang=en`.
+- **Güvenlik:** SVG çıktısındaki etiket ve öznitelik değerleri artık escape ediliyor.
+
+```
+/api/badges/generate?primaryLabel=çay ile&secondaryLabel=derlendi
+/api/badges/generate?primaryLabel=made with&secondaryLabel=linux&lang=en
+```
+
+Orijinal README aşağıdadır.
+
+---
+
 # For the Badge
 
 ![Made with Crayons](https://raw.githubusercontent.com/andrewsbarbaro/for-the-badge/c15587825428d29ab32fd367de2c0a61833ba18f/public/badges/made-with-crayons.svg)

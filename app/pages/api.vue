@@ -138,6 +138,12 @@
                     <td>Number of panels: 2 or 3</td>
                   </tr>
                   <tr>
+                    <td><code>lang</code></td>
+                    <td>string</td>
+                    <td>tr</td>
+                    <td>Casing rules for text transforms: <code>tr</code> (i → İ, ı → I) or <code>en</code> (i → I)</td>
+                  </tr>
+                  <tr>
                     <td><code>primaryBGColor</code></td>
                     <td>hex color</td>
                     <td>#31C4F3</td>

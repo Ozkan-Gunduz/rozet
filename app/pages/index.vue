@@ -226,7 +226,7 @@
                         <ul class="features-list">
                             <li>Real-time preview</li>
                             <li>Interactive controls</li>
-                            <li>Save to your account</li>
+                            <li>Download SVG or copy Markdown</li>
                             <li>Icon library included</li>
                         </ul>
                         <NuxtLink to="/generator" class="method-btn">
@@ -440,11 +440,6 @@ const featuredBadges = ref<Badge[]>([
     { name: "Uses HTML", path: "/featured/featured-uses-html.svg" },
 ]);
 
-// Redirect to account generation page if referrer query parameter is present
-if (route.query.referrer)
-{
-    navigateTo(`/account?referrer=${route.query.referrer}`);
-}
 
 function downloadBadge(badge : Badge)
 {

@@ -12,7 +12,8 @@ export default defineConfig({
         alias: {
             "~": path.resolve(__dirname),
             "#app": path.resolve(__dirname, "app"),
-            "#server": path.resolve(__dirname, "server")
+            "#server": path.resolve(__dirname, "server"),
+            "#shared": path.resolve(__dirname, "shared")
         }
     }
 });

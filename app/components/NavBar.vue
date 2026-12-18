@@ -13,155 +13,22 @@
                 class="nav-links"
                 :class="{ active: mobileMenuOpen }"
             >
-                <!-- Unauthenticated users -->
-                <template v-if="!isLoggedIn">
-                    <NuxtLink to="/awards" class="nav-link awards-link">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M20.2,2H19.5H18C17.1,2 16,3 16,4H8C8,3 6.9,2 6,2H4.5H3.8H2V11C2,12 3,13 4,13H6.2C6.6,15 7.9,16.7 11,17V19.1C8.8,19.3 8,20.4 8,21.7V22H16V21.7C16,20.4 15.2,19.3 13,19.1V17C16.1,16.7 17.4,15 17.8,13H20C21,13 22,12 22,11V2H20.2M4,11V4H6V6V11C5.1,11 4.3,11 4,11M20,11C19.7,11 18.9,11 18,11V6V4H20V11Z" />
-                        </svg>
-                        <span class="awards-text">
-                            <span class="awards-title">Developer Awards</span>
-                            <span class="awards-sub-badge">2026 Winners</span>
-                        </span>
-                    </NuxtLink>
-                    <NuxtLink
-                        to="/"
-                        class="nav-link"
-                    >Home</NuxtLink>
-                    <NuxtLink
-                        to="/generator"
-                        class="nav-link"
-                    >Generator</NuxtLink>
-                    <NuxtLink
-                        to="/badges"
-                        class="nav-link"
-                    >View All Badges</NuxtLink>
-                    <NuxtLink
-                        to="/remove-background"
-                        class="nav-link removebg-link"
-                    >Remove BG<span class="nav-new-badge">New</span></NuxtLink>
-                    <NuxtLink
-                        to="/api"
-                        class="nav-link"
-                    >API</NuxtLink>
-                    <NuxtLink
-                        to="/login"
-                        class="nav-link"
-                    >Sign In</NuxtLink>
-                    <NuxtLink
-                        to="/account"
-                        class="nav-cta-plain"
-                    >
-                        Get Account
-                    </NuxtLink>
-                </template>
-
-                <!-- Authenticated users -->
-                <template v-else>
-                    <NuxtLink to="/awards" class="nav-link awards-link">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M20.2,2H19.5H18C17.1,2 16,3 16,4H8C8,3 6.9,2 6,2H4.5H3.8H2V11C2,12 3,13 4,13H6.2C6.6,15 7.9,16.7 11,17V19.1C8.8,19.3 8,20.4 8,21.7V22H16V21.7C16,20.4 15.2,19.3 13,19.1V17C16.1,16.7 17.4,15 17.8,13H20C21,13 22,12 22,11V2H20.2M4,11V4H6V6V11C5.1,11 4.3,11 4,11M20,11C19.7,11 18.9,11 18,11V6V4H20V11Z" />
-                        </svg>
-                        <span class="awards-text">
-                            <span class="awards-title">Developer Awards</span>
-                            <span class="awards-sub-badge">2026 Winners</span>
-                        </span>
-                    </NuxtLink>
-                    <NuxtLink
-                        to="/generator"
-                        class="nav-link"
-                    >
-                        Generator
-                    </NuxtLink>
-                    <NuxtLink
-                        to="/my-badges"
-                        class="nav-link"
-                    >
-                        My Badges
-                    </NuxtLink>
-                    <NuxtLink
-                        to="/badges"
-                        class="nav-link"
-                    >
-                        View All Badges
-                    </NuxtLink>
-                    <NuxtLink
-                        to="/remove-background"
-                        class="nav-link removebg-link"
-                    >
-                        Remove BG<span class="nav-new-badge">New</span>
-                    </NuxtLink>
-                    <NuxtLink
-                        to="/api"
-                        class="nav-link"
-                    >
-                        API
-                    </NuxtLink>
-                    <div class="nav-user-info">
-                        <div class="nav-dropdown">
-                            <button class="nav-user-btn" @click="showUserMenu = !showUserMenu">
-                                <svg
-                                    width="16"
-                                    height="16"
-                                    viewBox="0 0 24 24"
-                                    fill="currentColor"
-                                >
-                                    <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M7.07,18.28C7.5,17.38 10.12,16.5 12,16.5C13.88,16.5 16.5,17.38 16.93,18.28C15.57,19.36 13.86,20 12,20C10.14,20 8.43,19.36 7.07,18.28M18.36,16.83C16.93,15.09 13.46,14.5 12,14.5C10.54,14.5 7.07,15.09 5.64,16.83C4.62,15.5 4,13.82 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,13.82 19.38,15.5 18.36,16.83M12,6C10.06,6 8.5,7.56 8.5,9.5C8.5,11.44 10.06,13 12,13C13.94,13 15.5,11.44 15.5,9.5C15.5,7.56 13.94,6 12,6Z" />
-                                </svg>
-                                <svg
-                                    width="12"
-                                    height="12"
-                                    viewBox="0 0 24 24"
-                                    fill="currentColor"
-                                    style="margin-left: 0.25rem;"
-                                >
-                                    <path d="M7,10L12,15L17,10H7Z" />
-                                </svg>
-                            </button>
-                            <div class="nav-dropdown-menu" :class="{ active: showUserMenu }">
-                                <NuxtLink :to="`/account/${userAccountId}`" class="nav-dropdown-item" @click="showUserMenu = false">
-                                    <svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="currentColor"
-                                    >
-                                        <path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z" />
-                                    </svg>
-                                    Manage Account
-                                </NuxtLink>
-                                <NuxtLink
-                                    v-if="isUserAdmin"
-                                    to="/admin"
-                                    class="nav-dropdown-item admin-portal-link"
-                                    @click="showUserMenu = false"
-                                >
-                                    <svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="currentColor"
-                                    >
-                                        <path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,7C13.4,7 14.8,8.6 14.8,10V11.5C15.4,11.9 16,12.4 16,13V16C16,17.1 15.1,18 14,18H10C8.9,18 8,17.1 8,16V13C8,12.4 8.6,11.9 9.2,11.5V10C9.2,8.6 10.6,7 12,7M12,8.2C11.2,8.2 10.5,8.7 10.5,9.5V11.5H13.5V9.5C13.5,8.7 12.8,8.2 12,8.2Z" />
-                                    </svg>
-                                    Admin Portal
-                                </NuxtLink>
-                                <div v-if="isUserAdmin" class="nav-dropdown-divider" />
-                                <button class="nav-dropdown-item" @click="handleSignOut">
-                                    <svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="currentColor"
-                                    >
-                                        <path d="M16,17V14H9V10H16V7L21,12L16,17M14,2A2,2 0 0,1 16,4V6H14V4H5V20H14V18H16V20A2,2 0 0,1 14,22H5A2,2 0 0,1 3,20V4A2,2 0 0,1 5,2H14Z" />
-                                    </svg>
-                                    Sign Out
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </template>
+                <NuxtLink
+                    to="/"
+                    class="nav-link"
+                >Home</NuxtLink>
+                <NuxtLink
+                    to="/generator"
+                    class="nav-link"
+                >Generator</NuxtLink>
+                <NuxtLink
+                    to="/badges"
+                    class="nav-link"
+                >View All Badges</NuxtLink>
+                <NuxtLink
+                    to="/api"
+                    class="nav-link"
+                >API</NuxtLink>
             </div>
 
             <button
@@ -178,7 +45,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from "vue";
+import { ref } from "vue";
 import { isMobileDevice as checkMobile } from '~/utils/deviceDetection';
 
 // Mobile detection - check at script level to prevent flash
@@ -190,45 +57,6 @@ if (import.meta.client) {
 
 // Mobile menu state
 const mobileMenuOpen = ref(false);
-const showUserMenu = ref(false);
-
-// Auth composables
-const {
-    isAuthenticated: isLoggedIn,
-    isAdmin: isUserAdmin,
-    accountId: userAccountId,
-    credits,
-    logout,
-} = useAuth();
-
-// Format credits for display
-const userCredits = computed(() =>
-{
-    // Display whole number of credits
-    return Math.floor(credits.value);
-});
-
-// Sign out handler
-const handleSignOut = async () =>
-{
-    showUserMenu.value = false;
-    await logout();
-};
-
-// Close dropdown when clicking outside
-if (import.meta.client)
-{
-    onMounted(() =>
-    {
-        document.addEventListener("click", (e) =>
-        {
-            if (!e.target.closest(".nav-dropdown"))
-            {
-                showUserMenu.value = false;
-            }
-        });
-    });
-}
 </script>
 
 <style scoped>

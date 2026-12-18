@@ -12,18 +12,6 @@
 
         <div class="hero-container">
             <div class="hero-content">
-                <!-- New Feature Spotlight: AI Background Remover -->
-                <NuxtLink to="/remove-background" class="launch-card launch-card-removebg">
-                    <div class="launch-badge launch-badge-removebg">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M9.64,7.64C10.45,6.84 11.6,6.5 12.66,6.73C14.5,7.13 15.7,8.88 15.41,10.74C15.24,11.8 14.68,12.71 13.87,13.32L21.41,20.86L20,22.27L12.45,14.73C11.65,15.07 10.76,15.16 9.88,14.96L7.5,17.36C6.9,17.96 5.96,17.96 5.36,17.36C4.76,16.76 4.76,15.82 5.36,15.22L7.73,12.85C7.08,11.35 7.32,9.63 8.5,8.5L10.5,10.5L12.5,8.5L11,7L9.64,7.64M12,8.5A1.5,1.5 0 0,0 10.5,10A1.5,1.5 0 0,0 12,11.5A1.5,1.5 0 0,0 13.5,10A1.5,1.5 0 0,0 12,8.5M19.5,2C20.05,2 20.5,2.45 20.5,3V5.5L18,8L16,6V4.5C16,3.12 17.12,2 18.5,2H19.5Z"/>
-                    </svg>
-                        <span>New: BG Remover</span>
-                    </div>
-                    <div class="launch-content">
-                        <p>remove.bg is shutting down — remove image backgrounds free, right here.</p>
-                    </div>
-                </NuxtLink>
                 
                 <h1 class="hero-title">
                     <span class="title-line-1">Badges for badges sake.</span>
