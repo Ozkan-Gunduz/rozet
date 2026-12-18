@@ -106,10 +106,10 @@
                         </svg>
                     </div>
                     <h2 class="opensource-title">
-                        Açık Kaynak, Topluluk Eliyle
+                        {{ $t('open_source_and_community_driven') }}
                     </h2>
                     <p class="opensource-description">
-                        Rozet açık kaynak. Kod katkısıyla, hata bildirerek ya da yeni rozet fikri önererek projeyi birlikte geliştirelim.
+                        {{ $t('rozet_is_open_source_help_improve_it_by') }}
                     </p>
                     <div class="opensource-actions">
                         <a
@@ -126,7 +126,7 @@
                             >
                                 <path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z" />
                             </svg>
-                            GitHub'da İncele
+                            {{ $t('view_on_github') }}
                         </a>
                         <a
                             href="https://github.com/Ozkan-Gunduz/rozet/issues/new/choose"
@@ -142,7 +142,7 @@
                             >
                                 <path d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M11,7V13H13V7H11M11,15V17H13V15H11Z" />
                             </svg>
-                            Issue Aç
+                            {{ $t('open_an_issue') }}
                         </a>
                     </div>
                 </div>
@@ -164,8 +164,8 @@
                                 <path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z" />
                             </svg>
                         </div>
-                        <h3>Tasarla</h3>
-                        <p>Koleksiyondan seç ya da kendi rozetini tasarla</p>
+                        <h3>{{ $t('design') }}</h3>
+                        <p>{{ $t('choose_from_our_collection_or_create') }}</p>
                     </div>
                     <div class="process-step">
                         <div class="step-icon">
@@ -178,8 +178,8 @@
                                 <path d="M17.45,15.18L22,7.31V19L22,21H2V3H4V15.54L9.5,6L16,9.78L20.24,2.45L21.97,3.45L16.74,12.5L10.23,8.75L4.31,19H6.57L10.96,11.44L17.45,15.18Z" />
                             </svg>
                         </div>
-                        <h3>Özelleştir</h3>
-                        <p>Renkleri, metni ve stili projene göre ayarla</p>
+                        <h3>{{ $t('customize') }}</h3>
+                        <p>{{ $t('adjust_colors_text_and_styling_to_match') }}</p>
                     </div>
                     <div class="process-step">
                         <div class="step-icon">
@@ -192,8 +192,8 @@
                                 <path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z" />
                             </svg>
                         </div>
-                        <h3>Kullan</h3>
-                        <p>SVG olarak indir ya da Markdown'ı kopyalayıp README'ne yapıştır</p>
+                        <h3>{{ $t('use') }}</h3>
+                        <p>{{ $t('download_as_svg_or_copy_markdown_for') }}</p>
                     </div>
                 </div>
             </div>
@@ -203,10 +203,10 @@
         <section class="methods-section">
             <div class="section-container">
                 <h2 class="section-title">
-                    Rozet Üretmenin İki Yolu
+                    {{ $t('two_ways_to_generate_badges') }}
                 </h2>
                 <p class="section-subtitle">
-                    Sana hangisi uyuyorsa
+                    {{ $t('choose_what_works_best_for_you') }}
                 </p>
                 <div class="methods-grid">
                     <!-- Visual Generator -->
@@ -221,16 +221,16 @@
                                 <path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13M19,3H5A2,2 0 0,0 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3Z" />
                             </svg>
                         </div>
-                        <h3>Görsel Oluşturucu</h3>
-                        <p>Etkileşimli tasarımcıyla rozetini görerek oluştur. Tek seferlik tasarımlar ve denemeler için ideal.</p>
+                        <h3>{{ $t('visual_generator') }}</h3>
+                        <p>{{ $t('use_our_interactive_designer_to_create') }}</p>
                         <ul class="features-list">
-                            <li>Anlık önizleme</li>
-                            <li>Etkileşimli ayarlar</li>
-                            <li>SVG indir ya da Markdown kopyala</li>
-                            <li>Hazır ikon kütüphanesi</li>
+                            <li>{{ $t('real_time_preview') }}</li>
+                            <li>{{ $t('interactive_controls') }}</li>
+                            <li>{{ $t('download_svg_or_copy_markdown') }}</li>
+                            <li>{{ $t('icon_library_included') }}</li>
                         </ul>
-                        <NuxtLink to="/generator" class="method-btn">
-                            Tasarımcıyı Aç
+                        <NuxtLinkLocale to="/generator" class="method-btn">
+                            {{ $t('launch_designer') }}
                             <svg
                                 width="20"
                                 height="20"
@@ -239,7 +239,7 @@
                             >
                                 <path d="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z" />
                             </svg>
-                        </NuxtLink>
+                        </NuxtLinkLocale>
                     </div>
                     <!-- REST API -->
                     <div class="method-card">
@@ -253,16 +253,16 @@
                                 <path d="M3,6H21V8H3V6M3,16H21V18H3V16M3,11H21V13H3V11Z" />
                             </svg>
                         </div>
-                        <h3>REST API</h3>
-                        <p>Rozet üretimini doğrudan uygulamalarına bağla. Otomasyon, CI/CD hatları ve dinamik rozetler için ideal.</p>
+                        <h3>{{ $t('rest_api') }}</h3>
+                        <p>{{ $t('integrate_badge_generation_directly_into') }}</p>
                         <ul class="features-list">
-                            <li>Basit sorgu parametreleri</li>
-                            <li>Kimlik doğrulama yok</li>
-                            <li>Uzun süre önbelleğe alınır</li>
-                            <li>Tam özelleştirme</li>
+                            <li>{{ $t('simple_query_parameters') }}</li>
+                            <li>{{ $t('no_authentication_needed') }}</li>
+                            <li>{{ $t('highly_cacheable') }}</li>
+                            <li>{{ $t('full_customization') }}</li>
                         </ul>
-                        <NuxtLink to="/api" class="method-btn">
-                            API Dokümanına Git
+                        <NuxtLinkLocale to="/api" class="method-btn">
+                            {{ $t('view_api_docs') }}
                             <svg
                                 width="20"
                                 height="20"
@@ -271,7 +271,7 @@
                             >
                                 <path d="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z" />
                             </svg>
-                        </NuxtLink>
+                        </NuxtLinkLocale>
                     </div>
                 </div>
             </div>
@@ -281,10 +281,10 @@
         <section class="featured-section">
             <div class="section-container">
                 <h2 class="section-title">
-                    Öne Çıkan Rozetler
+                    {{ $t('featured_badges') }}
                 </h2>
                 <p class="section-subtitle">
-                    En sevilen rozetlerden seçtiklerimiz
+                    {{ $t('hand_picked_selection_of_our_most') }}
                 </p>
 
                 <div class="badges-grid">
@@ -299,7 +299,7 @@
                         <div class="badge-actions">
                             <button
                                 class="action-btn"
-                                title="SVG indir"
+                                :title="$t('download_svg')"
                                 @click="downloadBadge(badge)"
                             >
                                 <svg
@@ -313,7 +313,7 @@
                             </button>
                             <button
                                 class="action-btn"
-                                title="Markdown kopyala"
+                                :title="$t('copy_markdown')"
                                 @click="copyBadgeMarkdown(badge)"
                             >
                                 <svg
@@ -330,8 +330,8 @@
                 </div>
 
                 <div class="section-cta">
-                    <NuxtLink to="/badges" class="btn-text">
-                        Tüm Rozetler
+                    <NuxtLinkLocale to="/badges" class="btn-text">
+                        {{ $t('view_all_badges') }}
                         <svg
                             width="20"
                             height="20"
@@ -340,7 +340,7 @@
                         >
                             <path d="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z" />
                         </svg>
-                    </NuxtLink>
+                    </NuxtLinkLocale>
                 </div>
             </div>
         </section>
@@ -361,6 +361,8 @@
 import { computed } from "vue";
 
 import { isMobileDevice } from "~/utils/deviceDetection";
+
+const { t } = useI18n();
 
 const route = useRoute();
 
@@ -410,7 +412,7 @@ function downloadBadge(badge : Badge)
 
     toast.value = {
         show: true,
-        message: "Rozet indirildi!",
+        message: t("toast_badge_downloaded"),
         type: "success",
     };
 }
@@ -423,14 +425,14 @@ function copyBadgeMarkdown(badge : Badge)
     {
         toast.value = {
             show: true,
-            message: "Markdown panoya kopyalandı!",
+            message: t("toast_markdown_copied"),
             type: "success",
         };
     }).catch(() =>
     {
         toast.value = {
             show: true,
-            message: "Markdown kopyalanamadı",
+            message: t("toast_markdown_failed"),
             type: "error",
         };
     });

@@ -2,7 +2,7 @@
     <SkewNotification v-slot="{ isCurrentChunksOutdated }" :forceOpen="props.show">
         <Transition name="slide-right">
             <div v-if="isCurrentChunksOutdated" class="skew-refresh" @click="reload">
-                Sitenin yeni sürümü yayında. <span class="refresh-link">Yenile</span>
+                {{ $t('a_new_version_of_the_site_is_live') }} <span class="refresh-link">{{ $t('refresh') }}</span>
             </div>
         </Transition>
     </SkewNotification>

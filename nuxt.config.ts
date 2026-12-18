@@ -7,6 +7,7 @@ export default defineNuxtConfig(
         modules: [
             "@nuxt/eslint",
             "nuxt-security",
+            "@nuxtjs/i18n",
             // @nuxtjs/seo v6 bundles robots, sitemap, skew protection and the rest
             "@nuxtjs/seo",
         ],
@@ -282,6 +283,18 @@ export default defineNuxtConfig(
         skewProtection: {
             debug: process.env.NODE_ENV !== "production",
         },
+        i18n: {
+            baseUrl: "https://rozet.dev",
+            defaultLocale: "tr",
+            // Turkish at /, English at /en/...
+            strategy: "prefix_except_default",
+            // No automatic redirect and no language cookie: the switcher links decide
+            detectBrowserLanguage: false,
+            locales: [
+                { code: "tr", language: "tr-TR", name: "Türkçe", file: "tr.json" },
+                { code: "en", language: "en-US", name: "English", file: "en.json" },
+            ],
+        },
         robots: {
             metaTag: true,
             header: true,
@@ -293,6 +306,7 @@ export default defineNuxtConfig(
                 "/badges",
                 "/api",
                 "/gizlilik",
+                "/en",
             ],
             disallow: [
                 "/api/",

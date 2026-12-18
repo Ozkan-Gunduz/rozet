@@ -6,6 +6,7 @@
 
 - **Türkçe karakterler doğru:** `çay ile` → `ÇAY İLE`. İngilizce metinler için `lang=en`.
 - **Hesap yok, veritabanı yok:** rozetler adresteki parametrelerden anında üretilir ve uzun süre önbelleğe alınır.
+- **İki dilli:** Türkçe (`rozet.dev`) ve İngilizce (`rozet.dev/en`).
 - **Açık kaynak:** MIT lisanslı.
 
 ## Kullanım

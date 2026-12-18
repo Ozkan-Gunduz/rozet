@@ -46,6 +46,7 @@
         "security:check": "npm run security:lockfile && npm run security:audit"
     },
     "dependencies": {
+        "@nuxtjs/i18n": "^10.8.0",
         "@nuxtjs/seo": "^6.2.1",
         "nuxt": "^4.7.1",
         "nuxt-security": "^2.7.0",

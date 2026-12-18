@@ -4,7 +4,7 @@
             <input
                 v-model="searchQuery"
                 type="text"
-                placeholder="3.000'den fazla ikon içinde ara (ör. react, github, python)..."
+                :placeholder="$t('search_over_3_000_icons_e_g_react_github')"
                 class="search-input"
                 @input="debouncedSearch"
             />
@@ -12,7 +12,7 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z" />
                 </svg>
-                Temizle
+                {{ $t('clear') }}
             </button>
         </div>
 
@@ -20,7 +20,7 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="spin">
                 <path d="M12,4V2A10,10 0 0,0 2,12H4A8,8 0 0,1 12,4Z" />
             </svg>
-            Aranıyor...
+            {{ $t('searching') }}
         </div>
 
         <div v-else-if="error" class="error">

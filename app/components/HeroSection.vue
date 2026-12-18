@@ -14,27 +14,27 @@
             <div class="hero-content">
                 
                 <h1 class="hero-title">
-                    <span class="title-line-1">Rozet, rozet olsun diye.</span>
-                    <span class="title-line-2"><span class="highlight">Çünkü projen biraz süsü hak ediyor</span></span>
+                    <span class="title-line-1">{{ $t('badges_for_badges_sake') }}</span>
+                    <span class="title-line-2"><span class="highlight">{{ $t('because_your_project_deserves_flair') }}</span></span>
                 </h1>
 
                 <p class="hero-subtitle">
-                    Projelerin için SVG rozetler oluştur. Hazır tasarımlardan tam özelleştirmeye, README'n öne çıksın. Türkçe karakterler dert değil: İ, ı, ğ, ş hepsi doğru.
+                    {{ $t('create_svg_badges_for_your_projects_from') }}
                 </p>
 
                 <div class="hero-actions">
-                    <NuxtLink
+                    <NuxtLinkLocale
                         to="/generator"
                         class="cta-button primary"
                     >
-                        Rozetini Oluştur
-                    </NuxtLink>
-                    <NuxtLink
+                        {{ $t('create_your_badge') }}
+                    </NuxtLinkLocale>
+                    <NuxtLinkLocale
                         to="/badges"
                         class="cta-button secondary"
                     >
-                        Koleksiyona Göz At
-                    </NuxtLink>
+                        {{ $t('browse_collection') }}
+                    </NuxtLinkLocale>
                 </div>
 
             </div>

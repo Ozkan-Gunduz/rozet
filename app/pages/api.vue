@@ -8,8 +8,8 @@
 
     <!-- Hero Section -->
     <SubPageHeader
-      title="Herkese Açık API"
-      subtitle="Basit REST API ile rozetleri kodla üret"
+      :title="$t('public_api')"
+      :subtitle="$t('generate_custom_badges_programmatically')"
     />
 
     <!-- Main Content -->
@@ -19,26 +19,26 @@
         <aside class="sidebar">
           <nav class="sidebar-nav">
             <div class="nav-section">
-              <h3>Başlarken</h3>
+              <h3>{{ $t('getting_started') }}</h3>
               <ul>
-                <li><a href="#overview" @click.prevent="scrollTo('overview')" :class="{ active: activeSection === 'overview' }">Genel Bakış</a></li>
-                <li><a href="#quickstart" @click.prevent="scrollTo('quickstart')" :class="{ active: activeSection === 'quickstart' }">Hızlı Başlangıç</a></li>
+                <li><a href="#overview" @click.prevent="scrollTo('overview')" :class="{ active: activeSection === 'overview' }">{{ $t('overview') }}</a></li>
+                <li><a href="#quickstart" @click.prevent="scrollTo('quickstart')" :class="{ active: activeSection === 'quickstart' }">{{ $t('quick_start') }}</a></li>
               </ul>
             </div>
             <div class="nav-section">
-              <h3>Başvuru</h3>
+              <h3>{{ $t('reference') }}</h3>
               <ul>
-                <li><a href="#endpoint" @click.prevent="scrollTo('endpoint')" :class="{ active: activeSection === 'endpoint' }">Uç Nokta</a></li>
-                <li><a href="#parameters" @click.prevent="scrollTo('parameters')" :class="{ active: activeSection === 'parameters' }">Parametreler</a></li>
-                <li><a href="#response" @click.prevent="scrollTo('response')" :class="{ active: activeSection === 'response' }">Yanıt</a></li>
-                <li><a href="#examples" @click.prevent="scrollTo('examples')" :class="{ active: activeSection === 'examples' }">Örnekler</a></li>
+                <li><a href="#endpoint" @click.prevent="scrollTo('endpoint')" :class="{ active: activeSection === 'endpoint' }">{{ $t('endpoint') }}</a></li>
+                <li><a href="#parameters" @click.prevent="scrollTo('parameters')" :class="{ active: activeSection === 'parameters' }">{{ $t('parameters') }}</a></li>
+                <li><a href="#response" @click.prevent="scrollTo('response')" :class="{ active: activeSection === 'response' }">{{ $t('response') }}</a></li>
+                <li><a href="#examples" @click.prevent="scrollTo('examples')" :class="{ active: activeSection === 'examples' }">{{ $t('examples') }}</a></li>
               </ul>
             </div>
             <div class="nav-section">
-              <h3>İleri Düzey</h3>
+              <h3>{{ $t('advanced') }}</h3>
               <ul>
-                <li><a href="#styling" @click.prevent="scrollTo('styling')" :class="{ active: activeSection === 'styling' }">Stil Seçenekleri</a></li>
-                <li><a href="#errors" @click.prevent="scrollTo('errors')" :class="{ active: activeSection === 'errors' }">Hata Yönetimi</a></li>
+                <li><a href="#styling" @click.prevent="scrollTo('styling')" :class="{ active: activeSection === 'styling' }">{{ $t('styling_options') }}</a></li>
+                <li><a href="#errors" @click.prevent="scrollTo('errors')" :class="{ active: activeSection === 'errors' }">{{ $t('error_handling') }}</a></li>
               </ul>
             </div>
           </nav>
@@ -48,26 +48,26 @@
         <main class="content">
           <!-- Overview -->
           <section id="overview" class="doc-section">
-            <h2>Genel Bakış</h2>
-            <p>Rozet API'si ile SVG rozetleri kodla üretebilirsin. İstediğin ayarları sorgu parametresi olarak verip uç noktaya bir GET isteği atman yeterli; kullanıma hazır bir SVG rozet döner.</p>
-            <p>Şunlar için ideal:</p>
+            <h2>{{ $t('overview') }}</h2>
+            <p>{{ $t('the_for_the_badge_api_allows_you_to') }}</p>
+            <p>{{ $t('this_is_perfect_for') }}</p>
             <ul>
-              <li>CI/CD hatlarında dinamik rozet üretmek</li>
-              <li>Uygulamalarında anında rozet oluşturmak</li>
-              <li>Kendi stilinle rozet galerileri kurmak</li>
-              <li>Statik site üreticilerine rozet eklemek</li>
+              <li>{{ $t('dynamically_generating_badges_in_your_ci') }}</li>
+              <li>{{ $t('creating_badges_on_the_fly_in_your') }}</li>
+              <li>{{ $t('building_badge_galleries_with_custom') }}</li>
+              <li>{{ $t('integrating_badges_into_static_site') }}</li>
             </ul>
           </section>
 
           <!-- Quick Start -->
           <section id="quickstart" class="doc-section">
-            <h2>Hızlı Başlangıç</h2>
-            <p>Başlamak için basit bir örnek:</p>
+            <h2>{{ $t('quick_start') }}</h2>
+            <p>{{ $t('here_s_a_simple_example_to_get_started') }}</p>
             <div class="code-block">
               <pre><code>https://rozet.dev/api/badges/generate?primaryLabel=%C3%87AY%20%C4%B0LE&secondaryLabel=DERLEND%C4%B0&primaryBGColor=%23E30A17&secondaryBGColor=%231F2937</code></pre>
             </div>
-            <p>Bu adresi tarayıcında açınca "ÇAY İLE" ve "DERLENDİ" yazan bir rozet görürsün.</p>
-            <p>Markdown'da kullanımı:</p>
+            <p>{{ $t('open_this_url_in_your_browser_to_see_a') }}</p>
+            <p>{{ $t('use_it_in_markdown') }}</p>
             <div class="code-block">
               <pre><code>![Rozet](https://rozet.dev/api/badges/generate?primaryLabel=%C3%A7ay%20ile&secondaryLabel=derlendi)</code></pre>
             </div>
@@ -75,59 +75,59 @@
 
           <!-- Endpoint -->
           <section id="endpoint" class="doc-section">
-            <h2>Uç Nokta</h2>
+            <h2>{{ $t('endpoint') }}</h2>
             <div class="endpoint-box">
               <div class="method get">GET</div>
               <div class="path">/api/badges/generate</div>
             </div>
-            <p><strong>Temel adres:</strong> <code>https://rozet.dev</code></p>
-            <p><strong>Yanıt türü:</strong> <code>image/svg+xml</code></p>
-            <p><strong>Önbellek:</strong> Yanıtlar en iyi performans için immutable bayrağıyla 1 yıl önbelleğe alınır.</p>
+            <p><strong>{{ $t('base_url') }}</strong> <code>https://rozet.dev</code></p>
+            <p><strong>{{ $t('response_type') }}</strong> <code>image/svg+xml</code></p>
+            <p><strong>{{ $t('cache') }}</strong> {{ $t('responses_are_cached_for_one_year_with') }}</p>
           </section>
 
           <!-- Parameters -->
           <section id="parameters" class="doc-section">
-            <h2>Sorgu Parametreleri</h2>
+            <h2>{{ $t('query_parameters') }}</h2>
             
             <div class="params-section">
-              <h3>Zorunlu Parametreler</h3>
+              <h3>{{ $t('required_parameters') }}</h3>
               <table class="params-table">
                 <thead>
                   <tr>
-                    <th>Parametre</th>
-                    <th>Tür</th>
-                    <th>Açıklama</th>
+                    <th>{{ $t('parameter') }}</th>
+                    <th>{{ $t('type') }}</th>
+                    <th>{{ $t('description') }}</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td><code>primaryLabel</code></td>
                     <td>string</td>
-                    <td>Birinci panelin metni. Özel karakterleri URL kodlamasıyla gönder.</td>
+                    <td>{{ $t('text_for_the_first_primary_panel_url') }}</td>
                   </tr>
                   <tr>
                     <td><code>secondaryLabel</code></td>
                     <td>string</td>
-                    <td>İkinci panelin metni. Özel karakterleri URL kodlamasıyla gönder.</td>
+                    <td>{{ $t('text_for_the_second_secondary_panel_url') }}</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryLabel</code></td>
                     <td>string</td>
-                    <td>Üçüncü panelin metni. <strong>Sadece şu durumda zorunlu:</strong> <code>panels=3</code></td>
+                    <td>{{ $t('text_for_the_third_panel') }} <strong>{{ $t('required_only_when') }}</strong> <code>panels=3</code></td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
             <div class="params-section">
-              <h3>İsteğe Bağlı Parametreler</h3>
+              <h3>{{ $t('optional_parameters') }}</h3>
               <table class="params-table">
                 <thead>
                   <tr>
-                    <th>Parametre</th>
-                    <th>Tür</th>
-                    <th>Varsayılan</th>
-                    <th>Açıklama</th>
+                    <th>{{ $t('parameter') }}</th>
+                    <th>{{ $t('type') }}</th>
+                    <th>{{ $t('default') }}</th>
+                    <th>{{ $t('description') }}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -135,345 +135,345 @@
                     <td><code>panels</code></td>
                     <td>number</td>
                     <td>2</td>
-                    <td>Panel sayısı: 2 veya 3</td>
+                    <td>{{ $t('number_of_panels_2_or_3') }}</td>
                   </tr>
                   <tr>
                     <td><code>lang</code></td>
                     <td>string</td>
                     <td>tr</td>
-                    <td>Büyük/küçük harf kuralları: <code>tr</code> (i → İ, ı → I) veya <code>en</code> (i → I). Türkçe modda marka ve teknoloji adları (Spring Boot, GitHub, API) İngilizce kurallarla kalır.</td>
+                    <td>{{ $t('casing_rules_for_text_transforms') }} <code>tr</code> {{ $t('i_i_i_or') }} <code>en</code> {{ $t('i_i_in_turkish_mode_brand_and_tech_names') }}</td>
                   </tr>
                   <tr>
                     <td><code>primaryBGColor</code></td>
-                    <td>hex renk</td>
+                    <td>{{ $t('hex_color') }}</td>
                     <td>#31C4F3</td>
-                    <td>Birinci panelin arka plan rengi</td>
+                    <td>{{ $t('primary_panel_background_color') }}</td>
                   </tr>
                   <tr>
                     <td><code>primaryTextColor</code></td>
-                    <td>hex renk</td>
+                    <td>{{ $t('hex_color') }}</td>
                     <td>#FFFFFF</td>
-                    <td>Birinci panelin metin rengi</td>
+                    <td>{{ $t('primary_panel_text_color') }}</td>
                   </tr>
                   <tr>
                     <td><code>secondaryBGColor</code></td>
-                    <td>hex renk</td>
+                    <td>{{ $t('hex_color') }}</td>
                     <td>#389AD5</td>
-                    <td>İkinci panelin arka plan rengi</td>
+                    <td>{{ $t('secondary_panel_background_color') }}</td>
                   </tr>
                   <tr>
                     <td><code>secondaryTextColor</code></td>
-                    <td>hex renk</td>
+                    <td>{{ $t('hex_color') }}</td>
                     <td>#FFFFFF</td>
-                    <td>İkinci panelin metin rengi</td>
+                    <td>{{ $t('secondary_panel_text_color') }}</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryBGColor</code></td>
-                    <td>hex renk</td>
+                    <td>{{ $t('hex_color') }}</td>
                     <td>#2674A4</td>
-                    <td>Üçüncü panelin arka plan rengi (sadece 3 panelli rozetler)</td>
+                    <td>{{ $t('tertiary_panel_background_color_3_panel') }}</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryTextColor</code></td>
-                    <td>hex renk</td>
+                    <td>{{ $t('hex_color') }}</td>
                     <td>#FFFFFF</td>
-                    <td>Üçüncü panelin metin rengi (sadece 3 panelli rozetler)</td>
+                    <td>{{ $t('tertiary_panel_text_color_3_panel_badges') }}</td>
                   </tr>
                   <tr>
                     <td><code>primaryFontSize</code></td>
                     <td>number</td>
                     <td>12</td>
-                    <td>Birinci metnin yazı boyutu (piksel)</td>
+                    <td>{{ $t('font_size_for_primary_text_pixels') }}</td>
                   </tr>
                   <tr>
                     <td><code>secondaryFontSize</code></td>
                     <td>number</td>
                     <td>12</td>
-                    <td>İkinci metnin yazı boyutu (piksel)</td>
+                    <td>{{ $t('font_size_for_secondary_text_pixels') }}</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryFontSize</code></td>
                     <td>number</td>
                     <td>12</td>
-                    <td>Üçüncü metnin yazı boyutu (piksel)</td>
+                    <td>{{ $t('font_size_for_tertiary_text_pixels') }}</td>
                   </tr>
                   <tr>
                     <td><code>primaryFontWeight</code></td>
                     <td>number</td>
                     <td>600</td>
-                    <td>Birinci metnin kalınlığı (100-900)</td>
+                    <td>{{ $t('font_weight_for_primary_text_100_900') }}</td>
                   </tr>
                   <tr>
                     <td><code>secondaryFontWeight</code></td>
                     <td>number</td>
                     <td>900</td>
-                    <td>İkinci metnin kalınlığı (100-900)</td>
+                    <td>{{ $t('font_weight_for_secondary_text_100_900') }}</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryFontWeight</code></td>
                     <td>number</td>
                     <td>500</td>
-                    <td>Üçüncü metnin kalınlığı (100-900)</td>
+                    <td>{{ $t('font_weight_for_tertiary_text_100_900') }}</td>
                   </tr>
                   <tr>
                     <td><code>primaryLetterSpacing</code></td>
                     <td>number</td>
                     <td>2</td>
-                    <td>Birinci metnin harf aralığı</td>
+                    <td>{{ $t('letter_spacing_for_primary_text') }}</td>
                   </tr>
                   <tr>
                     <td><code>secondaryLetterSpacing</code></td>
                     <td>number</td>
                     <td>2</td>
-                    <td>İkinci metnin harf aralığı</td>
+                    <td>{{ $t('letter_spacing_for_secondary_text') }}</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryLetterSpacing</code></td>
                     <td>number</td>
                     <td>2</td>
-                    <td>Üçüncü metnin harf aralığı</td>
+                    <td>{{ $t('letter_spacing_for_tertiary_text') }}</td>
                   </tr>
                   <tr>
                     <td><code>primaryFontFamily</code></td>
                     <td>string</td>
                     <td>Roboto</td>
-                    <td>Birinci metnin yazı tipi</td>
+                    <td>{{ $t('font_family_for_primary_text') }}</td>
                   </tr>
                   <tr>
                     <td><code>secondaryFontFamily</code></td>
                     <td>string</td>
                     <td>Montserrat</td>
-                    <td>İkinci metnin yazı tipi</td>
+                    <td>{{ $t('font_family_for_secondary_text') }}</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryFontFamily</code></td>
                     <td>string</td>
                     <td>Roboto</td>
-                    <td>Üçüncü metnin yazı tipi</td>
+                    <td>{{ $t('font_family_for_tertiary_text') }}</td>
                   </tr>
                   <tr>
                     <td><code>primaryTextTransform</code></td>
                     <td>string</td>
                     <td>uppercase</td>
-                    <td>Harf dönüşümü: uppercase, lowercase, capitalize, none</td>
+                    <td>{{ $t('text_transform_uppercase_lowercase') }}</td>
                   </tr>
                   <tr>
                     <td><code>secondaryTextTransform</code></td>
                     <td>string</td>
                     <td>uppercase</td>
-                    <td>Harf dönüşümü: uppercase, lowercase, capitalize, none</td>
+                    <td>{{ $t('text_transform_uppercase_lowercase') }}</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryTextTransform</code></td>
                     <td>string</td>
                     <td>uppercase</td>
-                    <td>Harf dönüşümü: uppercase, lowercase, capitalize, none</td>
+                    <td>{{ $t('text_transform_uppercase_lowercase') }}</td>
                   </tr>
                   <tr>
                     <td><code>scale</code></td>
                     <td>number</td>
                     <td>1</td>
-                    <td>Rozet boyut çarpanı (0.5-2.0)</td>
+                    <td>{{ $t('badge_size_multiplier_0_5_2_0') }}</td>
                   </tr>
                   <tr>
                     <td><code>borderRadius</code></td>
                     <td>number</td>
                     <td>0</td>
-                    <td>Köşe yarıçapı, piksel (0-10)</td>
+                    <td>{{ $t('corner_radius_in_pixels_0_10') }}</td>
                   </tr>
                   <tr>
                     <td><code>primaryTextDecoration</code></td>
                     <td>string</td>
                     <td>none</td>
-                    <td>Metin süsü: none, underline, line-through</td>
+                    <td>{{ $t('text_decoration_none_underline_line') }}</td>
                   </tr>
                   <tr>
                     <td><code>primaryFontStyle</code></td>
                     <td>string</td>
                     <td>normal</td>
-                    <td>Yazı stili: normal, italic</td>
+                    <td>{{ $t('font_style_normal_italic') }}</td>
                   </tr>
                   <tr>
                     <td><code>secondaryTextDecoration</code></td>
                     <td>string</td>
                     <td>none</td>
-                    <td>Metin süsü: none, underline, line-through</td>
+                    <td>{{ $t('text_decoration_none_underline_line') }}</td>
                   </tr>
                   <tr>
                     <td><code>secondaryFontStyle</code></td>
                     <td>string</td>
                     <td>normal</td>
-                    <td>Yazı stili: normal, italic</td>
+                    <td>{{ $t('font_style_normal_italic') }}</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryTextDecoration</code></td>
                     <td>string</td>
                     <td>none</td>
-                    <td>Metin süsü (sadece 3 panelli rozetler): none, underline, line-through</td>
+                    <td>{{ $t('text_decoration_3_panel_badges_only_none') }}</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryFontStyle</code></td>
                     <td>string</td>
                     <td>normal</td>
-                    <td>Yazı stili (sadece 3 panelli rozetler): normal, italic</td>
+                    <td>{{ $t('font_style_3_panel_badges_only_normal') }}</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
             <div class="params-section">
-              <h3>İleri Düzey Metin Stili</h3>
-              <p>Her paneldeki metne ileri düzey efektler uygula: gölge, döndürme, opaklık ve yazı varyantı.</p>
+              <h3>{{ $t('advanced_text_styling') }}</h3>
+              <p>{{ $t('apply_advanced_styling_effects_to_text') }}</p>
               <table class="params-table">
                 <thead>
                   <tr>
-                    <th>Parametre</th>
-                    <th>Tür</th>
-                    <th>Varsayılan</th>
-                    <th>Açıklama</th>
+                    <th>{{ $t('parameter') }}</th>
+                    <th>{{ $t('type') }}</th>
+                    <th>{{ $t('default') }}</th>
+                    <th>{{ $t('description') }}</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td><code>primaryTextShadowColor</code></td>
-                    <td>hex renk</td>
+                    <td>{{ $t('hex_color') }}</td>
                     <td>#000000</td>
-                    <td>Birinci panel metninin gölge rengi</td>
+                    <td>{{ $t('shadow_color_for_primary_panel_text') }}</td>
                   </tr>
                   <tr>
                     <td><code>primaryTextShadowOffsetX</code></td>
                     <td>number</td>
                     <td>0</td>
-                    <td>Yatay gölge kayması, piksel (-10 ile 10 arası)</td>
+                    <td>{{ $t('horizontal_shadow_offset_in_pixels_10_to') }}</td>
                   </tr>
                   <tr>
                     <td><code>primaryTextShadowOffsetY</code></td>
                     <td>number</td>
                     <td>0</td>
-                    <td>Dikey gölge kayması, piksel (-10 ile 10 arası)</td>
+                    <td>{{ $t('vertical_shadow_offset_in_pixels_10_to') }}</td>
                   </tr>
                   <tr>
                     <td><code>primaryTextShadowBlur</code></td>
                     <td>number</td>
                     <td>0</td>
-                    <td>Gölge bulanıklığı, piksel (0 ile 10 arası)</td>
+                    <td>{{ $t('shadow_blur_radius_in_pixels_0_to_10') }}</td>
                   </tr>
                   <tr>
                     <td><code>primaryTextRotation</code></td>
                     <td>number</td>
                     <td>0</td>
-                    <td>Metin döndürme açısı, derece (-15 ile 15 arası)</td>
+                    <td>{{ $t('text_rotation_angle_in_degrees_15_to_15') }}</td>
                   </tr>
                   <tr>
                     <td><code>primaryTextOpacity</code></td>
                     <td>number</td>
                     <td>100</td>
-                    <td>Metin opaklığı, yüzde (0 ile 100 arası)</td>
+                    <td>{{ $t('text_opacity_percentage_0_to_100') }}</td>
                   </tr>
                   <tr>
                     <td><code>primaryFontVariant</code></td>
                     <td>string</td>
                     <td>normal</td>
-                    <td>Yazı varyantı: normal, small-caps</td>
+                    <td>{{ $t('font_variant_normal_small_caps') }}</td>
                   </tr>
                   <tr>
                     <td><code>secondaryTextShadowColor</code></td>
-                    <td>hex renk</td>
+                    <td>{{ $t('hex_color') }}</td>
                     <td>#000000</td>
-                    <td>İkinci panel metninin gölge rengi</td>
+                    <td>{{ $t('shadow_color_for_secondary_panel_text') }}</td>
                   </tr>
                   <tr>
                     <td><code>secondaryTextShadowOffsetX</code></td>
                     <td>number</td>
                     <td>0</td>
-                    <td>Yatay gölge kayması, piksel (-10 ile 10 arası)</td>
+                    <td>{{ $t('horizontal_shadow_offset_in_pixels_10_to') }}</td>
                   </tr>
                   <tr>
                     <td><code>secondaryTextShadowOffsetY</code></td>
                     <td>number</td>
                     <td>0</td>
-                    <td>Dikey gölge kayması, piksel (-10 ile 10 arası)</td>
+                    <td>{{ $t('vertical_shadow_offset_in_pixels_10_to') }}</td>
                   </tr>
                   <tr>
                     <td><code>secondaryTextShadowBlur</code></td>
                     <td>number</td>
                     <td>0</td>
-                    <td>Gölge bulanıklığı, piksel (0 ile 10 arası)</td>
+                    <td>{{ $t('shadow_blur_radius_in_pixels_0_to_10') }}</td>
                   </tr>
                   <tr>
                     <td><code>secondaryTextRotation</code></td>
                     <td>number</td>
                     <td>0</td>
-                    <td>Metin döndürme açısı, derece (-15 ile 15 arası)</td>
+                    <td>{{ $t('text_rotation_angle_in_degrees_15_to_15') }}</td>
                   </tr>
                   <tr>
                     <td><code>secondaryTextOpacity</code></td>
                     <td>number</td>
                     <td>100</td>
-                    <td>Metin opaklığı, yüzde (0 ile 100 arası)</td>
+                    <td>{{ $t('text_opacity_percentage_0_to_100') }}</td>
                   </tr>
                   <tr>
                     <td><code>secondaryFontVariant</code></td>
                     <td>string</td>
                     <td>normal</td>
-                    <td>Yazı varyantı: normal, small-caps</td>
+                    <td>{{ $t('font_variant_normal_small_caps') }}</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryTextShadowColor</code></td>
-                    <td>hex renk</td>
+                    <td>{{ $t('hex_color') }}</td>
                     <td>#000000</td>
-                    <td>Üçüncü panel metninin gölge rengi (sadece 3 panelli rozetler)</td>
+                    <td>{{ $t('shadow_color_for_tertiary_panel_text_3') }}</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryTextShadowOffsetX</code></td>
                     <td>number</td>
                     <td>0</td>
-                    <td>Yatay gölge kayması, piksel (-10 ile 10 arası)</td>
+                    <td>{{ $t('horizontal_shadow_offset_in_pixels_10_to') }}</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryTextShadowOffsetY</code></td>
                     <td>number</td>
                     <td>0</td>
-                    <td>Dikey gölge kayması, piksel (-10 ile 10 arası)</td>
+                    <td>{{ $t('vertical_shadow_offset_in_pixels_10_to') }}</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryTextShadowBlur</code></td>
                     <td>number</td>
                     <td>0</td>
-                    <td>Gölge bulanıklığı, piksel (0 ile 10 arası)</td>
+                    <td>{{ $t('shadow_blur_radius_in_pixels_0_to_10') }}</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryTextRotation</code></td>
                     <td>number</td>
                     <td>0</td>
-                    <td>Metin döndürme açısı, derece (-15 ile 15 arası)</td>
+                    <td>{{ $t('text_rotation_angle_in_degrees_15_to_15') }}</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryTextOpacity</code></td>
                     <td>number</td>
                     <td>100</td>
-                    <td>Metin opaklığı, yüzde (0 ile 100 arası)</td>
+                    <td>{{ $t('text_opacity_percentage_0_to_100') }}</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryFontVariant</code></td>
                     <td>string</td>
                     <td>normal</td>
-                    <td>Yazı varyantı: normal, small-caps</td>
+                    <td>{{ $t('font_variant_normal_small_caps') }}</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
             <div class="params-section">
-              <h3>İkon Parametreleri</h3>
-              <p>Herhangi bir panele Simple Icons ile ikon ekleyebilirsin. İkonlar şu kütüphaneden gelir: <a href="https://simpleicons.org" target="_blank" rel="noopener">Simple Icons</a> kütüphanesi.</p>
+              <h3>{{ $t('icon_parameters') }}</h3>
+              <p>{{ $t('add_icons_to_any_panel_using_simple') }} <a href="https://simpleicons.org" target="_blank" rel="noopener">Simple Icons</a> {{ $t('library') }}</p>
               <table class="params-table">
                 <thead>
                   <tr>
-                    <th>Parametre</th>
-                    <th>Tür</th>
-                    <th>Varsayılan</th>
-                    <th>Açıklama</th>
+                    <th>{{ $t('parameter') }}</th>
+                    <th>{{ $t('type') }}</th>
+                    <th>{{ $t('default') }}</th>
+                    <th>{{ $t('description') }}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -481,73 +481,73 @@
                     <td><code>primaryIcon</code></td>
                     <td>string</td>
                     <td>-</td>
-                    <td>Birinci panelin ikon kısa adı (ör. "react", "github", "typescript")</td>
+                    <td>{{ $t('icon_slug_for_primary_panel_e_g_react') }}</td>
                   </tr>
                   <tr>
                     <td><code>primaryIconColor</code></td>
-                    <td>hex renk</td>
+                    <td>{{ $t('hex_color') }}</td>
                     <td>primaryTextColor</td>
-                    <td>Birinci ikonun rengi</td>
+                    <td>{{ $t('color_for_primary_icon') }}</td>
                   </tr>
                   <tr>
                     <td><code>primaryIconSize</code></td>
                     <td>number</td>
                     <td>16</td>
-                    <td>Birinci ikonun boyutu, piksel (12-24 önerilir)</td>
+                    <td>{{ $t('size_of_primary_icon_in_pixels_12_24') }}</td>
                   </tr>
                   <tr>
                     <td><code>primaryIconPosition</code></td>
                     <td>string</td>
                     <td>left</td>
-                    <td>İkon konumu: metnin solu ("left") ya da sağı ("right")</td>
+                    <td>{{ $t('icon_position_left_or_right_of_text') }}</td>
                   </tr>
                   <tr>
                     <td><code>secondaryIcon</code></td>
                     <td>string</td>
                     <td>-</td>
-                    <td>İkinci panelin ikon kısa adı</td>
+                    <td>{{ $t('icon_slug_for_secondary_panel') }}</td>
                   </tr>
                   <tr>
                     <td><code>secondaryIconColor</code></td>
-                    <td>hex renk</td>
+                    <td>{{ $t('hex_color') }}</td>
                     <td>secondaryTextColor</td>
-                    <td>İkinci ikonun rengi</td>
+                    <td>{{ $t('color_for_secondary_icon') }}</td>
                   </tr>
                   <tr>
                     <td><code>secondaryIconSize</code></td>
                     <td>number</td>
                     <td>16</td>
-                    <td>İkinci ikonun boyutu, piksel</td>
+                    <td>{{ $t('size_of_secondary_icon_in_pixels') }}</td>
                   </tr>
                   <tr>
                     <td><code>secondaryIconPosition</code></td>
                     <td>string</td>
                     <td>left</td>
-                    <td>İkon konumu: metnin solu ("left") ya da sağı ("right")</td>
+                    <td>{{ $t('icon_position_left_or_right_of_text') }}</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryIcon</code></td>
                     <td>string</td>
                     <td>-</td>
-                    <td>Üçüncü panelin ikon kısa adı (sadece 3 panelli rozetler)</td>
+                    <td>{{ $t('icon_slug_for_tertiary_panel_3_panel') }}</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryIconColor</code></td>
-                    <td>hex renk</td>
+                    <td>{{ $t('hex_color') }}</td>
                     <td>tertiaryTextColor</td>
-                    <td>Üçüncü ikonun rengi</td>
+                    <td>{{ $t('color_for_tertiary_icon') }}</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryIconSize</code></td>
                     <td>number</td>
                     <td>16</td>
-                    <td>Üçüncü ikonun boyutu, piksel</td>
+                    <td>{{ $t('size_of_tertiary_icon_in_pixels') }}</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryIconPosition</code></td>
                     <td>string</td>
                     <td>left</td>
-                    <td>İkon konumu: metnin solu ("left") ya da sağı ("right")</td>
+                    <td>{{ $t('icon_position_left_or_right_of_text') }}</td>
                   </tr>
                 </tbody>
               </table>
@@ -556,131 +556,131 @@
 
           <!-- Response -->
           <section id="response" class="doc-section">
-            <h2>Yanıt</h2>
-            <p>API şu özelliklerde bir SVG görsel döndürür:</p>
+            <h2>{{ $t('response') }}</h2>
+            <p>{{ $t('the_api_returns_an_svg_image_with_the') }}</p>
             <ul>
               <li><strong>Content-Type:</strong> <code>image/svg+xml; charset=utf-8</code></li>
-              <li><strong>Biçim:</strong> Scalable Vector Graphics (SVG)</li>
-              <li><strong>Boyutlar:</strong> Genişlik metne göre değişir, yükseklik sabit 35px</li>
-              <li><strong>Önbellek:</strong> <code>Cache-Control: public, max-age=31536000, immutable</code></li>
+              <li><strong>{{ $t('format') }}</strong> Scalable Vector Graphics (SVG)</li>
+              <li><strong>{{ $t('dimensions') }}</strong> {{ $t('dynamic_width_based_on_text_content') }}</li>
+              <li><strong>{{ $t('cache') }}</strong> <code>Cache-Control: public, max-age=31536000, immutable</code></li>
             </ul>
-            <p>SVG tamamen hazır gelir; web sayfalarında, Markdown'da ya da SVG destekleyen her yerde doğrudan kullanılabilir.</p>
+            <p>{{ $t('the_svg_is_fully_rendered_and_can_be') }}</p>
           </section>
 
           <!-- Examples -->
           <section id="examples" class="doc-section">
-            <h2>Örnekler</h2>
+            <h2>{{ $t('examples') }}</h2>
 
             <div class="example-block">
-              <h3>Örnek 1: Basit 2 Panelli Rozet</h3>
-              <p>Basit bir "ÇAY İLE DERLENDİ" rozeti:</p>
+              <h3>{{ $t('example_1_simple_2_panel_badge') }}</h3>
+              <p>{{ $t('create_a_basic_ay_i_le_derlendi_badge') }}</p>
               <div class="code-block">
                 <pre><code>https://rozet.dev/api/badges/generate?primaryLabel=%C3%A7ay%20ile&secondaryLabel=derlendi</code></pre>
               </div>
               <div class="badge-preview">
-                <img :src="exampleBadges.simple" :alt="'Basit rozet örneği'" />
+                <img :src="exampleBadges.simple" :alt="$t('example_alt_simple')" />
               </div>
             </div>
 
             <div class="example-block">
-              <h3>Örnek 2: Özel Renkler</h3>
-              <p>Kendi renklerinle üret:</p>
+              <h3>{{ $t('example_2_custom_colors') }}</h3>
+              <p>{{ $t('generate_with_custom_colors') }}</p>
               <div class="code-block">
                 <pre><code>https://rozet.dev/api/badges/generate?primaryLabel=MADE&secondaryLabel=WITH&primaryBGColor=%23FF6B6B&primaryTextColor=%23FFFFFF&secondaryBGColor=%234ECDC4&secondaryTextColor=%23FFFFFF</code></pre>
               </div>
               <div class="badge-preview">
-                <img :src="exampleBadges.colors" :alt="'Özel renkli rozet örneği'" />
+                <img :src="exampleBadges.colors" :alt="$t('example_alt_colors')" />
               </div>
             </div>
 
             <div class="example-block">
-              <h3>Örnek 3: 3 Panelli Rozet</h3>
-              <p>3 panelli bir rozet:</p>
+              <h3>{{ $t('example_3_3_panel_badge') }}</h3>
+              <p>{{ $t('create_a_3_panel_badge') }}</p>
               <div class="code-block">
                 <pre><code>https://rozet.dev/api/badges/generate?panels=3&primaryLabel=BUILT&secondaryLabel=WITH&tertiaryLabel=LOVE&primaryBGColor=%2331C4F3&secondaryBGColor=%23389AD5&tertiaryBGColor=%232674A4</code></pre>
               </div>
               <div class="badge-preview">
-                <img :src="exampleBadges.threePanels" :alt="'3 panelli rozet örneği'" />
+                <img :src="exampleBadges.threePanels" :alt="$t('example_alt_three_panels')" />
               </div>
             </div>
 
             <div class="example-block">
-              <h3>Örnek 4: İkonlu Rozet</h3>
-              <p>Simple Icons'tan bir ikon ekle (göz atmak için: <a href="https://simpleicons.org" target="_blank" rel="noopener">simpleicons.org</a>):</p>
+              <h3>{{ $t('example_4_badge_with_icon') }}</h3>
+              <p>{{ $t('add_an_icon_from_simple_icons_browse_at') }} <a href="https://simpleicons.org" target="_blank" rel="noopener">simpleicons.org</a>):</p>
               <div class="code-block">
                 <pre><code>https://rozet.dev/api/badges/generate?panels=2&primaryLabel=Build&secondaryLabel=with+nuxt&primaryBGColor=%2331C4F3&primaryTextColor=%23FFFFFF&secondaryBGColor=%23389AD5&secondaryTextColor=%23FFFFFF&primaryFontSize=12&primaryFontWeight=600&primaryLetterSpacing=2&primaryFontFamily=Roboto&primaryTextTransform=uppercase&secondaryFontSize=12&secondaryFontWeight=900&secondaryLetterSpacing=2&secondaryFontFamily=Montserrat&secondaryTextTransform=uppercase&secondaryIcon=nuxt&secondaryIconColor=%23FFFFFF&secondaryIconSize=16&secondaryIconPosition=right</code></pre>
               </div>
               <div class="badge-preview">
-                <img :src="exampleBadges.withIcon" :alt="'Nuxt ikonlu rozet örneği'" />
+                <img :src="exampleBadges.withIcon" :alt="$t('example_alt_icon')" />
               </div>
             </div>
 
             <div class="example-block">
-              <h3>Örnek 5: Metin Gölgesi</h3>
-              <p>Rozetini öne çıkaran belirgin gölgeler:</p>
+              <h3>{{ $t('example_5_text_shadow_effect') }}</h3>
+              <p>{{ $t('add_dramatic_text_shadows_to_make_your') }}</p>
               <div class="code-block">
                 <pre><code>https://rozet.dev/api/badges/generate?primaryLabel=POWERED&secondaryLabel=BY+SHADOWS&primaryBGColor=%23FF6B35&secondaryBGColor=%23004E89&primaryTextShadowColor=%23000000&primaryTextShadowOffsetX=2&primaryTextShadowOffsetY=2&primaryTextShadowBlur=4&secondaryTextShadowColor=%2300F5FF&secondaryTextShadowOffsetX=0&secondaryTextShadowOffsetY=0&secondaryTextShadowBlur=8</code></pre>
               </div>
               <div class="badge-preview">
-                <img :src="exampleBadges.textShadow" :alt="'Metin gölgeli rozet örneği'" />
+                <img :src="exampleBadges.textShadow" :alt="$t('example_alt_shadow')" />
               </div>
             </div>
 
             <div class="example-block">
-              <h3>Örnek 6: Döndürülmüş Metin</h3>
-              <p>Dinamik bir görünüm için hafif döndürme:</p>
+              <h3>{{ $t('example_6_rotated_text') }}</h3>
+              <p>{{ $t('apply_subtle_rotation_for_a_dynamic_look') }}</p>
               <div class="code-block">
                 <pre><code>https://rozet.dev/api/badges/generate?primaryLabel=SLIGHTLY&secondaryLabel=TILTED&primaryBGColor=%23FFD23F&primaryTextColor=%23000000&secondaryBGColor=%23EE4266&primaryTextRotation=-5&secondaryTextRotation=5</code></pre>
               </div>
               <div class="badge-preview">
-                <img :src="exampleBadges.rotated" :alt="'Döndürülmüş metinli rozet örneği'" />
+                <img :src="exampleBadges.rotated" :alt="$t('example_alt_rotated')" />
               </div>
             </div>
 
             <div class="example-block">
-              <h3>Örnek 7: Opaklık ve Küçük Büyük Harf</h3>
-              <p>Şık bir görünüm için opaklık ve yazı varyantını birleştir:</p>
+              <h3>{{ $t('example_7_opacity_and_small_caps') }}</h3>
+              <p>{{ $t('combine_opacity_and_font_variant_for') }}</p>
               <div class="code-block">
                 <pre><code>https://rozet.dev/api/badges/generate?primaryLabel=Elegant&secondaryLabel=Design&primaryBGColor=%232B2D42&secondaryBGColor=%238D99AE&primaryFontVariant=small-caps&secondaryFontVariant=small-caps&primaryTextOpacity=85&secondaryTextOpacity=90&primaryTextTransform=none&secondaryTextTransform=none</code></pre>
               </div>
               <div class="badge-preview">
-                <img :src="exampleBadges.opacity" :alt="'Opaklık ve küçük büyük harf örneği'" />
+                <img :src="exampleBadges.opacity" :alt="$t('example_alt_opacity')" />
               </div>
             </div>
 
             <div class="example-block">
-              <h3>Örnek 8: 3 Panelde İleri Düzey Stil</h3>
-              <p>3 panelli bir rozette birkaç efekti bir arada kullan:</p>
+              <h3>{{ $t('example_8_3_panel_advanced_styling') }}</h3>
+              <p>{{ $t('combine_multiple_advanced_effects_on_a_3') }}</p>
               <div class="code-block">
                 <pre><code>https://rozet.dev/api/badges/generate?panels=3&primaryLabel=ULTRA&secondaryLabel=STYLED&tertiaryLabel=BADGE&primaryBGColor=%23F72585&secondaryBGColor=%237209B7&tertiaryBGColor=%234361EE&primaryTextShadowColor=%23000000&primaryTextShadowOffsetX=1&primaryTextShadowOffsetY=1&primaryTextShadowBlur=2&secondaryFontVariant=small-caps&secondaryTextTransform=none&tertiaryTextRotation=3&tertiaryTextOpacity=95</code></pre>
               </div>
               <div class="badge-preview">
-                <img :src="exampleBadges.advancedThreePanel" :alt="'İleri düzey stilli 3 panelli rozet'" />
+                <img :src="exampleBadges.advancedThreePanel" :alt="$t('example_alt_advanced')" />
               </div>
             </div>
 
             <div class="example-block">
-              <h3>Örnek 9: Parlama Efekti</h3>
-              <p>Kaydırmadan sadece bulanıklıkla parlama efekti:</p>
+              <h3>{{ $t('example_9_glowing_effect') }}</h3>
+              <p>{{ $t('create_a_glowing_effect_using_blur') }}</p>
               <div class="code-block">
                 <pre><code>https://rozet.dev/api/badges/generate?primaryLabel=NEON&secondaryLabel=GLOW&primaryBGColor=%23000000&secondaryBGColor=%231A1A1A&primaryTextColor=%2300FFF5&secondaryTextColor=%23FF00FF&primaryTextShadowColor=%2300FFF5&primaryTextShadowOffsetX=0&primaryTextShadowOffsetY=0&primaryTextShadowBlur=10&secondaryTextShadowColor=%23FF00FF&secondaryTextShadowOffsetX=0&secondaryTextShadowOffsetY=0&secondaryTextShadowBlur=10</code></pre>
               </div>
               <div class="badge-preview">
-                <img :src="exampleBadges.glow" :alt="'Parlayan metinli rozet örneği'" />
+                <img :src="exampleBadges.glow" :alt="$t('example_alt_glow')" />
               </div>
             </div>
 
             <div class="example-block">
-              <h3>Örnek 10: Markdown'da Kullanım</h3>
-              <p>Herhangi bir rozeti README'nde Markdown ile kullan:</p>
+              <h3>{{ $t('example_10_markdown_usage') }}</h3>
+              <p>{{ $t('use_any_badge_in_your_readme_with') }}</p>
               <div class="code-block">
                 <pre><code>[![Badge](https://rozet.dev/api/badges/generate?primaryLabel=BUILT&secondaryLabel=AWESOME)](https://yourproject.com)</code></pre>
               </div>
             </div>
 
             <div class="example-block">
-              <h3>Örnek 11: HTML'de Kullanım</h3>
-              <p>Rozetleri HTML'e göm:</p>
+              <h3>{{ $t('example_11_html_usage') }}</h3>
+              <p>{{ $t('embed_badges_in_html') }}</p>
               <div class="code-block">
                 <pre><code>&lt;img src="https://rozet.dev/api/badges/generate?primaryLabel=BUILT&secondaryLabel=AMAZING" alt="Badge" /&gt;</code></pre>
               </div>
@@ -689,120 +689,120 @@
 
           <!-- Styling -->
           <section id="styling" class="doc-section">
-            <h2>Stil Seçenekleri</h2>
-            <p>API, markana uyacak geniş stil seçenekleri sunar:</p>
+            <h2>{{ $t('styling_options') }}</h2>
+            <p>{{ $t('the_api_provides_comprehensive_styling') }}</p>
             
             <div class="styling-section">
-              <h3>Renkler</h3>
-              <p>Geçerli herhangi bir hex renk kodu kullanabilirsin (# ile ya da #'siz). # işaretini URL'de %23 olarak kodlamayı unutma:</p>
+              <h3>{{ $t('colors') }}</h3>
+              <p>{{ $t('use_any_valid_hex_color_code_with_or') }}</p>
               <ul>
-                <li><code>%23FF0000</code> → Kırmızı</li>
-                <li><code>%2300FF00</code> → Yeşil</li>
-                <li><code>%230000FF</code> → Mavi</li>
+                <li><code>%23FF0000</code> {{ $t('red') }}</li>
+                <li><code>%2300FF00</code> {{ $t('green') }}</li>
+                <li><code>%230000FF</code> {{ $t('blue') }}</li>
               </ul>
             </div>
 
             <div class="styling-section">
-              <h3>Harf Dönüşümü</h3>
-              <p>Metnin nasıl görüneceğini belirle:</p>
+              <h3>{{ $t('text_transform') }}</h3>
+              <p>{{ $t('control_how_text_is_displayed') }}</p>
               <ul>
-                <li><code>uppercase</code> - BÜYÜK HARFE çevir (varsayılan)</li>
-                <li><code>lowercase</code> - küçük harfe çevir</li>
-                <li><code>capitalize</code> - İlk harfi büyüt</li>
-                <li><code>none</code> - Olduğu gibi bırak</li>
+                <li><code>uppercase</code> {{ $t('convert_to_uppercase_default') }}</li>
+                <li><code>lowercase</code> {{ $t('convert_to_lowercase') }}</li>
+                <li><code>capitalize</code> {{ $t('capitalize_first_letter') }}</li>
+                <li><code>none</code> {{ $t('keep_original_casing') }}</li>
               </ul>
             </div>
 
             <div class="styling-section">
-              <h3>Yazı Tipleri</h3>
-              <p>Yaygın web güvenli yazı tipleri desteklenir. Varsayılanlar:</p>
+              <h3>{{ $t('font_families') }}</h3>
+              <p>{{ $t('supported_font_families_include_common') }}</p>
               <ul>
-                <li>Birinci: Roboto</li>
-                <li>İkinci: Montserrat</li>
-                <li>Üçüncü: Roboto</li>
+                <li>{{ $t('primary_roboto') }}</li>
+                <li>{{ $t('secondary_montserrat') }}</li>
+                <li>{{ $t('tertiary_roboto') }}</li>
               </ul>
             </div>
 
             <div class="styling-section">
-              <h3>Yazı Boyutu ve Kalınlığı</h3>
-              <p>Her paneli ayrı ayrı özelleştir:</p>
+              <h3>{{ $t('font_sizes_and_weights') }}</h3>
+              <p>{{ $t('customize_individual_panel_styling') }}</p>
               <ul>
-                <li>Yazı boyutu herhangi bir pozitif sayı olabilir (varsayılan: 12px)</li>
-                <li>Kalınlık 100 (ince) ile 900 (çok kalın) arasındadır</li>
-                <li>Harf aralığı karakterler arasındaki boşluğu belirler</li>
+                <li>{{ $t('font_sizes_can_be_any_positive_number') }}</li>
+                <li>{{ $t('font_weights_range_from_100_thin_to_900') }}</li>
+                <li>{{ $t('letter_spacing_controls_the_space') }}</li>
               </ul>
             </div>
 
             <div class="styling-section">
-              <h3>İkonlar</h3>
-              <p>Herhangi bir panele Simple Icons ile ikon ekle:</p>
+              <h3>{{ $t('icons') }}</h3>
+              <p>{{ $t('add_icons_to_any_panel_using_simple_2') }}</p>
               <ul>
-                <li>Mevcut ikonlara göz at: <a href="https://simpleicons.org" target="_blank" rel="noopener">simpleicons.org</a></li>
-                <li>İkon parametresine ikonun kısa adını yaz (ör. "react", "vue", "python")</li>
-                <li>İkon metnin soluna ya da sağına konabilir</li>
-                <li>İkon boyutu 12-24 piksel arasında ayarlanabilir (varsayılan 16px)</li>
-                <li>İkon rengi varsayılan olarak panel metninin rengidir, değiştirilebilir</li>
+                <li>{{ $t('browse_available_icons_at') }} <a href="https://simpleicons.org" target="_blank" rel="noopener">simpleicons.org</a></li>
+                <li>{{ $t('use_the_icon_slug_e_g_react_vue_python') }}</li>
+                <li>{{ $t('icons_can_be_positioned_left_or_right_of') }}</li>
+                <li>{{ $t('icon_size_can_be_adjusted_from_12_24') }}</li>
+                <li>{{ $t('icon_colors_default_to_the_panel_text') }}</li>
               </ul>
             </div>
 
             <div class="styling-section">
-              <h3>İleri Düzey Metin Efektleri</h3>
-              <p>İleri düzey metin stilleriyle rozetlerini bir üst seviyeye taşı:</p>
+              <h3>{{ $t('advanced_text_effects') }}</h3>
+              <p>{{ $t('take_your_badges_to_the_next_level_with') }}</p>
               
-              <h4>Metin Gölgeleri</h4>
+              <h4>{{ $t('text_shadows') }}</h4>
               <ul>
-                <li><strong>Gölge rengi:</strong> Gölge için herhangi bir hex renk seç (varsayılan: #000000)</li>
-                <li><strong>X/Y kayması:</strong> Gölgeyi yatay ve dikey kaydır (-10 ile 10 piksel)</li>
-                <li><strong>Bulanıklık:</strong> Gölgenin yumuşaklığı (0-10 piksel; 0 = keskin, 10 = yumuşak)</li>
-                <li><strong>İpucu:</strong> Kaydırma vermeden yüksek bulanıklıkla parlama efekti elde edersin</li>
-              </ul>
-              
-              <h4>Metin Döndürme</h4>
-              <ul>
-                <li>Eğik, dinamik rozetler için metni -15° ile +15° arasında döndür</li>
-                <li>Okunabilirlik için hafif açılar (±3-5°) en iyisi</li>
-                <li>Paneller farklı açılarla döndürülebilir</li>
+                <li><strong>{{ $t('shadow_color') }}</strong> {{ $t('choose_any_hex_color_for_the_shadow') }}</li>
+                <li><strong>{{ $t('offset_x_y') }}</strong> {{ $t('move_the_shadow_horizontally_and') }}</li>
+                <li><strong>{{ $t('blur') }}</strong> {{ $t('control_shadow_softness_0_10_pixels_0') }}</li>
+                <li><strong>{{ $t('tip') }}</strong> {{ $t('use_no_offset_with_high_blur_to_create') }}</li>
               </ul>
               
-              <h4>Metin Opaklığı</h4>
+              <h4>{{ $t('text_rotation') }}</h4>
               <ul>
-                <li>Metnin şeffaflığını 0 (tamamen şeffaf) ile 100 (tamamen opak) arasında ayarla</li>
-                <li>Düşük opaklıkla (%60-80) filigran ya da silik metin efekti</li>
-                <li>Varsayılan opaklık %100</li>
+                <li>{{ $t('rotate_text_from_15_to_plus_15_for') }}</li>
+                <li>{{ $t('subtle_rotations_3_5_work_best_for') }}</li>
+                <li>{{ $t('different_panels_can_have_different') }}</li>
               </ul>
               
-              <h4>Yazı Varyantı</h4>
+              <h4>{{ $t('text_opacity') }}</h4>
               <ul>
-                <li><code>normal</code> - Normal metin (varsayılan)</li>
-                <li><code>small-caps</code> - Şık rozetler için küçük büyük harfler</li>
-                <li>En iyi sonuç için: <code>textTransform=none</code> veya <code>capitalize</code></li>
+                <li>{{ $t('control_text_transparency_from_0_fully') }}</li>
+                <li>{{ $t('create_watermark_effects_or_subtle_text') }}</li>
+                <li>{{ $t('default_is_100_opacity') }}</li>
+              </ul>
+              
+              <h4>{{ $t('font_variant') }}</h4>
+              <ul>
+                <li><code>normal</code> {{ $t('regular_text_rendering_default') }}</li>
+                <li><code>small-caps</code> {{ $t('elegant_small_capital_letters_for') }}</li>
+                <li>{{ $t('works_best_with') }} <code>textTransform=none</code> {{ $t('or') }} <code>capitalize</code></li>
               </ul>
             </div>
           </section>
 
           <!-- Error Handling -->
           <section id="errors" class="doc-section">
-            <h2>Hata Yönetimi</h2>
-            <p>API uygun HTTP durum kodlarını ve hata mesajlarını döndürür:</p>
+            <h2>{{ $t('error_handling') }}</h2>
+            <p>{{ $t('the_api_returns_appropriate_http_status') }}</p>
             <table class="params-table">
               <thead>
                 <tr>
-                  <th>Durum Kodu</th>
-                  <th>Açıklama</th>
+                  <th>{{ $t('status_code') }}</th>
+                  <th>{{ $t('description') }}</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td><code>200 OK</code></td>
-                  <td>Rozet başarıyla üretildi</td>
+                  <td>{{ $t('badge_generated_successfully') }}</td>
                 </tr>
                 <tr>
                   <td><code>400 Bad Request</code></td>
-                  <td>Eksik ya da geçersiz parametre (ör. zorunlu etiket eksik, geçersiz panel sayısı)</td>
+                  <td>{{ $t('missing_or_invalid_parameters_e_g') }}</td>
                 </tr>
                 <tr>
                   <td><code>500 Server Error</code></td>
-                  <td>Rozet üretilirken sunucu hatası oluştu</td>
+                  <td>{{ $t('internal_server_error_while_generating') }}</td>
                 </tr>
               </tbody>
             </table>
@@ -812,12 +812,12 @@
           <section class="doc-footer">
             <canvas ref="particlesCanvas" class="particles-canvas"></canvas>
             <div class="footer-content">
-              <NuxtLink to="/generator" class="btn btn-primary">
-                <span class="btn-text">OLUŞTURUCUYU DENE</span>
+              <NuxtLinkLocale to="/generator" class="btn btn-primary">
+                <span class="btn-text">{{ $t('try_the_generator') }}</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z" />
                 </svg>
-              </NuxtLink>
+              </NuxtLinkLocale>
             </div>
           </section>
         </main>

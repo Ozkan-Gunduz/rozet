@@ -1,34 +1,34 @@
 <template>
     <div class="text-styler">
         <div class="panel-selector">
-            <label>Paneli Düzenle</label>
+            <label>{{ $t('edit_panel') }}</label>
             <div class="panel-buttons">
                 <button
                     :class="{ active: selectedPanel === 'primary' }"
                     class="panel-btn primary-btn"
                     @click="selectedPanel = 'primary'"
                 >
-                    Birinci
+                    {{ $t('primary') }}
                 </button>
                 <button
                     :class="{ active: selectedPanel === 'secondary' }"
                     class="panel-btn secondary-btn"
                     @click="selectedPanel = 'secondary'"
                 >
-                    İkinci
+                    {{ $t('secondary') }}
                 </button>
                 <button
                     :class="{ active: selectedPanel === 'tertiary' }"
                     class="panel-btn tertiary-btn"
                     @click="selectedPanel = 'tertiary'"
                 >
-                    Üçüncü
+                    {{ $t('tertiary') }}
                 </button>
             </div>
         </div>
 
         <div class="style-group">
-            <label>Yazı tipi</label>
+            <label>{{ $t('font_family') }}</label>
             <select v-model="fontFamily" class="font-select">
                 <option value="Roboto">Roboto</option>
                 <option value="Montserrat">Montserrat</option>
@@ -41,7 +41,7 @@
         </div>
         
         <div class="style-group">
-            <label>Boyut</label>
+            <label>{{ $t('size') }}</label>
             <input
                 v-model.number="fontSize"
                 type="range"
@@ -54,18 +54,18 @@
         </div>
         
         <div class="style-group">
-            <label>Kalınlık</label>
+            <label>{{ $t('weight') }}</label>
             <select v-model.number="fontWeight" class="font-select">
-                <option value="400">Normal (400)</option>
-                <option value="500">Orta (500)</option>
-                <option value="600">Yarı kalın (600)</option>
-                <option value="700">Kalın (700)</option>
-                <option value="900">Çok kalın (900)</option>
+                <option value="400">{{ $t('regular_400') }}</option>
+                <option value="500">{{ $t('medium_500') }}</option>
+                <option value="600">{{ $t('semibold_600') }}</option>
+                <option value="700">{{ $t('bold_700') }}</option>
+                <option value="900">{{ $t('extra_bold_900') }}</option>
             </select>
         </div>
         
         <div class="style-group">
-            <label>Harf aralığı</label>
+            <label>{{ $t('letter_spacing') }}</label>
             <input
                 v-model.number="letterSpacing"
                 type="range"
@@ -78,12 +78,12 @@
         </div>
         
         <div class="style-group">
-            <label>Metin stili</label>
+            <label>{{ $t('text_styling') }}</label>
             <div class="toolbar">
                 <button
                     type="button"
                     :class="['toolbar-btn', { active: textTransform === 'uppercase' }]"
-                    title="BÜYÜK HARF"
+                    :title="$t('uppercase')"
                     @click="textTransform = textTransform === 'uppercase' ? 'none' : 'uppercase'"
                 >
                     <span class="toolbar-icon">AA</span>
@@ -91,7 +91,7 @@
                 <button
                     type="button"
                     :class="['toolbar-btn', { active: textTransform === 'lowercase' }]"
-                    title="küçük harf"
+                    :title="$t('lowercase')"
                     @click="textTransform = textTransform === 'lowercase' ? 'none' : 'lowercase'"
                 >
                     <span class="toolbar-icon">aa</span>
@@ -99,7 +99,7 @@
                 <button
                     type="button"
                     :class="['toolbar-btn', { active: textTransform === 'capitalize' }]"
-                    title="İlk harf büyük"
+                    :title="$t('capitalize')"
                     @click="textTransform = textTransform === 'capitalize' ? 'none' : 'capitalize'"
                 >
                     <span class="toolbar-icon">Aa</span>
@@ -108,7 +108,7 @@
                 <button
                     type="button"
                     :class="['toolbar-btn', { active: fontStyleValue === 'italic' }]"
-                    title="İtalik"
+                    :title="$t('italic')"
                     @click="fontStyleValue = fontStyleValue === 'italic' ? 'normal' : 'italic'"
                 >
                     <span class="toolbar-icon italic">I</span>
@@ -116,7 +116,7 @@
                 <button
                     type="button"
                     :class="['toolbar-btn', { active: textDecoration === 'underline' }]"
-                    title="Altı çizili"
+                    :title="$t('underline')"
                     @click="textDecoration = textDecoration === 'underline' ? 'none' : 'underline'"
                 >
                     <span class="toolbar-icon underline">U</span>
@@ -124,7 +124,7 @@
                 <button
                     type="button"
                     :class="['toolbar-btn', { active: textDecoration === 'line-through' }]"
-                    title="Üstü çizili"
+                    :title="$t('strikethrough')"
                     @click="textDecoration = textDecoration === 'line-through' ? 'none' : 'line-through'"
                 >
                     <span class="toolbar-icon strikethrough">S</span>
@@ -133,7 +133,7 @@
                 <button
                     type="button"
                     :class="['toolbar-btn', { active: fontVariantValue === 'small-caps' }]"
-                    title="Küçük büyük harf"
+                    :title="$t('small_caps')"
                     @click="fontVariantValue = fontVariantValue === 'small-caps' ? 'normal' : 'small-caps'"
                 >
                     <span class="toolbar-icon small-caps">Sc</span>
@@ -142,10 +142,10 @@
         </div>
         
         <div class="style-group">
-            <label>Metin gölgesi</label>
+            <label>{{ $t('text_shadow') }}</label>
             <div class="shadow-controls">
                 <div class="shadow-row">
-                    <label class="small-label">Renk</label>
+                    <label class="small-label">{{ $t('color') }}</label>
                     <input
                         v-model="textShadowColor"
                         type="color"
@@ -153,7 +153,7 @@
                     >
                 </div>
                 <div class="shadow-row">
-                    <label class="small-label">X kayması: <span class="value">{{ textShadowOffsetX }}px</span></label>
+                    <label class="small-label">{{ $t('offset_x') }} <span class="value">{{ textShadowOffsetX }}px</span></label>
                     <input
                         v-model.number="textShadowOffsetX"
                         type="range"
@@ -164,7 +164,7 @@
                     >
                 </div>
                 <div class="shadow-row">
-                    <label class="small-label">Y kayması: <span class="value">{{ textShadowOffsetY }}px</span></label>
+                    <label class="small-label">{{ $t('offset_y') }} <span class="value">{{ textShadowOffsetY }}px</span></label>
                     <input
                         v-model.number="textShadowOffsetY"
                         type="range"
@@ -175,7 +175,7 @@
                     >
                 </div>
                 <div class="shadow-row">
-                    <label class="small-label">Bulanıklık: <span class="value">{{ textShadowBlur }}px</span></label>
+                    <label class="small-label">{{ $t('blur') }} <span class="value">{{ textShadowBlur }}px</span></label>
                     <input
                         v-model.number="textShadowBlur"
                         type="range"
@@ -189,7 +189,7 @@
         </div>
         
         <div class="style-group">
-            <label>Döndürme</label>
+            <label>{{ $t('rotation') }}</label>
             <input
                 v-model.number="textRotation"
                 type="range"
@@ -202,7 +202,7 @@
         </div>
         
         <div class="style-group">
-            <label>Opaklık</label>
+            <label>{{ $t('opacity') }}</label>
             <input
                 v-model.number="textOpacity"
                 type="range"

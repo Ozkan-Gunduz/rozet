@@ -19,6 +19,10 @@ npm test     # Vitest
 npm run build    # üretim derlemesi (Cloudflare Workers)
 ```
 
+## Arayüz metinleri
+
+Sitedeki tüm metinler `i18n/locales/tr.json` ve `i18n/locales/en.json` dosyalarında. Yeni bir metin eklerken iki dosyaya da aynı anahtarı ekle; şablonda `{{ $t('anahtar') }}`, script içinde `const { t } = useI18n()` ile kullan.
+
 ## Yeni hazır rozet eklemek
 
 1. SVG dosyasını `public/badges/` içine koy (ör. `cay-ile-derlendi.svg`).
