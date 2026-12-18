@@ -25,6 +25,13 @@ npm test
 npm run build    # Cloudflare Workers için derleme
 ```
 
+## Yayına alma
+
+```bash
+npx wrangler login   # ilk seferde, tarayıcıdan Cloudflare hesabına bağlanır
+npm run deploy       # derler ve rozet.dev'e yayınlar
+```
+
 Nuxt 4 ile yazıldı, Cloudflare Workers üzerinde çalışır. Ayrıntılar için [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Teşekkür

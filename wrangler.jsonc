@@ -1,25 +1,24 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "rozet",
-	"main": "./dist/server/index.mjs",
+	"main": "./.output/server/index.mjs",
 	"compatibility_date": "2025-07-15",
 	"compatibility_flags": [
 		"nodejs_compat"
 	],
 	"assets": {
-		"directory": "./dist/public/",
+		"directory": "./.output/public/",
 		"binding": "ASSETS"
 	},
 	"observability": {
 		"enabled": true
 	},
-	// rozet.dev Cloudflare hesabına eklendikten sonra bu satırların yorumunu kaldır
-	// "routes": [
-	// 	{
-	// 		"pattern": "rozet.dev",
-	// 		"zone_name": "rozet.dev",
-	// 		"custom_domain": true
-	// 	}
-	// ],
+	// rozet.dev aynı Cloudflare hesabında: deploy sırasında DNS kaydı ve SSL sertifikası otomatik oluşur
+	"routes": [
+		{
+			"pattern": "rozet.dev",
+			"custom_domain": true
+		}
+	],
 	"vars": {}
 }
