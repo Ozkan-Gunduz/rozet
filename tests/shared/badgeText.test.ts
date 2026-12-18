@@ -25,6 +25,7 @@ describe("transformBadgeText", () =>
         expect(transformBadgeText("build passing", "uppercase")).toBe("BUILD PASSING");
         expect(transformBadgeText("made with linux", "uppercase")).toBe("MADE WITH LINUX");
         expect(transformBadgeText("LINUX", "lowercase")).toBe("linux");
+        expect(transformBadgeText("ci/cd hazır", "uppercase")).toBe("CI/CD HAZIR");
     });
 
     it("keeps Turkish casing for Turkish words", () =>

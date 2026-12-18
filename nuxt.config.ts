@@ -47,6 +47,12 @@ export default defineNuxtConfig(
                     headers: { crossOriginResourcePolicy: "cross-origin" },
                 },
             },
+            ["/b/**"]: {
+                security: {
+                    rateLimiter: false,
+                    headers: { crossOriginResourcePolicy: "cross-origin" },
+                },
+            },
             ["/badges/**"]: {
                 security: {
                     rateLimiter: false,
@@ -311,6 +317,7 @@ export default defineNuxtConfig(
             ],
             disallow: [
                 "/api/",
+                "/b/",
             ],
             debug: process.env.NODE_ENV === "development",
         },

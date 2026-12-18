@@ -1,6 +1,6 @@
 # Rozet
 
-![Rozet](https://rozet.dev/api/badges/generate?primaryLabel=%C3%A7ay%20ile&secondaryLabel=derlendi&primaryBGColor=%23E30A17&secondaryBGColor=%231F2937)
+![Rozet](https://rozet.dev/b/%C3%A7ay_ile/derlendi?c=e30a17,1f2937)
 
 **README rozetleri, Türkçe.** Projen için SVG rozetler oluştur: görsel oluşturucuyla tasarla ya da tek bir URL ile API'den üret.
 
@@ -12,7 +12,7 @@
 ## Kullanım
 
 ```markdown
-![Rozet](https://rozet.dev/api/badges/generate?primaryLabel=çay%20ile&secondaryLabel=derlendi)
+![Rozet](https://rozet.dev/b/%C3%A7ay_ile/derlendi)
 ```
 
 Tüm parametreler için sitedeki [API dokümanına](https://rozet.dev/api) bak.

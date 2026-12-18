@@ -42,6 +42,18 @@ function matchKey(word : string) : string
         .replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}+#]+$/gu, "");
 }
 
+function isEnglishWord(key : string) : boolean
+{
+    return ENGLISH_WORDS.has(key) || TECH_PHRASES.has(key) || (key.length > 4 && key.endsWith("ing"));
+}
+
+// "ci/cd", "node.js-cli": every part that would change under Turkish casing is English
+function isEnglishCompound(key : string) : boolean
+{
+    const parts = key.split(/[/\-]/).filter(part => part.includes("i"));
+    return key.length > 0 && /[/\-]/.test(key) && parts.length > 0 && parts.every(isEnglishWord);
+}
+
 /**
  * Decides, word by word, whether a label written in a Turkish badge should
  * use English casing. "Spring Boot ile yazıldı" → SPRING BOOT İLE YAZILDI.
@@ -88,8 +100,8 @@ function wordLocales(words : string[], lang : BadgeLang) : BadgeLang[]
         }
         if (english[k]
             || NON_TURKISH_LETTERS.test(word)
-            || ENGLISH_WORDS.has(keys[k]!)
-            || (keys[k]!.length > 4 && keys[k]!.endsWith("ing")))
+            || isEnglishWord(keys[k]!)
+            || isEnglishCompound(keys[k]!))
         {
             locales[k] = "en";
         }
