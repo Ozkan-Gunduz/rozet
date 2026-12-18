@@ -1,10 +1,10 @@
 <template>
     <nav v-if="!isMobileDevice" class="navbar">
         <div class="nav-container">
-            <NuxtLink to="/" class="nav-brand" aria-label="For the Badge Home">
+            <NuxtLink to="/" class="nav-brand" aria-label="Rozet ana sayfa">
                 <img
                     src="/logo_black.svg"
-                    alt="For the Badge Logo"
+                    alt="Rozet logosu"
                     class="logo"
                 >
             </NuxtLink>
@@ -16,15 +16,15 @@
                 <NuxtLink
                     to="/"
                     class="nav-link"
-                >Home</NuxtLink>
+                >Ana Sayfa</NuxtLink>
                 <NuxtLink
                     to="/generator"
                     class="nav-link"
-                >Generator</NuxtLink>
+                >Oluşturucu</NuxtLink>
                 <NuxtLink
                     to="/badges"
                     class="nav-link"
-                >View All Badges</NuxtLink>
+                >Tüm Rozetler</NuxtLink>
                 <NuxtLink
                     to="/api"
                     class="nav-link"

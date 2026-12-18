@@ -14,13 +14,12 @@
             <div class="hero-content">
                 
                 <h1 class="hero-title">
-                    <span class="title-line-1">Badges for badges sake.</span>
-                    <span class="title-line-2"><span class="highlight">Because your project deserves flair</span></span>
+                    <span class="title-line-1">Rozet, rozet olsun diye.</span>
+                    <span class="title-line-2"><span class="highlight">Çünkü projen biraz süsü hak ediyor</span></span>
                 </h1>
 
                 <p class="hero-subtitle">
-                    Create custom SVG badges for your projects with precision and style.
-                    From featured designs to full customization, make your README stand out.
+                    Projelerin için SVG rozetler oluştur. Hazır tasarımlardan tam özelleştirmeye, README'n öne çıksın. Türkçe karakterler dert değil: İ, ı, ğ, ş hepsi doğru.
                 </p>
 
                 <div class="hero-actions">
@@ -28,47 +27,16 @@
                         to="/generator"
                         class="cta-button primary"
                     >
-                        Create Your Badge
+                        Rozetini Oluştur
                     </NuxtLink>
                     <NuxtLink
                         to="/badges"
                         class="cta-button secondary"
                     >
-                        Browse Collection
+                        Koleksiyona Göz At
                     </NuxtLink>
                 </div>
 
-                <!-- As Seen On Carousel -->
-                <div class="as-seen-on">
-                    <p class="as-seen-label">AS SEEN ON</p>
-                    <div class="carousel-wrapper">
-                        <div class="carousel-track">
-                            <div
-                                v-for="copyIndex in 3"
-                                :key="`partner-copy-${copyIndex}`"
-                                class="carousel-group"
-                                :aria-hidden="copyIndex > 1 ? 'true' : null"
-                            >
-                                <a
-                                    v-for="(partner, index) in partners"
-                                    :key="`${copyIndex}-${index}`"
-                                    :href="partner.link"
-                                    :title="partner.alt"
-                                    class="logo-link"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    :tabindex="copyIndex > 1 ? -1 : null"
-                                >
-                                    <img
-                                        :src="partner.url"
-                                        :alt="partner.alt"
-                                        class="logo-image"
-                                    >
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </section>
@@ -79,40 +47,6 @@ import { ref, onMounted } from "vue";
 
 const dotMatrix = ref(null);
 const dots = ref([]);
-
-// Partner logos for "As Seen On" carousel
-const partners = [
-    {
-        url: "/press-logos/yahoo-finance.png",
-        link: `https://finance.yahoo.com/news/badge-unveils-first-line-merchandise-212400846.html`,
-        alt: "Yahoo Finance",
-    },
-    {
-        url: "/press-logos/associated-press.png",
-        link: `https://apnews.com/press-release/newsfile/illinois-chicago-design-marketing-and-advertising-9598bd632b094b9ba8f100dd5a844e91`,
-        alt: "Associated Press",
-    },
-    {
-        url: "/press-logos/business-insider.png",
-        link: `https://markets.businessinsider.com/news/stocks/for-the-badge-unveils-first-line-of-merchandise-featuring-customizable-badges-1033413383`,
-        alt: "Business Insider",
-    },
-    {
-        url: "/press-logos/marketwatch.png",
-        link: `https://www.marketwatch.com/press-release/for-the-badge-unveils-first-line-of-merchandise-featuring-customizable-badges-3337b24f?mod=search_headline`,
-        alt: "MarketWatch",
-    },
-    {
-        url: "/press-logos/lead-dev.png",
-        link: `https://leaddev.com`,
-        alt: "Lead Dev",
-    },
-    {
-        url: "/press-logos/web-creator-box.png",
-        link: `https://www.webcreatorbox.com`,
-        alt: "Web Creator Box",
-    },
-];
 
 // Generate random dots for the matrix background
 const generateDots = () =>

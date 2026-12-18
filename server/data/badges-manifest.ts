@@ -314,11 +314,6 @@ export const badges: Badge[] = [
         "name": "For You"
     },
     {
-        "filename": "fuck-it-ship-it.svg",
-        "path": "/badges/fuck-it-ship-it.svg",
-        "name": "Fuck It Ship It"
-    },
-    {
         "filename": "gluten-free.svg",
         "path": "/badges/gluten-free.svg",
         "name": "Gluten Free"
@@ -685,6 +680,6 @@ export const badges: Badge[] = [
     }
 ];
 
-export const count = 135;
+export const count = 134;
 
 export default { badges, count };

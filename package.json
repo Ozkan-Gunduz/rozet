@@ -1,23 +1,24 @@
 {
-    "name": "forthebadge",
-    "version": "4.0.0",
-    "description": "Badges for badges' sake - Create and share fun developer badges",
-    "author": "For the Badge Contributors",
+    "name": "rozet",
+    "version": "1.0.0",
+    "description": "Rozet - README rozetleri, Türkçe. For the Badge projesinden türetilmiştir.",
+    "author": "Rozet katkıcıları",
     "license": "MIT",
-    "homepage": "https://forthebadge.com",
+    "homepage": "https://rozet.dev",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/forthebadge/for-the-badge.git"
+        "url": "git+https://github.com/Ozkan-Gunduz/for-the-badge.git"
     },
     "bugs": {
-        "url": "https://github.com/forthebadge/for-the-badge/issues"
+        "url": "https://github.com/Ozkan-Gunduz/for-the-badge/issues"
     },
     "keywords": [
+        "rozet",
         "badges",
         "readme",
         "github",
-        "developer",
         "svg",
+        "turkce",
         "nuxt",
         "cloudflare"
     ],

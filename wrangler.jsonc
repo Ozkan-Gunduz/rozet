@@ -1,6 +1,6 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "forthebadge-v4",
+	"name": "rozet",
 	"main": "./dist/server/index.mjs",
 	"compatibility_date": "2025-07-15",
 	"compatibility_flags": [
@@ -13,11 +13,11 @@
 	"observability": {
 		"enabled": true
 	},
-	// Configure your custom domain (optional)
+	// rozet.dev Cloudflare hesabına eklendikten sonra bu satırların yorumunu kaldır
 	// "routes": [
 	// 	{
-	// 		"pattern": "yourdomain.com",
-	// 		"zone_name": "yourdomain.com",
+	// 		"pattern": "rozet.dev",
+	// 		"zone_name": "rozet.dev",
 	// 		"custom_domain": true
 	// 	}
 	// ],

@@ -15,30 +15,13 @@ export default defineNuxtConfig(
         ssr: true,
         app: {
             head: {
-                title: "For the Badge - Badges for badges sake",
-                htmlAttrs: { lang: "en" },
+                title: "Rozet - README rozetleri, Türkçe",
+                htmlAttrs: { lang: "tr" },
                 meta: [],
                 link: [],
             },
         },
         prerender: false,
-        // prerender: {
-        //     crawlLinks: true,
-        //     routes: [
-        //         "/",
-        //         "/sitemap.xml",
-        //         "/robots.txt",
-        //         "/company/about",
-        //         "/company/contact",
-        //         "/company/roadmap",
-        //         "/legal/cookies",
-        //         "/legal/gdpr",
-        //         "/legal/privacy",
-        //         "/legal/terms",
-        //         "/viewer",
-        //     ],
-        //     ignore: ["/api", "/admin"],
-        // },
         devtools: { enabled: true },
         debug: process.env.NODE_ENV === "development",
         css: ["~/assets/css/scroll-improvements.css"],
@@ -50,23 +33,10 @@ export default defineNuxtConfig(
             // === RENDERING MODES ===
             ["/"]: { prerender: false },
 
-            ["/app"]: { ssr: false },
-            ["/app/**"]: { ssr: false },
-
-            ["/viewer"]: { ssr: false },
-
-            ["/company/**"]: { prerender: false },
-            ["/legal/**"]: { prerender: false },
             ["/images/badges/**"]: {
                 redirect: {
                     to: "/badges/**",
                     statusCode: 301,
-                },
-            },
-            ["/api/_auth/**"]: { csurf: false },
-            ["/api/badges"]: {
-                security: {
-                    xssValidator: false,
                 },
             },
             // Badges are embedded in READMEs and other sites: allow cross-origin
@@ -247,7 +217,7 @@ export default defineNuxtConfig(
             // CORS configuration
             corsHandler: {
                 origin: process.env.NODE_ENV === "production"
-                    ? ["https://forthebadge.com"]
+                    ? ["https://rozet.dev"]
                     : "*",
                 methods: [
                     "GET",
@@ -326,23 +296,19 @@ export default defineNuxtConfig(
             blockAiBots: false,
             allow: [
                 "/",
-                "/company/about",
-                "/company/contact",
-                "/company/roadmap",
-                "/legal/cookies",
-                "/legal/gdpr",
-                "/legal/privacy",
-                "/legal/terms",
-                "/viewer",
+                "/generator",
+                "/badges",
+                "/api",
+                "/gizlilik",
             ],
             disallow: [
-                "/api",
+                "/api/",
             ],
             debug: process.env.NODE_ENV === "development",
         },
         site: {
-            url: "https://forthebadge.com",
-            name: "For the Badge - Badges for badges sake",
+            url: "https://rozet.dev",
+            name: "Rozet - README rozetleri, Türkçe",
             indexable: process.env.NODE_ENV === "production",
             debug: process.env.NODE_ENV === "development",
             trailingSlash: true,

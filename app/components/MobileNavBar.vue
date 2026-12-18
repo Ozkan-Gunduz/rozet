@@ -3,7 +3,7 @@
         <!-- Top Bar -->
         <header class="mobile-top-bar">
             <NuxtLink to="/" class="top-bar-logo">
-                <img src="/logo_black.svg" alt="For the Badge" class="logo-img">
+                <img src="/logo_black.svg" alt="Rozet logosu" class="logo-img">
             </NuxtLink>
             
             <button class="top-bar-menu" @click="showMenu = true">
@@ -19,21 +19,21 @@
                 <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z" />
                 </svg>
-                <span class="nav-label">Home</span>
+                <span class="nav-label">Ana Sayfa</span>
             </NuxtLink>
 
             <NuxtLink to="/generator" class="nav-item" :class="{ active: currentRoute === '/generator' }">
                 <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z" />
                 </svg>
-                <span class="nav-label">Generator</span>
+                <span class="nav-label">Oluşturucu</span>
             </NuxtLink>
 
             <NuxtLink to="/badges" class="nav-item" :class="{ active: currentRoute === '/badges' }">
                 <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M5,3H19A2,2 0 0,1 21,5V19A2,2 0 0,1 19,21H5A2,2 0 0,1 3,19V5A2,2 0 0,1 5,3M7,7V9H17V7H7M7,11V13H17V11H7M7,15V17H14V15H7Z" />
                 </svg>
-                <span class="nav-label">Badges</span>
+                <span class="nav-label">Rozetler</span>
             </NuxtLink>
 
             <NuxtLink to="/api" class="nav-item" :class="{ active: currentRoute === '/api' }">
@@ -57,8 +57,8 @@
                                 <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z" />
                             </svg>
                         </div>
-                        <h3>For the Badge</h3>
-                        <p>Badge Creation Service</p>
+                        <h3>Rozet</h3>
+                        <p>README rozetleri, Türkçe</p>
                     </div>
 
                     <!-- Menu Items -->
@@ -67,7 +67,7 @@
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z" />
                             </svg>
-                            <span>Home</span>
+                            <span>Ana Sayfa</span>
                             <svg class="menu-arrow" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" />
                             </svg>
@@ -77,7 +77,7 @@
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z" />
                             </svg>
-                            <span>Badge Generator</span>
+                            <span>Rozet Oluşturucu</span>
                             <svg class="menu-arrow" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" />
                             </svg>
@@ -87,7 +87,7 @@
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M5,3H19A2,2 0 0,1 21,5V19A2,2 0 0,1 19,21H5A2,2 0 0,1 3,19V5A2,2 0 0,1 5,3M7,7V9H17V7H7M7,11V13H17V11H7M7,15V17H14V15H7Z" />
                             </svg>
-                            <span>Browse Badges</span>
+                            <span>Rozetlere Göz At</span>
                             <svg class="menu-arrow" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" />
                             </svg>
@@ -97,7 +97,7 @@
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M3,6H21V8H3V6M3,16H21V18H3V16M3,11H21V13H3V11Z" />
                             </svg>
-                            <span>API Docs</span>
+                            <span>API Dokümanı</span>
                             <svg class="menu-arrow" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" />
                             </svg>

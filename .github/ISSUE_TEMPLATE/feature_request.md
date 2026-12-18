@@ -1,20 +1,15 @@
 ---
-name: Feature Request
-about: Suggest an idea for For the Badge
-title: '[Feature] '
+name: Özellik önerisi
+about: Rozet için bir fikir öner
+title: '[Öneri] '
 labels: enhancement
 assignees: ''
 ---
 
-## Problem Statement
-A clear description of what problem this feature would solve.
-Ex. I'm always frustrated when [...]
+## Hangi sorunu çözüyor?
 
-## Proposed Solution
-A clear description of what you want to happen.
+## Önerin
 
-## Alternatives Considered
-Any alternative solutions or features you've considered.
+## Düşündüğün alternatifler
 
-## Additional Context
-Add any other context, mockups, or screenshots about the feature request here.
+## Ek bilgi
