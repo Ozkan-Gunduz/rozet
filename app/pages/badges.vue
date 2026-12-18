@@ -7,8 +7,8 @@
         <MobileNavBar v-if="isMobile" />
 
         <SubPageHeader
-            title="Tüm Rozetler"
-            :subtitle="`${allBadges.length} rozet, hepsi kopyalanmaya hazır`"
+            :title="$t('badges_title')"
+            :subtitle="$t('badges_subtitle', { count: allBadges.length })"
         >
             <div class="search-wrapper">
                 <svg
@@ -23,13 +23,13 @@
                 <input
                     v-model="searchQuery"
                     type="text"
-                    placeholder="Rozet ara..."
+                    :placeholder="$t('search_badges')"
                     class="search-input"
                 >
             </div>
 
             <p v-if="searchQuery.trim()" class="results-count">
-                {{ totalResults }} sonuç
+                {{ $t('results_count', totalResults) }}
             </p>
         </SubPageHeader>
 
@@ -51,8 +51,8 @@
                         </svg>
                     </div>
                     <div class="filter-text">
-                        <span class="filter-label">Resmi</span>
-                        <span class="filter-description">Seçilmiş koleksiyon</span>
+                        <span class="filter-label">{{ $t('official') }}</span>
+                        <span class="filter-description">{{ $t('curated_collection') }}</span>
                     </div>
                     <span class="badge-count">{{ allBadges.length }}</span>
                 </button>
@@ -60,7 +60,7 @@
 
             <div v-if="isLoadingBadges" class="loading-state">
                 <div class="spinner" />
-                <p>Rozetler yükleniyor...</p>
+                <p>{{ $t('loading_badges') }}</p>
             </div>
 
             <div v-else-if="badgesError" class="error-state">
@@ -72,7 +72,7 @@
                 >
                     <path d="M13,14H11V10H13M13,18H11V16H13M1,21H23L12,2L1,21Z" />
                 </svg>
-                <h2>Rozetler Yüklenemedi</h2>
+                <h2>{{ $t('error_loading_badges') }}</h2>
                 <p>{{ badgesError }}</p>
             </div>
 
@@ -85,8 +85,8 @@
                 >
                     <path d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z" />
                 </svg>
-                <h2>Rozet bulunamadı</h2>
-                <p>Başka bir kelimeyle dene</p>
+                <h2>{{ $t('no_badges_found') }}</h2>
+                <p>{{ $t('try_a_different_search_term') }}</p>
             </div>
 
             <div v-else>
@@ -117,7 +117,7 @@
                                 {{ badge.name }}
                             </p>
                             <div class="badge-actions">
-                                <button class="action-btn" title="SVG indir" @click="downloadBadge(badge)">
+                                <button class="action-btn" :title="$t('download_svg')" @click="downloadBadge(badge)">
                                     <svg
                                         width="18"
                                         height="18"
@@ -127,7 +127,7 @@
                                         <path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z" />
                                     </svg>
                                 </button>
-                                <button class="action-btn" title="Markdown kopyala" @click="copyBadgeMarkdown(badge)">
+                                <button class="action-btn" :title="$t('copy_markdown')" @click="copyBadgeMarkdown(badge)">
                                     <svg
                                         width="18"
                                         height="18"
@@ -137,7 +137,7 @@
                                         <path d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z" />
                                     </svg>
                                 </button>
-                                <button class="action-btn" title="URL kopyala" @click="copyBadgeURL(badge)">
+                                <button class="action-btn" :title="$t('copy_url')" @click="copyBadgeURL(badge)">
                                     <svg
                                         width="18"
                                         height="18"
@@ -171,6 +171,8 @@
 import { computed, onMounted } from "vue";
 
 import { isMobileDevice } from "~/utils/deviceDetection";
+
+const { t } = useI18n();
 
 interface Badge {
     name: string;
@@ -209,13 +211,13 @@ onMounted(async () =>
         }
         else
         {
-            badgesError.value = response.error || "Rozetler yüklenemedi";
+            badgesError.value = response.error || t("badges_load_failed");
         }
     }
     catch (error)
     {
         console.error("Error fetching badges:", error);
-        badgesError.value = "Rozetler yüklenemedi";
+        badgesError.value = t("badges_load_failed");
     }
     finally
     {
@@ -287,7 +289,7 @@ function downloadBadge(badge : Badge)
 
     toast.value = {
         show: true,
-        message: "Rozet indirildi!",
+        message: t("toast_badge_downloaded"),
         type: "success",
     };
 }
@@ -300,14 +302,14 @@ function copyBadgeMarkdown(badge : Badge)
     {
         toast.value = {
             show: true,
-            message: "Markdown panoya kopyalandı!",
+            message: t("toast_markdown_copied"),
             type: "success",
         };
     }).catch(() =>
     {
         toast.value = {
             show: true,
-            message: "Markdown kopyalanamadı",
+            message: t("toast_markdown_failed"),
             type: "error",
         };
     });
@@ -320,14 +322,14 @@ function copyBadgeURL(badge : Badge)
     {
         toast.value = {
             show: true,
-            message: "URL panoya kopyalandı!",
+            message: t("toast_url_copied"),
             type: "success",
         };
     }).catch(() =>
     {
         toast.value = {
             show: true,
-            message: "URL kopyalanamadı",
+            message: t("toast_url_failed"),
             type: "error",
         };
     });

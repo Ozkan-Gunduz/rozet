@@ -1,34 +1,40 @@
 <template>
     <nav v-if="!isMobileDevice" class="navbar">
         <div class="nav-container">
-            <NuxtLink to="/" class="nav-brand" aria-label="Rozet ana sayfa">
+            <NuxtLinkLocale to="/" class="nav-brand" :aria-label="$t('rozet_home')">
                 <img
                     src="/logo_black.svg"
-                    alt="Rozet logosu"
+                    :alt="$t('rozet_logo')"
                     class="logo"
                 >
-            </NuxtLink>
+            </NuxtLinkLocale>
 
             <div
                 class="nav-links"
                 :class="{ active: mobileMenuOpen }"
             >
-                <NuxtLink
+                <NuxtLinkLocale
                     to="/"
                     class="nav-link"
-                >Ana Sayfa</NuxtLink>
-                <NuxtLink
+                >{{ $t('home') }}</NuxtLinkLocale>
+                <NuxtLinkLocale
                     to="/generator"
                     class="nav-link"
-                >Oluşturucu</NuxtLink>
-                <NuxtLink
+                >{{ $t('generator') }}</NuxtLinkLocale>
+                <NuxtLinkLocale
                     to="/badges"
                     class="nav-link"
-                >Tüm Rozetler</NuxtLink>
-                <NuxtLink
+                >{{ $t('view_all_badges') }}</NuxtLinkLocale>
+                <NuxtLinkLocale
                     to="/api"
                     class="nav-link"
-                >API</NuxtLink>
+                >{{ $t('api') }}</NuxtLinkLocale>
+                <NuxtLink
+                    :to="switchLocalePath(otherLocale)"
+                    class="nav-link lang-switch"
+                    :hreflang="otherLocale"
+                    :lang="otherLocale"
+                >{{ $t('switch_to_other_language') }}</NuxtLink>
             </div>
 
             <button
@@ -45,7 +51,7 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref, computed } from "vue";
 import { isMobileDevice as checkMobile } from '~/utils/deviceDetection';
 
 // Mobile detection - check at script level to prevent flash
@@ -57,6 +63,11 @@ if (import.meta.client) {
 
 // Mobile menu state
 const mobileMenuOpen = ref(false);
+
+// Language switcher: same page in the other language
+const { locale } = useI18n();
+const switchLocalePath = useSwitchLocalePath();
+const otherLocale = computed(() => (locale.value === "tr" ? "en" : "tr"));
 </script>
 
 <style scoped>
@@ -603,5 +614,10 @@ const mobileMenuOpen = ref(false);
     color: #5a67d8;
     border-color: rgba(102, 126, 234, 0.5);
   }
+}
+.lang-switch {
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 0.35rem 0.75rem;
 }
 </style>

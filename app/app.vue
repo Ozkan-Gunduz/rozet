@@ -1,21 +1,27 @@
 <script lang="ts" setup>
-const desc = "Rozet - Projelerin için README rozetleri oluştur. Türkçe karakter desteği, görsel oluşturucu ve ücretsiz API ile SVG rozetler.";
+const { t } = useI18n();
+
 useSeoMeta({
-    description: desc,
-    ogTitle: "Rozet - README rozetleri, Türkçe",
-    ogDescription: desc,
-    ogUrl: "https://rozet.dev",
-    twitterTitle: "Rozet - README rozetleri, Türkçe",
-    twitterDescription: desc,
+    description: () => t("site_description"),
+    ogTitle: () => `Rozet - ${t("site_title")}`,
+    ogDescription: () => t("site_description"),
+    twitterTitle: () => `Rozet - ${t("site_title")}`,
+    twitterDescription: () => t("site_description"),
     twitterCard: "summary_large_image",
 });
-useHead({
-    htmlAttrs: { lang: "tr" },
+
+// <html lang>, canonical and hreflang links for the Turkish and English pages
+const i18nHead = useLocaleHead({ dir: true, lang: true, seo: true });
+useHead(() => ({
+    title: t("site_title"),
+    htmlAttrs: { lang: i18nHead.value.htmlAttrs?.lang },
     link: [
         { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
         { rel: "icon", type: "image/png", href: "/favicon.png" },
+        ...(i18nHead.value.link ?? []),
     ],
-});
+    meta: [ ...(i18nHead.value.meta ?? []) ],
+}));
 
 const show = ref(false);
 </script>

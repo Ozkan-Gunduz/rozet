@@ -16,12 +16,12 @@
                     <div class="nav-brand">
                         <img
                             src="/logo_black.svg"
-                            alt="Rozet logosu"
+                            :alt="$t('rozet_logo')"
                             class="logo"
                         >
                     </div>
                     <p class="brand-tagline">
-                        Rozet, rozet olsun diye.
+                        {{ $t('badges_for_badges_sake') }}
                     </p>
                     <div class="social-links">
                         <a
@@ -29,7 +29,7 @@
                             target="_blank"
                             rel="noopener noreferrer"
                             class="social-link github"
-                            aria-label="Rozet GitHub sayfası"
+                            :aria-label="$t('rozet_on_github')"
                         >
                             <svg
                                 width="20"
@@ -47,52 +47,52 @@
                 <div class="footer-links">
                     <div class="link-group">
                         <h4 class="link-title">
-                            Ürün
+                            {{ $t('product') }}
                         </h4>
-                        <NuxtLink
+                        <NuxtLinkLocale
                             to="/generator"
                             class="footer-link"
-                        >Rozet Oluşturucu</NuxtLink>
-                        <NuxtLink
+                        >{{ $t('badge_generator') }}</NuxtLinkLocale>
+                        <NuxtLinkLocale
                             to="/badges"
                             class="footer-link"
-                        >Tüm Rozetler</NuxtLink>
-                        <NuxtLink
+                        >{{ $t('view_all_badges') }}</NuxtLinkLocale>
+                        <NuxtLinkLocale
                             to="/api"
                             class="footer-link"
-                        >API Dokümanı</NuxtLink>
+                        >{{ $t('api_docs') }}</NuxtLinkLocale>
                         <a
                             v-if="isHomePage"
                             href="#featured"
                             class="footer-link"
-                        >Öne Çıkanlar</a>
-                        <NuxtLink
+                        >{{ $t('featured') }}</a>
+                        <NuxtLinkLocale
                             v-else
                             to="/#featured"
                             class="footer-link"
-                        >Öne Çıkanlar</NuxtLink>
+                        >{{ $t('featured') }}</NuxtLinkLocale>
                     </div>
 
                     <div class="link-group">
                         <h4 class="link-title">
-                            Proje
+                            {{ $t('project') }}
                         </h4>
                         <a
                             href="https://github.com/Ozkan-Gunduz/rozet"
                             target="_blank"
                             rel="noopener noreferrer"
                             class="footer-link"
-                        >Kaynak kod</a>
+                        >{{ $t('source_code') }}</a>
                         <a
                             href="https://github.com/Ozkan-Gunduz/rozet/issues/new/choose"
                             target="_blank"
                             rel="noopener noreferrer"
                             class="footer-link"
-                        >Hata bildir / öneri</a>
-                        <NuxtLink
-                            to="/gizlilik"
+                        >{{ $t('report_a_bug_suggest') }}</a>
+                        <NuxtLinkLocale
+                            :to="{ name: 'gizlilik' }"
                             class="footer-link"
-                        >Gizlilik</NuxtLink>
+                        >{{ $t('privacy') }}</NuxtLinkLocale>
                     </div>
                 </div>
             </div>
@@ -100,7 +100,10 @@
             <div class="footer-bottom">
                 <div class="footer-disclaimer">
                     <p class="disclaimer-text">
-                        © {{ currentYear }} Rozet · MIT lisanslı, <a href="https://github.com/forthebadge/for-the-badge" target="_blank" rel="noopener noreferrer">For the Badge</a> projesinden türetilmiştir.
+                        <i18n-t keypath="footer_license" tag="span" scope="global">
+                            <template #year>{{ currentYear }}</template>
+                            <template #ftb><a href="https://github.com/forthebadge/for-the-badge" target="_blank" rel="noopener noreferrer">For the Badge</a></template>
+                        </i18n-t>
                     </p>
                 </div>
             </div>
@@ -116,7 +119,8 @@ const route = useRoute();
 const currentYear = new Date().getFullYear();
 
 // Check if we're on the home page
-const isHomePage = computed(() => route.path === "/");
+const localePath = useLocalePath();
+const isHomePage = computed(() => route.path === localePath("/"));
 
 // Generate particles for the background
 const generateParticles = () =>

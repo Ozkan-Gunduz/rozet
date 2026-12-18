@@ -4,62 +4,52 @@
         <MobileNavBar v-if="isMobile" />
 
         <SubPageHeader
-            title="Gizlilik"
-            subtitle="Rozet hangi verileri işliyor, kısaca"
+            :title="$t('privacy')"
+            :subtitle="$t('what_data_rozet_processes_in_short')"
         />
 
         <main class="privacy-content">
             <section>
-                <h2>Kısaca</h2>
+                <h2>{{ $t('in_short') }}</h2>
                 <p>
-                    Rozet'te üyelik, giriş, ödeme ya da form yok. Senden ad, e-posta veya başka bir
-                    kişisel bilgi istemiyoruz ve reklam ya da takip çerezi kullanmıyoruz.
+                    {{ $t('rozet_has_no_sign_up_login_payments_or') }}
                 </p>
             </section>
 
             <section>
-                <h2>Rozetler nasıl üretiliyor?</h2>
+                <h2>{{ $t('how_are_badges_made') }}</h2>
                 <p>
-                    Rozetin metni ve renkleri adresteki parametrelerden gelir (örneğin
-                    <code>/api/badges/generate?primaryLabel=çay ile</code>). Bu parametreler bir
-                    veritabanına kaydedilmez; SVG istek anında üretilir ve tarayıcılar ile CDN
-                    tarafından önbelleğe alınır. Rozet metnine kişisel bilgi yazmamanı öneririz,
-                    çünkü adres README'ler gibi herkese açık yerlerde görünür.
+                    {{ $t('a_badge_s_text_and_colors_come_from_the') }}
+                    <code>/api/badges/generate?primaryLabel=çay ile</code>{{ $t('these_parameters_are_not_stored_in_a') }}
                 </p>
             </section>
 
             <section>
-                <h2>Barındırma ve sunucu kayıtları</h2>
+                <h2>{{ $t('hosting_and_server_logs') }}</h2>
                 <p>
-                    Site Cloudflare üzerinde çalışır. Her web sitesinde olduğu gibi, istekler
-                    sırasında IP adresi, tarayıcı bilgisi ve istenen adres gibi teknik veriler
-                    Cloudflare tarafından güvenlik ve işletim amacıyla işlenebilir. Bu veriler
-                    Cloudflare'in kendi gizlilik politikasına tabidir.
+                    {{ $t('the_site_runs_on_cloudflare_as_with_any') }}
                 </p>
             </section>
 
             <section>
-                <h2>Çerezler</h2>
+                <h2>{{ $t('cookies') }}</h2>
                 <p>
-                    Reklam, analiz ya da takip çerezi kullanmıyoruz. Site, yeni bir sürüm
-                    yayınlandığında sayfanın güncel kalması gibi yalnızca teknik amaçlarla
-                    tarayıcı depolaması kullanabilir.
+                    {{ $t('we_use_no_advertising_analytics_or') }}
                 </p>
             </section>
 
             <section>
-                <h2>Açık kaynak</h2>
+                <h2>{{ $t('open_source') }}</h2>
                 <p>
-                    Rozet açık kaynaktır; sitenin ne yaptığını kaynak koddan
-                    doğrudan görebilirsin.
+                    {{ $t('rozet_is_open_source_you_can_see_exactly') }}
                 </p>
             </section>
 
             <section>
-                <h2>İletişim</h2>
+                <h2>{{ $t('contact') }}</h2>
                 <p>
-                    Soru ve talepler için
-                    <a :href="issuesUrl" target="_blank" rel="noopener noreferrer">GitHub üzerinden bir kayıt (issue) açabilirsin</a>.
+                    {{ $t('for_questions_and_requests') }}
+                    <a :href="issuesUrl" target="_blank" rel="noopener noreferrer">{{ $t('open_an_issue_on_github') }}</a>.
                 </p>
             </section>
         </main>
@@ -72,6 +62,8 @@
 import { computed } from "vue";
 
 import { isMobileDevice } from "~/utils/deviceDetection";
+
+const { t } = useI18n();
 
 const issuesUrl = "https://github.com/Ozkan-Gunduz/rozet/issues/new/choose";
 
@@ -86,11 +78,15 @@ const isMobile = computed(() =>
 });
 
 useSeoMeta({
-    title: "Gizlilik",
-    description: "Rozet hangi verileri işliyor: üyelik yok, takip çerezi yok, rozetler adresteki parametrelerden üretilir.",
+    title: () => t("privacy_title"),
+    description: () => t("privacy_description"),
 });
 
-definePageMeta({ layout: false });
+definePageMeta({
+    layout: false,
+    // Turkish /gizlilik, English /en/privacy
+    i18n: { paths: { en: "/privacy" } },
+});
 </script>
 
 <style scoped>

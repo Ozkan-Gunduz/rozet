@@ -2,9 +2,9 @@
     <div class="mobile-nav-wrapper">
         <!-- Top Bar -->
         <header class="mobile-top-bar">
-            <NuxtLink to="/" class="top-bar-logo">
-                <img src="/logo_black.svg" alt="Rozet logosu" class="logo-img">
-            </NuxtLink>
+            <NuxtLinkLocale to="/" class="top-bar-logo">
+                <img src="/logo_black.svg" :alt="$t('rozet_logo')" class="logo-img">
+            </NuxtLinkLocale>
             
             <button class="top-bar-menu" @click="showMenu = true">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
@@ -15,33 +15,33 @@
 
         <!-- Bottom Navigation -->
         <nav class="mobile-bottom-nav">
-            <NuxtLink to="/" class="nav-item" :class="{ active: currentRoute === '/' }">
+            <NuxtLinkLocale to="/" class="nav-item" :class="{ active: currentRoute === localePath('/') }">
                 <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z" />
                 </svg>
-                <span class="nav-label">Ana Sayfa</span>
-            </NuxtLink>
+                <span class="nav-label">{{ $t('home') }}</span>
+            </NuxtLinkLocale>
 
-            <NuxtLink to="/generator" class="nav-item" :class="{ active: currentRoute === '/generator' }">
+            <NuxtLinkLocale to="/generator" class="nav-item" :class="{ active: currentRoute === localePath('/generator') }">
                 <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z" />
                 </svg>
-                <span class="nav-label">Oluşturucu</span>
-            </NuxtLink>
+                <span class="nav-label">{{ $t('generator') }}</span>
+            </NuxtLinkLocale>
 
-            <NuxtLink to="/badges" class="nav-item" :class="{ active: currentRoute === '/badges' }">
+            <NuxtLinkLocale to="/badges" class="nav-item" :class="{ active: currentRoute === localePath('/badges') }">
                 <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M5,3H19A2,2 0 0,1 21,5V19A2,2 0 0,1 19,21H5A2,2 0 0,1 3,19V5A2,2 0 0,1 5,3M7,7V9H17V7H7M7,11V13H17V11H7M7,15V17H14V15H7Z" />
                 </svg>
-                <span class="nav-label">Rozetler</span>
-            </NuxtLink>
+                <span class="nav-label">{{ $t('badges') }}</span>
+            </NuxtLinkLocale>
 
-            <NuxtLink to="/api" class="nav-item" :class="{ active: currentRoute === '/api' }">
+            <NuxtLinkLocale to="/api" class="nav-item" :class="{ active: currentRoute === localePath('/api') }">
                 <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M3,6H21V8H3V6M3,16H21V18H3V16M3,11H21V13H3V11Z" />
                 </svg>
-                <span class="nav-label">API</span>
-            </NuxtLink>
+                <span class="nav-label">{{ $t('api') }}</span>
+            </NuxtLinkLocale>
         </nav>
 
         <!-- Menu Slide-up -->
@@ -58,49 +58,56 @@
                             </svg>
                         </div>
                         <h3>Rozet</h3>
-                        <p>README rozetleri, Türkçe</p>
+                        <p>{{ $t('readme_badges_that_get_every_letter') }}</p>
                     </div>
 
                     <!-- Menu Items -->
                     <div class="menu-items">
-                        <NuxtLink to="/" class="menu-item" @click="showMenu = false">
+                        <NuxtLinkLocale to="/" class="menu-item" @click="showMenu = false">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z" />
                             </svg>
-                            <span>Ana Sayfa</span>
+                            <span>{{ $t('home') }}</span>
                             <svg class="menu-arrow" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" />
                             </svg>
-                        </NuxtLink>
+                        </NuxtLinkLocale>
 
-                        <NuxtLink to="/generator" class="menu-item" @click="showMenu = false">
+                        <NuxtLinkLocale to="/generator" class="menu-item" @click="showMenu = false">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z" />
                             </svg>
-                            <span>Rozet Oluşturucu</span>
+                            <span>{{ $t('badge_generator') }}</span>
                             <svg class="menu-arrow" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" />
                             </svg>
-                        </NuxtLink>
+                        </NuxtLinkLocale>
 
-                        <NuxtLink to="/badges" class="menu-item" @click="showMenu = false">
+                        <NuxtLinkLocale to="/badges" class="menu-item" @click="showMenu = false">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M5,3H19A2,2 0 0,1 21,5V19A2,2 0 0,1 19,21H5A2,2 0 0,1 3,19V5A2,2 0 0,1 5,3M7,7V9H17V7H7M7,11V13H17V11H7M7,15V17H14V15H7Z" />
                             </svg>
-                            <span>Rozetlere Göz At</span>
+                            <span>{{ $t('browse_badges') }}</span>
                             <svg class="menu-arrow" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" />
                             </svg>
-                        </NuxtLink>
+                        </NuxtLinkLocale>
 
-                        <NuxtLink to="/api" class="menu-item" @click="showMenu = false">
+                        <NuxtLinkLocale to="/api" class="menu-item" @click="showMenu = false">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M3,6H21V8H3V6M3,16H21V18H3V16M3,11H21V13H3V11Z" />
                             </svg>
-                            <span>API Dokümanı</span>
+                            <span>{{ $t('api_docs') }}</span>
                             <svg class="menu-arrow" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" />
                             </svg>
+                        </NuxtLinkLocale>
+
+                        <NuxtLink :to="switchLocalePath(otherLocale)" class="menu-item" :hreflang="otherLocale" :lang="otherLocale" @click="showMenu = false">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12,2A10,10 0 1,0 22,12A10,10 0 0,0 12,2M18.92,8H15.97C15.65,6.75 15.19,5.55 14.59,4.44C16.43,5.07 17.96,6.35 18.92,8M12,4.04C12.83,5.24 13.48,6.57 13.91,8H10.09C10.52,6.57 11.17,5.24 12,4.04M4.26,14C4.1,13.36 4,12.69 4,12C4,11.31 4.1,10.64 4.26,10H7.64C7.56,10.66 7.5,11.32 7.5,12C7.5,12.68 7.56,13.34 7.64,14H4.26M5.08,16H8.03C8.35,17.25 8.81,18.45 9.41,19.56C7.57,18.93 6.04,17.66 5.08,16M8.03,8H5.08C6.04,6.34 7.57,5.07 9.41,4.44C8.81,5.55 8.35,6.75 8.03,8M12,19.96C11.17,18.76 10.52,17.43 10.09,16H13.91C13.48,17.43 12.83,18.76 12,19.96M14.34,14H9.66C9.57,13.34 9.5,12.68 9.5,12C9.5,11.32 9.57,10.65 9.66,10H14.34C14.43,10.65 14.5,11.32 14.5,12C14.5,12.68 14.43,13.34 14.34,14M14.59,19.56C15.19,18.45 15.65,17.25 15.97,16H18.92C17.96,17.65 16.43,18.93 14.59,19.56M16.36,14C16.44,13.34 16.5,12.68 16.5,12C16.5,11.32 16.44,10.66 16.36,10H19.74C19.9,10.64 20,11.31 20,12C20,12.69 19.9,13.36 19.74,14H16.36Z" />
+                            </svg>
+                            <span>{{ $t('switch_to_other_language') }}</span>
                         </NuxtLink>
 
                     </div>
@@ -117,6 +124,11 @@ import { useRoute } from 'vue-router';
 
 const route = useRoute();
 const showMenu = ref(false);
+
+const { locale } = useI18n();
+const localePath = useLocalePath();
+const switchLocalePath = useSwitchLocalePath();
+const otherLocale = computed(() => (locale.value === 'tr' ? 'en' : 'tr'));
 
 // Current route
 const currentRoute = computed(() => route.path);

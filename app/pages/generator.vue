@@ -20,8 +20,8 @@
             
             <div class="header-container">
                 <div class="header-content">
-                    <h1>Rozet Oluşturucu</h1>
-                    <p class="subtitle">Projelerin için özel rozetler oluştur</p>
+                    <h1>{{ $t('badge_generator') }}</h1>
+                    <p class="subtitle">{{ $t('create_custom_badges_for_your_projects') }}</p>
                 </div>
             </div>
         </section>
@@ -33,8 +33,8 @@
                     <!-- Left Panel: Controls -->
                     <div class="controls-panel">
                         <div class="panel-header">
-                            <h2>Rozeti Özelleştir</h2>
-                            <p>Panel sayısını, renkleri, metni, ikonları ve stili seç</p>
+                            <h2>{{ $t('badge_customization') }}</h2>
+                            <p>{{ $t('choose_panels_colors_text_icons_and') }}</p>
                         </div>
                         <!-- Panel Selector -->
                         <div class="panel-toggle">
@@ -42,13 +42,13 @@
                                 :class="{ active: panels === 2 }"
                                 @click="setPanels(2)"
                             >
-                                2 Panel
+                                {{ $t('2_panels') }}
                             </button>
                             <button
                                 :class="{ active: panels === 3 }"
                                 @click="setPanels(3)"
                             >
-                                3 Panel
+                                {{ $t('3_panels') }}
                             </button>
                         </div>
 
@@ -56,34 +56,34 @@
                         <div class="panel-toggle lang-toggle">
                             <button
                                 :class="{ active: badgeLang === 'tr' }"
-                                title="Türkçe büyük/küçük harf kuralları: i → İ, ı → I"
+                                :title="$t('turkish_casing_rules_i_i_i')"
                                 @click="setBadgeLang('tr')"
                             >
-                                Türkçe (İ/ı)
+                                {{ $t('turkish_i') }}
                             </button>
                             <button
                                 :class="{ active: badgeLang === 'en' }"
-                                title="English casing rules: i → I"
+                                :title="$t('english_casing_rules_i_i')"
                                 @click="setBadgeLang('en')"
                             >
-                                English (I/i)
+                                {{ $t('english_i_i') }}
                             </button>
                         </div>
 
 
                         <!-- Primary Panel -->
                         <div class="control-section panel-container primary-panel" :style="{ borderLeftColor: primaryBGColor }">
-                            <div class="panel-label">Panel 1: Birinci</div>
-                            <h3>Birinci</h3>
+                            <div class="panel-label">{{ $t('panel_1_primary') }}</div>
+                            <h3>{{ $t('primary') }}</h3>
                             <input
                                 v-model="primaryLabel"
                                 type="text"
-                                placeholder="Metin gir"
+                                :placeholder="$t('enter_text')"
                                 class="text-input"
                             >
                             <div class="color-row">
                                 <div class="color-group">
-                                    <label>Arka plan</label>
+                                    <label>{{ $t('background') }}</label>
                                     <input
                                         v-model="primaryBGColor"
                                         type="color"
@@ -91,7 +91,7 @@
                                     >
                                 </div>
                                 <div class="color-group">
-                                    <label>Metin</label>
+                                    <label>{{ $t('text') }}</label>
                                     <input
                                         v-model="primaryTextColor"
                                         type="color"
@@ -103,7 +103,7 @@
                             <!-- Icon Controls -->
                             <div class="icon-controls">
                                 <div class="icon-header">
-                                    <div class="panel-label">İkon</div>
+                                    <div class="panel-label">{{ $t('icon') }}</div>
                                     <button 
                                         class="toggle-icon-btn" 
                                         :class="{ active: showPrimaryIconPicker }"
@@ -115,7 +115,7 @@
                                 <IconPicker v-if="showPrimaryIconPicker" v-model="primaryIcon" />
                                 <div v-if="primaryIcon" class="icon-options">
                                     <div class="color-group">
-                                        <label>İkon rengi</label>
+                                        <label>{{ $t('icon_color') }}</label>
                                         <input
                                             v-model="primaryIconColor"
                                             type="color"
@@ -134,10 +134,10 @@
                                         >
                                     </div>
                                     <div class="position-group">
-                                        <label>Konum</label>
+                                        <label>{{ $t('position') }}</label>
                                         <select v-model="primaryIconPosition" class="position-select">
-                                            <option value="left">Sol</option>
-                                            <option value="right">Sağ</option>
+                                            <option value="left">{{ $t('left') }}</option>
+                                            <option value="right">{{ $t('right') }}</option>
                                         </select>
                                     </div>
                                 </div>
@@ -146,17 +146,17 @@
 
                         <!-- Secondary Panel -->
                         <div class="control-section panel-container secondary-panel" :style="{ borderLeftColor: secondaryBGColor }">
-                            <div class="panel-label">Panel 2: İkinci</div>
-                            <h3>İkinci</h3>
+                            <div class="panel-label">{{ $t('panel_2_secondary') }}</div>
+                            <h3>{{ $t('secondary') }}</h3>
                             <input
                                 v-model="secondaryLabel"
                                 type="text"
-                                placeholder="Metin gir"
+                                :placeholder="$t('enter_text')"
                                 class="text-input"
                             >
                             <div class="color-row">
                                 <div class="color-group">
-                                    <label>Arka plan</label>
+                                    <label>{{ $t('background') }}</label>
                                     <input
                                         v-model="secondaryBGColor"
                                         type="color"
@@ -164,7 +164,7 @@
                                     >
                                 </div>
                                 <div class="color-group">
-                                    <label>Metin</label>
+                                    <label>{{ $t('text') }}</label>
                                     <input
                                         v-model="secondaryTextColor"
                                         type="color"
@@ -176,7 +176,7 @@
                             <!-- Icon Controls -->
                             <div class="icon-controls">
                                 <div class="icon-header">
-                                    <div class="panel-label">İkon</div>
+                                    <div class="panel-label">{{ $t('icon') }}</div>
                                     <button 
                                         class="toggle-icon-btn" 
                                         :class="{ active: showSecondaryIconPicker }"
@@ -188,7 +188,7 @@
                                 <IconPicker v-if="showSecondaryIconPicker" v-model="secondaryIcon" />
                                 <div v-if="secondaryIcon" class="icon-options">
                                     <div class="color-group">
-                                        <label>İkon rengi</label>
+                                        <label>{{ $t('icon_color') }}</label>
                                         <input
                                             v-model="secondaryIconColor"
                                             type="color"
@@ -207,10 +207,10 @@
                                         >
                                     </div>
                                     <div class="position-group">
-                                        <label>Konum</label>
+                                        <label>{{ $t('position') }}</label>
                                         <select v-model="secondaryIconPosition" class="position-select">
-                                            <option value="left">Sol</option>
-                                            <option value="right">Sağ</option>
+                                            <option value="left">{{ $t('left') }}</option>
+                                            <option value="right">{{ $t('right') }}</option>
                                         </select>
                                     </div>
                                 </div>
@@ -219,17 +219,17 @@
 
                         <!-- Tertiary Panel -->
                         <div v-if="panels === 3" class="control-section panel-container tertiary-panel" :style="{ borderLeftColor: tertiaryBGColor }">
-                            <div class="panel-label">Panel 3: Üçüncü</div>
-                            <h3>Üçüncü</h3>
+                            <div class="panel-label">{{ $t('panel_3_tertiary') }}</div>
+                            <h3>{{ $t('tertiary') }}</h3>
                             <input
                                 v-model="tertiaryLabel"
                                 type="text"
-                                placeholder="Metin gir"
+                                :placeholder="$t('enter_text')"
                                 class="text-input"
                             >
                             <div class="color-row">
                                 <div class="color-group">
-                                    <label>Arka plan</label>
+                                    <label>{{ $t('background') }}</label>
                                     <input
                                         v-model="tertiaryBGColor"
                                         type="color"
@@ -237,7 +237,7 @@
                                     >
                                 </div>
                                 <div class="color-group">
-                                    <label>Metin</label>
+                                    <label>{{ $t('text') }}</label>
                                     <input
                                         v-model="tertiaryTextColor"
                                         type="color"
@@ -249,7 +249,7 @@
                             <!-- Icon Controls -->
                             <div class="icon-controls">
                                 <div class="icon-header">
-                                    <div class="panel-label">İkon</div>
+                                    <div class="panel-label">{{ $t('icon') }}</div>
                                     <button 
                                         class="toggle-icon-btn" 
                                         :class="{ active: showTertiaryIconPicker }"
@@ -261,7 +261,7 @@
                                 <IconPicker v-if="showTertiaryIconPicker" v-model="tertiaryIcon" />
                                 <div v-if="tertiaryIcon" class="icon-options">
                                     <div class="color-group">
-                                        <label>İkon rengi</label>
+                                        <label>{{ $t('icon_color') }}</label>
                                         <input
                                             v-model="tertiaryIconColor"
                                             type="color"
@@ -280,10 +280,10 @@
                                         >
                                     </div>
                                     <div class="position-group">
-                                        <label>Konum</label>
+                                        <label>{{ $t('position') }}</label>
                                         <select v-model="tertiaryIconPosition" class="position-select">
-                                            <option value="left">Sol</option>
-                                            <option value="right">Sağ</option>
+                                            <option value="left">{{ $t('left') }}</option>
+                                            <option value="right">{{ $t('right') }}</option>
                                         </select>
                                     </div>
                                 </div>
@@ -292,10 +292,10 @@
 
                         <!-- Badge Styling -->
                         <div class="control-section">
-                            <h3>Rozet Ayarları</h3>
+                            <h3>{{ $t('badge_settings') }}</h3>
                             
                             <div class="slider-group">
-                                <label>Rozet boyutu</label>
+                                <label>{{ $t('badge_size') }}</label>
                                 <input
                                     v-model.number="badgeScale"
                                     type="range"
@@ -308,7 +308,7 @@
                             </div>
                             
                             <div class="slider-group">
-                                <label>Köşe yuvarlaklığı</label>
+                                <label>{{ $t('border_radius') }}</label>
                                 <input
                                     v-model.number="badgeBorderRadius"
                                     type="range"
@@ -532,25 +532,25 @@
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                                     <path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z" />
                                 </svg>
-                                İndir
+                                {{ $t('download') }}
                             </button>
                             <button class="btn btn-secondary" @click="copyMarkdown">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                                     <path d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z" />
                                 </svg>
-                                Markdown kopyala
+                                {{ $t('copy_markdown') }}
                             </button>
                             <button class="btn btn-secondary" @click="copyShareLink">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                                     <path d="M18,16.08C17.24,16.08 16.56,16.38 16.04,16.85L8.91,12.7C8.96,12.47 9,12.24 9,12C9,11.76 8.96,11.53 8.91,11.3L15.96,7.19C16.5,7.69 17.21,8 18,8A3,3 0 0,0 21,5A3,3 0 0,0 18,2A3,3 0 0,0 15,5C15,5.24 15.04,5.47 15.09,5.7L8.04,9.81C7.5,9.31 6.79,9 6,9A3,3 0 0,0 3,12A3,3 0 0,0 6,15C6.79,15 7.5,14.69 8.04,14.19L15.16,18.34C15.11,18.55 15.08,18.77 15.08,19C15.08,20.61 16.39,21.91 18,21.91C19.61,21.91 20.92,20.61 20.92,19A2.92,2.92 0 0,0 18,16.08Z" />
                                 </svg>
-                                Paylaş
+                                {{ $t('share') }}
                             </button>
 
                             <div class="api-cta">
                                 <div class="api-cta-header">
-                                    <p>Kodla mı üretmek istiyorsun?</p>
-                                    <NuxtLink to="/api" class="api-btn">API Dokümanına Git</NuxtLink>
+                                    <p>{{ $t('prefer_code') }}</p>
+                                    <NuxtLinkLocale to="/api" class="api-btn">{{ $t('view_api_docs') }}</NuxtLinkLocale>
                                 </div>
                                 <div class="code-inline-wrapper">
                                     <div class="code-inline"><code>{{ apiUrl }}</code></div>
@@ -558,7 +558,7 @@
                                         class="copy-code-btn" 
                                         :class="{ copied: apiUrlCopied }"
                                         @click="copyApiUrl"
-                                        :title="apiUrlCopied ? 'Kopyalandı!' : 'Panoya kopyala'"
+                                        :title="apiUrlCopied ? $t('copied') : $t('copy_to_clipboard')"
                                     >
                                         <svg v-if="!apiUrlCopied" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
                                             <path d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z" />
@@ -607,8 +607,11 @@ const dotMatrix = ref<HTMLElement | null>(null);
 const dots = ref<Array<{ x: number; y: number; type: string; color: string; delay: number }>>([]);
 
 const isMobile = ref(false);
+const { t, locale } = useI18n();
+
 const panels = ref(2);
-const badgeLang = ref<BadgeLang>(DEFAULT_BADGE_LANG);
+// Badge casing follows the site language unless the URL says otherwise (?lang=)
+const badgeLang = ref<BadgeLang>(locale.value === 'en' ? 'en' : DEFAULT_BADGE_LANG);
 const isLoading = ref(false);
 const previewOffset = ref(0);
 const showToast = ref(false);
@@ -1131,7 +1134,7 @@ function copyMarkdown() {
         .join(' ') || 'badge';
     const md = `[![${alt.replace(/[[\]]/g, '')}](${apiUrl.value})](${window.location.origin})`;
     navigator.clipboard.writeText(md).then(() => {
-        toastMessage.value = 'Markdown panoya kopyalandı!';
+        toastMessage.value = t('toast_markdown_copied');
         toastType.value = 'success';
         showToast.value = true;
     });
@@ -1207,7 +1210,7 @@ function generateShareLink() {
 function copyShareLink() {
     const link = generateShareLink();
     navigator.clipboard.writeText(link).then(() => {
-        toastMessage.value = 'Paylaşım linki panoya kopyalandı!';
+        toastMessage.value = t('toast_share_copied');
         toastType.value = 'success';
         showToast.value = true;
     });
@@ -1226,7 +1229,7 @@ function copyApiUrl() {
         }, 2000);
     }).catch((err) => {
         console.error('Failed to copy:', err);
-        toastMessage.value = 'API URL kopyalanamadı';
+        toastMessage.value = t('toast_api_url_failed');
         toastType.value = 'error';
         showToast.value = true;
     });
