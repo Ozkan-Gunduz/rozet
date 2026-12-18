@@ -113,7 +113,7 @@
                     </p>
                     <div class="opensource-actions">
                         <a
-                            href="https://github.com/Ozkan-Gunduz/for-the-badge"
+                            href="https://github.com/Ozkan-Gunduz/rozet"
                             target="_blank"
                             rel="noopener noreferrer"
                             class="opensource-btn primary"
@@ -129,7 +129,7 @@
                             GitHub'da İncele
                         </a>
                         <a
-                            href="https://github.com/Ozkan-Gunduz/for-the-badge/issues/new/choose"
+                            href="https://github.com/Ozkan-Gunduz/rozet/issues/new/choose"
                             target="_blank"
                             rel="noopener noreferrer"
                             class="opensource-btn secondary"

@@ -73,7 +73,7 @@ import { computed } from "vue";
 
 import { isMobileDevice } from "~/utils/deviceDetection";
 
-const issuesUrl = "https://github.com/Ozkan-Gunduz/for-the-badge/issues/new/choose";
+const issuesUrl = "https://github.com/Ozkan-Gunduz/rozet/issues/new/choose";
 
 const isMobile = computed(() =>
 {

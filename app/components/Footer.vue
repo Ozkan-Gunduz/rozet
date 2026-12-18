@@ -25,7 +25,7 @@
                     </p>
                     <div class="social-links">
                         <a
-                            href="https://github.com/Ozkan-Gunduz/for-the-badge"
+                            href="https://github.com/Ozkan-Gunduz/rozet"
                             target="_blank"
                             rel="noopener noreferrer"
                             class="social-link github"
@@ -78,13 +78,13 @@
                             Proje
                         </h4>
                         <a
-                            href="https://github.com/Ozkan-Gunduz/for-the-badge"
+                            href="https://github.com/Ozkan-Gunduz/rozet"
                             target="_blank"
                             rel="noopener noreferrer"
                             class="footer-link"
                         >Kaynak kod</a>
                         <a
-                            href="https://github.com/Ozkan-Gunduz/for-the-badge/issues/new/choose"
+                            href="https://github.com/Ozkan-Gunduz/rozet/issues/new/choose"
                             target="_blank"
                             rel="noopener noreferrer"
                             class="footer-link"

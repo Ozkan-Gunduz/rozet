@@ -4,7 +4,7 @@ Katkın için teşekkürler! Hata bildirimi, rozet önerisi ve kod katkısı mem
 
 ## Hata ve öneriler
 
-- Önce [issue'lara](https://github.com/Ozkan-Gunduz/for-the-badge/issues) bakıp aynı konunun açılmadığından emin ol.
+- Önce [issue'lara](https://github.com/Ozkan-Gunduz/rozet/issues) bakıp aynı konunun açılmadığından emin ol.
 - Rozetle ilgili bir sorunsa, sorunlu rozetin `/api/badges/generate?...` adresini ekle.
 - Güvenlik açıklarını herkese açık issue olarak değil, GitHub'ın gizli bildirim formuyla ilet.
 

@@ -7,10 +7,10 @@
     "homepage": "https://rozet.dev",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/Ozkan-Gunduz/for-the-badge.git"
+        "url": "git+https://github.com/Ozkan-Gunduz/rozet.git"
     },
     "bugs": {
-        "url": "https://github.com/Ozkan-Gunduz/for-the-badge/issues"
+        "url": "https://github.com/Ozkan-Gunduz/rozet/issues"
     },
     "keywords": [
         "rozet",
