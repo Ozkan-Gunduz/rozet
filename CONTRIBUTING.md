@@ -10,24 +10,24 @@ Katkın için teşekkürler! Hata bildirimi, rozet önerisi ve kod katkısı mem
 
 ## Geliştirme ortamı
 
-Node.js 22 ve Yarn 4 gerekir.
+Node.js 24.15 veya üzeri gerekir (npm ile gelir).
 
 ```bash
-yarn install
-yarn dev      # http://localhost:3000
-yarn test     # Vitest
-yarn build    # üretim derlemesi (Cloudflare Workers)
+npm install
+npm run dev      # http://localhost:3000
+npm test     # Vitest
+npm run build    # üretim derlemesi (Cloudflare Workers)
 ```
 
 ## Yeni hazır rozet eklemek
 
 1. SVG dosyasını `public/badges/` içine koy (ör. `cay-ile-derlendi.svg`).
-2. `yarn build` sırasında `server/data/badges-manifest.ts` kendiliğinden yeniden üretilir.
+2. `npm run build` sırasında `server/data/badges-manifest.ts` kendiliğinden yeniden üretilir.
 
 ## Kod katkısı
 
 1. Repo'yu forkla ve yeni bir branch aç.
-2. Değişikliği yap, `yarn test` ile testlerin geçtiğini kontrol et.
+2. Değişikliği yap, `npm test` ile testlerin geçtiğini kontrol et.
 3. Ne değiştiğini ve nedenini anlatan bir pull request aç.
 
 Lütfen [davranış kurallarına](CODE_OF_CONDUCT.md) uy.

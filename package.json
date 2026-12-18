@@ -22,7 +22,6 @@
         "nuxt",
         "cloudflare"
     ],
-    "packageManager": "yarn@4.9.2",
     "type": "module",
     "scripts": {
         "prebuild": "tsx scripts/generate-badges-manifest.ts",
@@ -40,33 +39,33 @@
         "coverage": "vitest run --coverage",
         "coverage:open": "vitest run --coverage && start coverage/index.html",
         "coverage:clean": "rimraf coverage",
-        "security:lockfile": "lockfile-lint --path yarn.lock --allowed-hosts yarn --validate-https",
-        "security:audit": "yarn audit",
-        "security:check": "yarn security:lockfile && yarn security:audit"
+        "security:lockfile": "lockfile-lint --path package-lock.json --type npm --allowed-hosts npm --validate-https",
+        "security:audit": "npm audit",
+        "security:check": "npm run security:lockfile && npm run security:audit"
     },
     "dependencies": {
-        "@nuxtjs/robots": "^5.5.5",
-        "@nuxtjs/seo": "3.2.2",
-        "@nuxtjs/sitemap": "^7.4.7",
-        "nuxt": "^4.0.0",
-        "nuxt-security": "^2.4.0",
-        "nuxt-skew-protection": "^0.2.3",
-        "simple-icons": "^15.20.0",
-        "vue": "^3.5.17",
-        "vue-router": "^4.5.1"
+        "@nuxtjs/seo": "^6.2.1",
+        "nuxt": "^4.7.1",
+        "nuxt-security": "^2.7.0",
+        "simple-icons": "^16.41.0",
+        "vue": "^3.5.48"
     },
     "devDependencies": {
-        "@nuxt/eslint": "^1.9.0",
-        "@typescript-eslint/parser": "^8.41.0",
-        "@vitest/coverage-v8": "^3.2.4",
-        "@vitest/ui": "^3.2.4",
+        "@nuxt/eslint": "^1.17.0",
+        "@typescript-eslint/parser": "^8.76.0",
+        "@vitest/coverage-v8": "^5.1.2",
+        "@vitest/ui": "^5.1.2",
         "eslint": "^9.34.0",
-        "lockfile-lint": "^4.14.1",
-        "rimraf": "^6.0.1",
-        "tsx": "^4.20.6",
-        "typescript": "^5.9.2",
-        "vitest": "^3.2.4",
-        "vue-eslint-parser": "^10.2.0",
-        "wrangler": "^4.33.1"
+        "lockfile-lint": "^5.1.1",
+        "rimraf": "^6.1.5",
+        "tsx": "^4.23.16",
+        "typescript": "^6.0.3",
+        "vitest": "^5.1.2",
+        "vue-eslint-parser": "^10.5.1",
+        "wrangler": "^4.176.0"
+    },
+    "engines": {
+        "node": ">=24.15.0",
+        "npm": ">=10"
     }
 }

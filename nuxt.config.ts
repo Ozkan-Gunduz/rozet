@@ -7,10 +7,8 @@ export default defineNuxtConfig(
         modules: [
             "@nuxt/eslint",
             "nuxt-security",
+            // @nuxtjs/seo v6 bundles robots, sitemap, skew protection and the rest
             "@nuxtjs/seo",
-            "nuxt-skew-protection",
-            "@nuxtjs/sitemap",
-            "@nuxtjs/robots",
         ],
         ssr: true,
         app: {
@@ -283,11 +281,6 @@ export default defineNuxtConfig(
 
         skewProtection: {
             debug: process.env.NODE_ENV !== "production",
-            // Skew protection cannot use KV with nuxt hub, as there is no way for it to see the KV namespace AOT. Thats fine, it will still work 100% without it
-            // storage: {
-            //     driver: "cloudflare-kv-binding",
-            //     binding: "KV",
-            // },
         },
         robots: {
             metaTag: true,

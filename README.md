@@ -19,10 +19,10 @@ Tüm parametreler için sitedeki [API dokümanına](https://rozet.dev/api) bak.
 ## Geliştirme
 
 ```bash
-yarn install
-yarn dev      # http://localhost:3000
-yarn test
-yarn build    # Cloudflare Workers için derleme
+npm install
+npm run dev      # http://localhost:3000
+npm test
+npm run build    # Cloudflare Workers için derleme
 ```
 
 Nuxt 4 ile yazıldı, Cloudflare Workers üzerinde çalışır. Ayrıntılar için [CONTRIBUTING.md](CONTRIBUTING.md).
