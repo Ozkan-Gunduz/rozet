@@ -16,6 +16,25 @@ describe("transformBadgeText", () =>
         expect(transformBadgeText("LINUX", "lowercase", "en")).toBe("linux");
     });
 
+    it("keeps English casing for brand and tech names in Turkish mode", () =>
+    {
+        expect(transformBadgeText("spring boot", "uppercase")).toBe("SPRING BOOT");
+        expect(transformBadgeText("Spring Boot ile yazıldı", "uppercase")).toBe("SPRING BOOT İLE YAZILDI");
+        expect(transformBadgeText("github actions", "uppercase")).toBe("GITHUB ACTIONS");
+        expect(transformBadgeText("api hazır", "uppercase")).toBe("API HAZIR");
+        expect(transformBadgeText("build passing", "uppercase")).toBe("BUILD PASSING");
+        expect(transformBadgeText("made with linux", "uppercase")).toBe("MADE WITH LINUX");
+        expect(transformBadgeText("LINUX", "lowercase")).toBe("linux");
+    });
+
+    it("keeps Turkish casing for Turkish words", () =>
+    {
+        expect(transformBadgeText("ile derlendi", "uppercase")).toBe("İLE DERLENDİ");
+        expect(transformBadgeText("izmir'de kodlandı", "uppercase")).toBe("İZMİR'DE KODLANDI");
+        expect(transformBadgeText("mini proje", "uppercase")).toBe("MİNİ PROJE");
+        expect(transformBadgeText("spring boot ile", "capitalize")).toBe("Spring boot ile");
+    });
+
     it("leaves text alone for transform none", () =>
     {
         expect(transformBadgeText("Çay ile", "none")).toBe("Çay ile");

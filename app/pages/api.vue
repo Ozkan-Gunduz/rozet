@@ -141,7 +141,7 @@
                     <td><code>lang</code></td>
                     <td>string</td>
                     <td>tr</td>
-                    <td>Büyük/küçük harf kuralları: <code>tr</code> (i → İ, ı → I) veya <code>en</code> (i → I)</td>
+                    <td>Büyük/küçük harf kuralları: <code>tr</code> (i → İ, ı → I) veya <code>en</code> (i → I). Türkçe modda marka ve teknoloji adları (Spring Boot, GitHub, API) İngilizce kurallarla kalır.</td>
                   </tr>
                   <tr>
                     <td><code>primaryBGColor</code></td>

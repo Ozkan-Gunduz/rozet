@@ -6,6 +6,8 @@
  * "ÇAY İLE", so every case transform goes through these helpers.
  */
 
+import { TECH_TERMS } from "../data/techTerms.generated";
+
 export type BadgeLang = "tr" | "en";
 
 export const DEFAULT_BADGE_LANG : BadgeLang = "tr";
@@ -16,27 +18,134 @@ export function parseBadgeLang(value : unknown) : BadgeLang
     return value === "en" ? "en" : DEFAULT_BADGE_LANG;
 }
 
-/** Applies a CSS-like text-transform using the badge language's case rules. */
+// Common English and developer words that contain an "i" and are not Turkish words.
+// Brand names come from the generated Simple Icons list instead.
+const ENGLISH_WORDS = new Set([
+    "admin", "ai", "api", "apis", "built", "build", "builds", "ci", "cli", "client", "commit", "commits",
+    "digital", "edition", "file", "files", "i", "id", "ide", "if", "in", "inside", "into", "ios", "ipad",
+    "iphone", "is", "it", "its", "license", "licensed", "linter", "mit", "mobile", "pipeline", "pipelines",
+    "script", "scripts", "side", "studio", "this", "ui", "visual", "web3", "with",
+]);
+
+// Letters that only exist in Turkish: a word with one of them always uses Turkish rules.
+const TURKISH_LETTERS = /[çğıöşüÇĞİÖŞÜ]/u;
+// Letters that do not exist in Turkish: a word with one of them is never Turkish.
+const NON_TURKISH_LETTERS = /[qwxQWX]/u;
+
+const TECH_PHRASES = new Set(TECH_TERMS);
+const MAX_PHRASE_WORDS = 4;
+
+function matchKey(word : string) : string
+{
+    return word
+        .toLowerCase()
+        .replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}+#]+$/gu, "");
+}
+
+/**
+ * Decides, word by word, whether a label written in a Turkish badge should
+ * use English casing. "Spring Boot ile yazıldı" → SPRING BOOT İLE YAZILDI.
+ */
+function wordLocales(words : string[], lang : BadgeLang) : BadgeLang[]
+{
+    const locales : BadgeLang[] = words.map(() => lang);
+    if (lang !== "tr")
+    {
+        return locales;
+    }
+
+    const keys = words.map(matchKey);
+    const english = words.map(() => false);
+
+    // Multi-word brand names first ("spring boot", "intellij idea").
+    for (let start = 0; start < words.length; start++)
+    {
+        for (let size = Math.min(MAX_PHRASE_WORDS, words.length - start); size >= 1; size--)
+        {
+            const slice = words.slice(start, start + size);
+            if (slice.some(word => TURKISH_LETTERS.test(word)))
+            {
+                continue;
+            }
+            if (TECH_PHRASES.has(keys.slice(start, start + size).join(" ")))
+            {
+                for (let k = start; k < start + size; k++)
+                {
+                    english[k] = true;
+                }
+                start += size - 1;
+                break;
+            }
+        }
+    }
+
+    for (let k = 0; k < words.length; k++)
+    {
+        const word = words[k]!;
+        if (TURKISH_LETTERS.test(word))
+        {
+            continue;
+        }
+        if (english[k]
+            || NON_TURKISH_LETTERS.test(word)
+            || ENGLISH_WORDS.has(keys[k]!)
+            || (keys[k]!.length > 4 && keys[k]!.endsWith("ing")))
+        {
+            locales[k] = "en";
+        }
+    }
+
+    return locales;
+}
+
+/**
+ * Applies a CSS-like text-transform using the badge language's case rules.
+ * In Turkish mode, brand and tech names ("Spring Boot", "GitHub", "API")
+ * keep English casing so they don't become "SPRİNG BOOT".
+ */
 export function transformBadgeText(text : string, transform ?: string, lang : BadgeLang = DEFAULT_BADGE_LANG) : string
 {
-    switch (transform || "uppercase")
+    const mode = transform || "uppercase";
+    if (mode !== "uppercase" && mode !== "lowercase" && mode !== "capitalize")
     {
-        case "uppercase":
-            return text.toLocaleUpperCase(lang);
-        case "lowercase":
-            return text.toLocaleLowerCase(lang);
-        case "capitalize":
-        {
-            const chars = Array.from(text);
-            if (chars.length === 0)
-            {
-                return text;
-            }
-            return chars[0]!.toLocaleUpperCase(lang) + chars.slice(1).join("").toLocaleLowerCase(lang);
-        }
-        default:
-            return text;
+        return text;
     }
+
+    // Keep whitespace tokens so spacing survives unchanged.
+    const tokens = text.split(/(\s+)/);
+    const words = tokens.filter((_, index) => index % 2 === 0);
+    const locales = wordLocales(words, lang);
+
+    let wordIndex = 0;
+    let firstLetterDone = false;
+
+    return tokens.map((token, index) =>
+    {
+        if (index % 2 === 1)
+        {
+            return token;
+        }
+
+        const locale = locales[wordIndex++]!;
+        if (mode === "uppercase")
+        {
+            return token.toLocaleUpperCase(locale);
+        }
+        if (mode === "lowercase")
+        {
+            return token.toLocaleLowerCase(locale);
+        }
+
+        // capitalize: first letter of the whole label upper, the rest lower
+        const lower = token.toLocaleLowerCase(locale);
+        if (firstLetterDone || lower.length === 0)
+        {
+            return lower;
+        }
+        firstLetterDone = true;
+        const chars = Array.from(token);
+        return chars[0]!.toLocaleUpperCase(locale) + chars.slice(1).join("").toLocaleLowerCase(locale);
+    }).join("");
 }
 
 /** Escapes text for use inside SVG/XML element content or attribute values. */
