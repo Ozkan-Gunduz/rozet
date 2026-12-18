@@ -82,7 +82,11 @@ useSeoMeta({
     description: () => t("privacy_description"),
 });
 
-definePageMeta({ layout: false });
+definePageMeta({
+    layout: false,
+    // Turkish /gizlilik, English /en/privacy
+    i18n: { paths: { en: "/privacy" } },
+});
 </script>
 
 <style scoped>

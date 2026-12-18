@@ -307,6 +307,7 @@ export default defineNuxtConfig(
                 "/api",
                 "/gizlilik",
                 "/en",
+                "/en/privacy",
             ],
             disallow: [
                 "/api/",

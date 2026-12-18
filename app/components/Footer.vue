@@ -90,7 +90,7 @@
                             class="footer-link"
                         >{{ $t('report_a_bug_suggest') }}</a>
                         <NuxtLinkLocale
-                            to="/gizlilik"
+                            :to="{ name: 'gizlilik' }"
                             class="footer-link"
                         >{{ $t('privacy') }}</NuxtLinkLocale>
                     </div>
