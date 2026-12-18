@@ -13,7 +13,7 @@ export default defineNuxtConfig(
         ssr: true,
         app: {
             head: {
-                title: "Rozet - README rozetleri, Türkçe",
+                title: "README rozetleri, Türkçe",
                 htmlAttrs: { lang: "tr" },
                 meta: [],
                 link: [],
@@ -301,7 +301,7 @@ export default defineNuxtConfig(
         },
         site: {
             url: "https://rozet.dev",
-            name: "Rozet - README rozetleri, Türkçe",
+            name: "Rozet",
             indexable: process.env.NODE_ENV === "production",
             debug: process.env.NODE_ENV === "development",
             trailingSlash: true,

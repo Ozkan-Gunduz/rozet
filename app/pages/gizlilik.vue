@@ -86,7 +86,7 @@ const isMobile = computed(() =>
 });
 
 useSeoMeta({
-    title: "Gizlilik - Rozet",
+    title: "Gizlilik",
     description: "Rozet hangi verileri işliyor: üyelik yok, takip çerezi yok, rozetler adresteki parametrelerden üretilir.",
 });
 
