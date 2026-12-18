@@ -1,33 +1,24 @@
 ---
-name: Bug Report
-about: Report a bug to help us improve
-title: '[Bug] '
+name: Hata bildirimi
+about: Bir hatayı bildir, birlikte düzeltelim
+title: '[Hata] '
 labels: bug
 assignees: ''
 ---
 
-## Description
-A clear and concise description of what the bug is.
+## Ne oldu?
+Hatayı kısa ve net anlat.
 
-## Steps to Reproduce
-1. Go to '...'
-2. Click on '...'
-3. Scroll down to '...'
-4. See error
+## Nasıl tekrarlanır?
+1. 
+2. 
+3. 
 
-## Expected Behavior
-What you expected to happen.
+## Ne bekliyordun?
 
-## Actual Behavior
-What actually happened.
+## Rozet URL'si (varsa)
+<!-- Sorunlu rozetin /api/badges/generate?... adresini ekle -->
 
-## Screenshots
-If applicable, add screenshots to help explain your problem.
-
-## Environment
-- **Browser:** [e.g. Chrome 120, Safari 17]
-- **OS:** [e.g. Windows 11, macOS 14]
-- **Device:** [e.g. Desktop, iPhone 15]
-
-## Additional Context
-Add any other context about the problem here.
+## Ortam
+- Tarayıcı ve sürüm:
+- Cihaz:

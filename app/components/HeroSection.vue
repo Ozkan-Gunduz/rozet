@@ -12,27 +12,14 @@
 
         <div class="hero-container">
             <div class="hero-content">
-                <!-- New Feature Spotlight: AI Background Remover -->
-                <NuxtLink to="/remove-background" class="launch-card launch-card-removebg">
-                    <div class="launch-badge launch-badge-removebg">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M9.64,7.64C10.45,6.84 11.6,6.5 12.66,6.73C14.5,7.13 15.7,8.88 15.41,10.74C15.24,11.8 14.68,12.71 13.87,13.32L21.41,20.86L20,22.27L12.45,14.73C11.65,15.07 10.76,15.16 9.88,14.96L7.5,17.36C6.9,17.96 5.96,17.96 5.36,17.36C4.76,16.76 4.76,15.82 5.36,15.22L7.73,12.85C7.08,11.35 7.32,9.63 8.5,8.5L10.5,10.5L12.5,8.5L11,7L9.64,7.64M12,8.5A1.5,1.5 0 0,0 10.5,10A1.5,1.5 0 0,0 12,11.5A1.5,1.5 0 0,0 13.5,10A1.5,1.5 0 0,0 12,8.5M19.5,2C20.05,2 20.5,2.45 20.5,3V5.5L18,8L16,6V4.5C16,3.12 17.12,2 18.5,2H19.5Z"/>
-                    </svg>
-                        <span>New: BG Remover</span>
-                    </div>
-                    <div class="launch-content">
-                        <p>remove.bg is shutting down — remove image backgrounds free, right here.</p>
-                    </div>
-                </NuxtLink>
                 
                 <h1 class="hero-title">
-                    <span class="title-line-1">Badges for badges sake.</span>
-                    <span class="title-line-2"><span class="highlight">Because your project deserves flair</span></span>
+                    <span class="title-line-1">Rozet, rozet olsun diye.</span>
+                    <span class="title-line-2"><span class="highlight">Çünkü projen biraz süsü hak ediyor</span></span>
                 </h1>
 
                 <p class="hero-subtitle">
-                    Create custom SVG badges for your projects with precision and style.
-                    From featured designs to full customization, make your README stand out.
+                    Projelerin için SVG rozetler oluştur. Hazır tasarımlardan tam özelleştirmeye, README'n öne çıksın. Türkçe karakterler dert değil: İ, ı, ğ, ş hepsi doğru.
                 </p>
 
                 <div class="hero-actions">
@@ -40,47 +27,16 @@
                         to="/generator"
                         class="cta-button primary"
                     >
-                        Create Your Badge
+                        Rozetini Oluştur
                     </NuxtLink>
                     <NuxtLink
                         to="/badges"
                         class="cta-button secondary"
                     >
-                        Browse Collection
+                        Koleksiyona Göz At
                     </NuxtLink>
                 </div>
 
-                <!-- As Seen On Carousel -->
-                <div class="as-seen-on">
-                    <p class="as-seen-label">AS SEEN ON</p>
-                    <div class="carousel-wrapper">
-                        <div class="carousel-track">
-                            <div
-                                v-for="copyIndex in 3"
-                                :key="`partner-copy-${copyIndex}`"
-                                class="carousel-group"
-                                :aria-hidden="copyIndex > 1 ? 'true' : null"
-                            >
-                                <a
-                                    v-for="(partner, index) in partners"
-                                    :key="`${copyIndex}-${index}`"
-                                    :href="partner.link"
-                                    :title="partner.alt"
-                                    class="logo-link"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    :tabindex="copyIndex > 1 ? -1 : null"
-                                >
-                                    <img
-                                        :src="partner.url"
-                                        :alt="partner.alt"
-                                        class="logo-image"
-                                    >
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </section>
@@ -91,40 +47,6 @@ import { ref, onMounted } from "vue";
 
 const dotMatrix = ref(null);
 const dots = ref([]);
-
-// Partner logos for "As Seen On" carousel
-const partners = [
-    {
-        url: "/press-logos/yahoo-finance.png",
-        link: `https://finance.yahoo.com/news/badge-unveils-first-line-merchandise-212400846.html`,
-        alt: "Yahoo Finance",
-    },
-    {
-        url: "/press-logos/associated-press.png",
-        link: `https://apnews.com/press-release/newsfile/illinois-chicago-design-marketing-and-advertising-9598bd632b094b9ba8f100dd5a844e91`,
-        alt: "Associated Press",
-    },
-    {
-        url: "/press-logos/business-insider.png",
-        link: `https://markets.businessinsider.com/news/stocks/for-the-badge-unveils-first-line-of-merchandise-featuring-customizable-badges-1033413383`,
-        alt: "Business Insider",
-    },
-    {
-        url: "/press-logos/marketwatch.png",
-        link: `https://www.marketwatch.com/press-release/for-the-badge-unveils-first-line-of-merchandise-featuring-customizable-badges-3337b24f?mod=search_headline`,
-        alt: "MarketWatch",
-    },
-    {
-        url: "/press-logos/lead-dev.png",
-        link: `https://leaddev.com`,
-        alt: "Lead Dev",
-    },
-    {
-        url: "/press-logos/web-creator-box.png",
-        link: `https://www.webcreatorbox.com`,
-        alt: "Web Creator Box",
-    },
-];
 
 // Generate random dots for the matrix background
 const generateDots = () =>

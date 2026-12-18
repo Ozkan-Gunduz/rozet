@@ -1,3 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="46" viewBox="0 0 320 46">
-  <text x="10" y="32" font-family="'Montserrat', 'Arial', sans-serif" font-size="28" font-weight="900" fill="#000000" letter-spacing="3">FOR THE BADGE</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="35" viewBox="0 0 160 35" role="img" aria-label="Rozet">
+  <title>Rozet</title>
+  <rect width="104" height="35" fill="#E30A17"/>
+  <rect x="104" width="56" height="35" fill="#1F2937"/>
+  <text x="52" y="17.5" dy="0.35em" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, 'Arial Black', Arial, Helvetica, sans-serif" font-size="17" font-weight="900" letter-spacing="3">ROZET</text>
+  <text x="132" y="17.5" dy="0.35em" text-anchor="middle" fill="#FFFFFF" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="13" font-weight="600" letter-spacing="1.5">.DEV</text>
 </svg>

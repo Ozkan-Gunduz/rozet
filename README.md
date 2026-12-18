@@ -1,27 +1,39 @@
-# For the Badge
+# Rozet
 
-![Made with Crayons](https://raw.githubusercontent.com/andrewsbarbaro/for-the-badge/c15587825428d29ab32fd367de2c0a61833ba18f/public/badges/made-with-crayons.svg)
-![Fuck it Ship it](https://raw.githubusercontent.com/andrewsbarbaro/for-the-badge/c15587825428d29ab32fd367de2c0a61833ba18f/public/badges/fuck-it-ship-it.svg)
-[![License: MIT](https://forthebadge.com/api/badges/generate?primaryLabel=LICENSE&secondaryLabel=MIT&primaryBGColor=%23F0C419&secondaryBGColor=%23D4A017)](https://opensource.org/licenses/MIT)
+![Rozet](https://rozet.dev/api/badges/generate?primaryLabel=%C3%A7ay%20ile&secondaryLabel=derlendi&primaryBGColor=%23E30A17&secondaryBGColor=%231F2937)
 
-**Badges for badges' sake.**
+**README rozetleri, Türkçe.** Projen için SVG rozetler oluştur: görsel oluşturucuyla tasarla ya da tek bir URL ile API'den üret.
 
-After twelve years of badges, bad puns, and countless build passes, it's time to say goodbye to For The Badge.
+- **Türkçe karakterler doğru:** `çay ile` → `ÇAY İLE`. İngilizce metinler için `lang=en`.
+- **Hesap yok, veritabanı yok:** rozetler adresteki parametrelerden anında üretilir ve uzun süre önbelleğe alınır.
+- **Açık kaynak:** MIT lisanslı.
 
-What started in 2014 as a small side project celebrating developer culture grew beyond anything we imagined. Our badges made their way into over 3 million READMEs and even Times Square.
+## Kullanım
 
-In 2023, we took things further with merch, news publications, developer awards, and new ways to bring personality to the developer community.
+```markdown
+![Rozet](https://rozet.dev/api/badges/generate?primaryLabel=çay%20ile&secondaryLabel=derlendi)
+```
 
-Most of all, we're grateful to everyone who contributed, shared, bought merch, or simply enjoyed the project. You made it what it was.
+Tüm parametreler için sitedeki [API dokümanına](https://rozet.dev/api) bak.
 
-As life and priorities change, I can no longer give For The Badge the time it deserves. With hosting costs rising to support over 3 million monthly requests from 66,000+ visitors, it's time to close this chapter.
+## Geliştirme
 
-Hosted badges will stop rendering on December 31, 2026, and all account data will be permanently deleted.
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm test
+npm run build    # Cloudflare Workers için derleme
+```
 
-The GitHub repository will remain open source, with all rights to the project released. Fork it, host it, remix it, and make it your own.
+## Yayına alma
 
-Interested in taking over the domains forthebadge.com and bad.ge? Reach me at a@arfs.co
+```bash
+npx wrangler login   # ilk seferde, tarayıcıdan Cloudflare hesabına bağlanır
+npm run deploy       # derler ve rozet.dev'e yayınlar
+```
 
-Thank you for twelve incredible years. It's been a genuinely special ride.
+Nuxt 4 ile yazıldı, Cloudflare Workers üzerinde çalışır. Ayrıntılar için [CONTRIBUTING.md](CONTRIBUTING.md).
 
-— Andrew Fernandes Sbarbaro, Founder
+## Teşekkür
+
+Rozet, 2026'nın sonunda kapanan ve kaynak kodunu MIT lisansıyla açan [For the Badge](https://github.com/forthebadge/for-the-badge) projesinden türetilmiştir. On yılı aşkın rozet keyfi için For the Badge ekibine teşekkürler.

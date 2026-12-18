@@ -1,7 +1,11 @@
 import { defineEventHandler, createError, getQuery, setHeader } from "h3";
 
+import { charWidthFactor, escapeXml, parseBadgeLang, transformBadgeText } from "../../../shared/utils/badgeText";
+import type { BadgeLang } from "../../../shared/utils/badgeText";
+
 interface BadgeConfig {
     panels: number;
+    lang: BadgeLang;
     primaryLabel: string;
     secondaryLabel: string;
     tertiaryLabel ?: string;
@@ -121,20 +125,9 @@ const DEFAULTS = {
     tertiaryFontVariant: "normal",
 };
 
-function getTransformedText(text : string, transform ?: string) : string
+function getTransformedText(text : string, transform ?: string, lang ?: BadgeLang) : string
 {
-    const normalizedTransform = transform || "uppercase";
-    switch (normalizedTransform)
-    {
-        case "uppercase":
-            return text.toUpperCase();
-        case "lowercase":
-            return text.toLowerCase();
-        case "capitalize":
-            return text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
-        default:
-            return text;
-    }
+    return transformBadgeText(text, transform, lang);
 }
 
 function buildTextStyle(
@@ -250,42 +243,14 @@ function calculateTextWidth(
     // Account for variable character widths
     // Uppercase letters and some characters are wider
     let totalCharWidth = 0;
-    for (let i = 0; i < text.length; i++)
+    const chars = Array.from(text);
+    for (const char of chars)
     {
-        const char = text[i];
-        let charWidth = charWidthRatio;
-        
-        // Wide characters (W, M, etc.)
-        if (/[WMwm]/.test(char))
-        {
-            charWidth *= 1.3;
-        }
-        // Narrow characters (I, l, i, etc.)
-        else if (/[Iil1!|]/.test(char))
-        {
-            charWidth *= 0.5;
-        }
-        // Medium-wide characters
-        else if (/[A-Z]/.test(char))
-        {
-            charWidth *= 1.0;
-        }
-        // Lowercase letters (generally narrower)
-        else if (/[a-z]/.test(char))
-        {
-            charWidth *= 0.85;
-        }
-        // Space
-        else if (char === " ")
-        {
-            charWidth *= 0.5;
-        }
-        
-        totalCharWidth += charWidth * fontSize;
+        totalCharWidth += charWidthRatio * charWidthFactor(char) * fontSize;
     }
     
     // Add letter spacing (SVG applies spacing after each character)
-    const spacingWidth = text.length * (letterSpacing || 0);
+    const spacingWidth = chars.length * (letterSpacing || 0);
     
     // Add a small buffer for rendering variations
     const buffer = fontSize * 0.1;
@@ -353,10 +318,10 @@ function generateSVG(config : BadgeConfig) : string
     const tertiaryIconPosition = config.tertiaryIconPosition || "left";
 
     // Transform text first, then calculate width on the transformed text
-    const transformedPrimaryText = getTransformedText(config.primaryLabel, config.primaryTextTransform);
-    const transformedSecondaryText = getTransformedText(config.secondaryLabel, config.secondaryTextTransform);
+    const transformedPrimaryText = getTransformedText(config.primaryLabel, config.primaryTextTransform, config.lang);
+    const transformedSecondaryText = getTransformedText(config.secondaryLabel, config.secondaryTextTransform, config.lang);
     const transformedTertiaryText
-    = config.panels === 3 ? getTransformedText(config.tertiaryLabel || "", config.tertiaryTextTransform) : "";
+    = config.panels === 3 ? getTransformedText(config.tertiaryLabel || "", config.tertiaryTextTransform, config.lang) : "";
 
     // Calculate text widths, adding space for icons if present
     const primaryIconPadding = config.primaryIcon ? primaryIconSize + 8 : 0;
@@ -400,14 +365,14 @@ function generateSVG(config : BadgeConfig) : string
     // Remove undefined values
     Object.keys(metadata).forEach(key => metadata[key as keyof typeof metadata] === undefined && delete metadata[key as keyof typeof metadata]);
 
-    let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${scaledWidth}" height="${scaledHeight}" viewBox="0 0 ${totalWidth} ${badgeHeight}">`;
+    let svg = `<svg xmlns="http://www.w3.org/2000/svg" lang="${config.lang}" width="${scaledWidth}" height="${scaledHeight}" viewBox="0 0 ${totalWidth} ${badgeHeight}">`;
     
     // Add scale group if scale is not 1
     const needsScaleGroup = scale !== 1;
     
     // Add metadata as a comment for easy extraction
     if (Object.keys(metadata).length > 1) { // More than just 'panels'
-        svg += `<!--${JSON.stringify(metadata)}-->`;
+        svg += `<!--${JSON.stringify(metadata).replace(/--/g, "-\\u002d")}-->`;
     }
     
     // Add SVG filters for text shadows
@@ -492,7 +457,7 @@ function generateSVG(config : BadgeConfig) : string
                 primaryTextDecoration, primaryFontStyle,
                 primaryTextRotation, primaryTextOpacity, primaryFontVariant, primaryShadowFilterId
             );
-            svg += `<text ${primaryAttrs}>${transformedPrimaryText}</text>`;
+            svg += `<text ${primaryAttrs}>${escapeXml(transformedPrimaryText)}</text>`;
         }
         else
         {
@@ -504,7 +469,7 @@ function generateSVG(config : BadgeConfig) : string
                 primaryTextDecoration, primaryFontStyle,
                 primaryTextRotation, primaryTextOpacity, primaryFontVariant, primaryShadowFilterId
             );
-            svg += `<text ${primaryAttrs}>${transformedPrimaryText}</text>`;
+            svg += `<text ${primaryAttrs}>${escapeXml(transformedPrimaryText)}</text>`;
         }
     }
     else
@@ -517,7 +482,7 @@ function generateSVG(config : BadgeConfig) : string
             primaryTextDecoration, primaryFontStyle,
             primaryTextRotation, primaryTextOpacity, primaryFontVariant, primaryShadowFilterId
         );
-        svg += `<text ${primaryAttrs}>${transformedPrimaryText}</text>`;
+        svg += `<text ${primaryAttrs}>${escapeXml(transformedPrimaryText)}</text>`;
     }
 
     // Secondary icon and text
@@ -546,7 +511,7 @@ function generateSVG(config : BadgeConfig) : string
                 secondaryTextDecoration, secondaryFontStyle,
                 secondaryTextRotation, secondaryTextOpacity, secondaryFontVariant, secondaryShadowFilterId
             );
-            svg += `<text ${secondaryAttrs}>${transformedSecondaryText}</text>`;
+            svg += `<text ${secondaryAttrs}>${escapeXml(transformedSecondaryText)}</text>`;
         }
         else
         {
@@ -558,7 +523,7 @@ function generateSVG(config : BadgeConfig) : string
                 secondaryTextDecoration, secondaryFontStyle,
                 secondaryTextRotation, secondaryTextOpacity, secondaryFontVariant, secondaryShadowFilterId
             );
-            svg += `<text ${secondaryAttrs}>${transformedSecondaryText}</text>`;
+            svg += `<text ${secondaryAttrs}>${escapeXml(transformedSecondaryText)}</text>`;
         }
     }
     else
@@ -571,7 +536,7 @@ function generateSVG(config : BadgeConfig) : string
             secondaryTextDecoration, secondaryFontStyle,
             secondaryTextRotation, secondaryTextOpacity, secondaryFontVariant, secondaryShadowFilterId
         );
-        svg += `<text ${secondaryAttrs}>${transformedSecondaryText}</text>`;
+        svg += `<text ${secondaryAttrs}>${escapeXml(transformedSecondaryText)}</text>`;
     }
 
     // Tertiary icon and text (if applicable)
@@ -602,7 +567,7 @@ function generateSVG(config : BadgeConfig) : string
                     tertiaryTextDecoration, tertiaryFontStyle,
                     tertiaryTextRotation, tertiaryTextOpacity, tertiaryFontVariant, tertiaryShadowFilterId
                 );
-                svg += `<text ${tertiaryAttrs}>${transformedTertiaryText}</text>`;
+                svg += `<text ${tertiaryAttrs}>${escapeXml(transformedTertiaryText)}</text>`;
             }
             else
             {
@@ -614,7 +579,7 @@ function generateSVG(config : BadgeConfig) : string
                     tertiaryTextDecoration, tertiaryFontStyle,
                     tertiaryTextRotation, tertiaryTextOpacity, tertiaryFontVariant, tertiaryShadowFilterId
                 );
-                svg += `<text ${tertiaryAttrs}>${transformedTertiaryText}</text>`;
+                svg += `<text ${tertiaryAttrs}>${escapeXml(transformedTertiaryText)}</text>`;
             }
         }
         else
@@ -627,7 +592,7 @@ function generateSVG(config : BadgeConfig) : string
                 tertiaryTextDecoration, tertiaryFontStyle,
                 tertiaryTextRotation, tertiaryTextOpacity, tertiaryFontVariant, tertiaryShadowFilterId
             );
-            svg += `<text ${tertiaryAttrs}>${transformedTertiaryText}</text>`;
+            svg += `<text ${tertiaryAttrs}>${escapeXml(transformedTertiaryText)}</text>`;
         }
     }
 
@@ -695,6 +660,7 @@ export default defineEventHandler(async (event) =>
         // Build badge configuration
         const config : BadgeConfig = {
             panels,
+            lang: parseBadgeLang(query.lang),
             primaryLabel,
             secondaryLabel,
             tertiaryLabel: panels === 3 ? tertiaryLabel : undefined,
@@ -765,6 +731,18 @@ export default defineEventHandler(async (event) =>
             tertiaryTextOpacity: query.tertiaryTextOpacity ? parseFloat(query.tertiaryTextOpacity as string) : DEFAULTS.tertiaryTextOpacity,
             tertiaryFontVariant: (query.tertiaryFontVariant as string) || DEFAULTS.tertiaryFontVariant,
         };
+
+        // Every remaining string ends up inside an SVG attribute: escape it so a
+        // crafted value (e.g. a colour of `"><script>`) cannot inject markup.
+        const rawKeys = new Set(["primaryLabel", "secondaryLabel", "tertiaryLabel", "primaryIcon", "secondaryIcon", "tertiaryIcon"]);
+        const mutableConfig = config as unknown as Record<string, unknown>;
+        for (const [key, value] of Object.entries(mutableConfig))
+        {
+            if (typeof value === "string" && !rawKeys.has(key))
+            {
+                mutableConfig[key] = escapeXml(value);
+            }
+        }
 
         // Generate SVG
         const svg = generateSVG(config);

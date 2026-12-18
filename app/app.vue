@@ -1,17 +1,20 @@
 <script lang="ts" setup>
-const desc = "For the Badge - Create custom badges for your projects. Badges for badges sake. Generate, customize, and download SVG badges.";
+const desc = "Rozet - Projelerin için README rozetleri oluştur. Türkçe karakter desteği, görsel oluşturucu ve ücretsiz API ile SVG rozetler.";
 useSeoMeta({
     description: desc,
-    ogTitle: "For the Badge - Badges for badges sake",
+    ogTitle: "Rozet - README rozetleri, Türkçe",
     ogDescription: desc,
-    ogUrl: "https://forthebadge.com",
-    twitterTitle: "For the Badge - Badges for badges sake",
+    ogUrl: "https://rozet.dev",
+    twitterTitle: "Rozet - README rozetleri, Türkçe",
     twitterDescription: desc,
     twitterCard: "summary_large_image",
 });
 useHead({
-    htmlAttrs: { lang: "en" },
-    link: [ { rel: "icon", type: "image/png", href: "/favicon.png" } ],
+    htmlAttrs: { lang: "tr" },
+    link: [
+        { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+        { rel: "icon", type: "image/png", href: "/favicon.png" },
+    ],
 });
 
 const show = ref(false);
@@ -21,10 +24,6 @@ const show = ref(false);
     <div>
         <NuxtRouteAnnouncer />
         <NuxtPage />
-
-        <FeedbackChatBubble />
-
-        <CookieNotice />
 
         <Skew :show />
     </div>

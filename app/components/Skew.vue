@@ -2,7 +2,7 @@
     <SkewNotification v-slot="{ isCurrentChunksOutdated }" :forceOpen="props.show">
         <Transition name="slide-right">
             <div v-if="isCurrentChunksOutdated" class="skew-refresh" @click="reload">
-                <span class="refresh-link">Refresh</span> your page get the latest version of <em>For the Badge</em>!
+                Sitenin yeni sürümü yayında. <span class="refresh-link">Yenile</span>
             </div>
         </Transition>
     </SkewNotification>

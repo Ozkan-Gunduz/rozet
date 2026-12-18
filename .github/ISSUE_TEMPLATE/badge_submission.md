@@ -1,26 +1,20 @@
 ---
-name: Badge Submission
-about: Submit a new badge design for the collection
-title: '[Badge] '
+name: Rozet önerisi
+about: Koleksiyona yeni bir rozet öner
+title: '[Rozet] '
 labels: badge-submission
 assignees: ''
 ---
 
-## Badge Preview
-<!-- Attach or link to your badge image -->
+## Rozet
+<!-- Oluşturucudan aldığın URL'yi ya da bir ekran görüntüsünü ekle -->
 
-## Badge Details
-- **Primary Text:** 
-- **Secondary Text:** 
-- **Colors:** 
+## Detaylar
+- **Birinci panel:** 
+- **İkinci panel:** 
+- **Renkler:** 
 
-## Category
-What category does this badge fit? (e.g., Programming Language, Framework, Fun, etc.)
+## Kategori
+Hangi kategoriye giriyor? (ör. Dil, Framework, Eğlence, Türkiye)
 
-## Why This Badge?
-Brief explanation of why this badge should be added to the collection.
-
-## Checklist
-- [ ] Badge follows the For the Badge style
-- [ ] Text is readable and appropriate
-- [ ] Badge is original or properly attributed
+## Neden bu rozet?

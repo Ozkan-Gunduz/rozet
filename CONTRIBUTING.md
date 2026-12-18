@@ -1,119 +1,33 @@
-# Contributing to For the Badge
+# Rozet'e katkı
 
-Thank you for your interest in contributing to For the Badge! We welcome contributions from everyone.
+Katkın için teşekkürler! Hata bildirimi, rozet önerisi ve kod katkısı memnuniyetle karşılanır.
 
-## Code of Conduct
+## Hata ve öneriler
 
-By participating in this project, you agree to abide by our [Code of Conduct](CODE_OF_CONDUCT.md).
+- Önce [issue'lara](https://github.com/Ozkan-Gunduz/rozet/issues) bakıp aynı konunun açılmadığından emin ol.
+- Rozetle ilgili bir sorunsa, sorunlu rozetin `/api/badges/generate?...` adresini ekle.
+- Güvenlik açıklarını herkese açık issue olarak değil, GitHub'ın gizli bildirim formuyla ilet.
 
-## How to Contribute
+## Geliştirme ortamı
 
-### Reporting Bugs
-
-1. Check if the bug has already been reported in [Issues](https://github.com/forthebadge/for-the-badge/issues)
-2. If not, create a new issue with:
-   - A clear, descriptive title
-   - Steps to reproduce the bug
-   - Expected vs actual behavior
-   - Browser/environment details
-   - Screenshots if applicable
-
-### Suggesting Features
-
-1. Check existing [Issues](https://github.com/forthebadge/for-the-badge/issues) for similar suggestions
-2. Create a new issue with the "feature request" label
-3. Describe the feature and its use case clearly
-
-### Pull Requests
-
-1. **Fork** the repository
-2. **Clone** your fork locally
-3. **Create a branch** for your changes:
-   ```bash
-   git checkout -b feature/your-feature-name
-   ```
-4. **Make your changes** following our code style
-5. **Test** your changes:
-   ```bash
-   yarn test
-   ```
-6. **Commit** with a clear message:
-   ```bash
-   git commit -m "feat: add new badge style option"
-   ```
-7. **Push** to your fork:
-   ```bash
-   git push origin feature/your-feature-name
-   ```
-8. **Open a Pull Request** against the `main` branch
-
-## Development Setup
+Node.js 24.15 veya üzeri gerekir (npm ile gelir).
 
 ```bash
-# Install dependencies
-yarn install
-
-# Copy environment file
-cp .env.example .env
-
-# Start development server
-yarn dev
+npm install
+npm run dev      # http://localhost:3000
+npm test     # Vitest
+npm run build    # üretim derlemesi (Cloudflare Workers)
 ```
 
-## Code Style
+## Yeni hazır rozet eklemek
 
-We use ESLint for code formatting. Run the linter before committing:
+1. SVG dosyasını `public/badges/` içine koy (ör. `cay-ile-derlendi.svg`).
+2. `npm run build` sırasında `server/data/badges-manifest.ts` kendiliğinden yeniden üretilir.
 
-```bash
-yarn lint
-```
+## Kod katkısı
 
-### Style Guidelines
+1. Repo'yu forkla ve yeni bir branch aç.
+2. Değişikliği yap, `npm test` ile testlerin geçtiğini kontrol et.
+3. Ne değiştiğini ve nedenini anlatan bir pull request aç.
 
-- Use TypeScript for all new code
-- Use 4-space indentation
-- Use double quotes for strings
-- Use semicolons
-- Write descriptive variable and function names
-- Add comments for complex logic
-- Keep functions small and focused
-
-## Commit Messages
-
-We follow [Conventional Commits](https://www.conventionalcommits.org/):
-
-- `feat:` - New features
-- `fix:` - Bug fixes
-- `docs:` - Documentation changes
-- `style:` - Code style changes (formatting, etc.)
-- `refactor:` - Code refactoring
-- `test:` - Adding or updating tests
-- `chore:` - Maintenance tasks
-
-Examples:
-```
-feat: add custom color picker to badge creator
-fix: resolve badge rendering issue on Safari
-docs: update installation instructions
-```
-
-## Testing
-
-Run the test suite before submitting a PR:
-
-```bash
-# Run all tests
-yarn test
-
-# Run tests with coverage
-yarn test:coverage
-
-# Run tests in watch mode
-yarn test:watch
-```
-
-## Questions?
-
-Feel free to open an issue for any questions about contributing.
-
-Thank you for helping make For the Badge better! 🎉
+Lütfen [davranış kurallarına](CODE_OF_CONDUCT.md) uy.

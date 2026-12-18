@@ -8,8 +8,8 @@
 
     <!-- Hero Section -->
     <SubPageHeader
-      title="Public API"
-      subtitle="Generate custom badges programmatically using our simple REST API"
+      title="Herkese Açık API"
+      subtitle="Basit REST API ile rozetleri kodla üret"
     />
 
     <!-- Main Content -->
@@ -19,26 +19,26 @@
         <aside class="sidebar">
           <nav class="sidebar-nav">
             <div class="nav-section">
-              <h3>Getting Started</h3>
+              <h3>Başlarken</h3>
               <ul>
-                <li><a href="#overview" @click.prevent="scrollTo('overview')" :class="{ active: activeSection === 'overview' }">Overview</a></li>
-                <li><a href="#quickstart" @click.prevent="scrollTo('quickstart')" :class="{ active: activeSection === 'quickstart' }">Quick Start</a></li>
+                <li><a href="#overview" @click.prevent="scrollTo('overview')" :class="{ active: activeSection === 'overview' }">Genel Bakış</a></li>
+                <li><a href="#quickstart" @click.prevent="scrollTo('quickstart')" :class="{ active: activeSection === 'quickstart' }">Hızlı Başlangıç</a></li>
               </ul>
             </div>
             <div class="nav-section">
-              <h3>Reference</h3>
+              <h3>Başvuru</h3>
               <ul>
-                <li><a href="#endpoint" @click.prevent="scrollTo('endpoint')" :class="{ active: activeSection === 'endpoint' }">Endpoint</a></li>
-                <li><a href="#parameters" @click.prevent="scrollTo('parameters')" :class="{ active: activeSection === 'parameters' }">Parameters</a></li>
-                <li><a href="#response" @click.prevent="scrollTo('response')" :class="{ active: activeSection === 'response' }">Response</a></li>
-                <li><a href="#examples" @click.prevent="scrollTo('examples')" :class="{ active: activeSection === 'examples' }">Examples</a></li>
+                <li><a href="#endpoint" @click.prevent="scrollTo('endpoint')" :class="{ active: activeSection === 'endpoint' }">Uç Nokta</a></li>
+                <li><a href="#parameters" @click.prevent="scrollTo('parameters')" :class="{ active: activeSection === 'parameters' }">Parametreler</a></li>
+                <li><a href="#response" @click.prevent="scrollTo('response')" :class="{ active: activeSection === 'response' }">Yanıt</a></li>
+                <li><a href="#examples" @click.prevent="scrollTo('examples')" :class="{ active: activeSection === 'examples' }">Örnekler</a></li>
               </ul>
             </div>
             <div class="nav-section">
-              <h3>Advanced</h3>
+              <h3>İleri Düzey</h3>
               <ul>
-                <li><a href="#styling" @click.prevent="scrollTo('styling')" :class="{ active: activeSection === 'styling' }">Styling Options</a></li>
-                <li><a href="#errors" @click.prevent="scrollTo('errors')" :class="{ active: activeSection === 'errors' }">Error Handling</a></li>
+                <li><a href="#styling" @click.prevent="scrollTo('styling')" :class="{ active: activeSection === 'styling' }">Stil Seçenekleri</a></li>
+                <li><a href="#errors" @click.prevent="scrollTo('errors')" :class="{ active: activeSection === 'errors' }">Hata Yönetimi</a></li>
               </ul>
             </div>
           </nav>
@@ -48,86 +48,86 @@
         <main class="content">
           <!-- Overview -->
           <section id="overview" class="doc-section">
-            <h2>Overview</h2>
-            <p>The For the Badge API allows you to generate custom SVG badges programmatically. Simply make a GET request to our endpoint with your desired configuration as query parameters, and we'll return a ready-to-use SVG badge.</p>
-            <p>This is perfect for:</p>
+            <h2>Genel Bakış</h2>
+            <p>Rozet API'si ile SVG rozetleri kodla üretebilirsin. İstediğin ayarları sorgu parametresi olarak verip uç noktaya bir GET isteği atman yeterli; kullanıma hazır bir SVG rozet döner.</p>
+            <p>Şunlar için ideal:</p>
             <ul>
-              <li>Dynamically generating badges in your CI/CD pipelines</li>
-              <li>Creating badges on-the-fly in your applications</li>
-              <li>Building badge galleries with custom styling</li>
-              <li>Integrating badges into static site generators</li>
+              <li>CI/CD hatlarında dinamik rozet üretmek</li>
+              <li>Uygulamalarında anında rozet oluşturmak</li>
+              <li>Kendi stilinle rozet galerileri kurmak</li>
+              <li>Statik site üreticilerine rozet eklemek</li>
             </ul>
           </section>
 
           <!-- Quick Start -->
           <section id="quickstart" class="doc-section">
-            <h2>Quick Start</h2>
-            <p>Here's a simple example to get started:</p>
+            <h2>Hızlı Başlangıç</h2>
+            <p>Başlamak için basit bir örnek:</p>
             <div class="code-block">
-              <pre><code>https://forthebadge.com/api/badges/generate?primaryLabel=BUILT&secondaryLabel=WITH&primaryBGColor=%2331C4F3&secondaryBGColor=%23389AD5</code></pre>
+              <pre><code>https://rozet.dev/api/badges/generate?primaryLabel=%C3%87AY%20%C4%B0LE&secondaryLabel=DERLEND%C4%B0&primaryBGColor=%23E30A17&secondaryBGColor=%231F2937</code></pre>
             </div>
-            <p>Visit this URL in your browser to see a badge with "BUILT" and "WITH" labels.</p>
-            <p>Use it in Markdown:</p>
+            <p>Bu adresi tarayıcında açınca "ÇAY İLE" ve "DERLENDİ" yazan bir rozet görürsün.</p>
+            <p>Markdown'da kullanımı:</p>
             <div class="code-block">
-              <pre><code>![Badge](https://forthebadge.com/api/badges/generate?primaryLabel=BUILT&secondaryLabel=WITH)</code></pre>
+              <pre><code>![Rozet](https://rozet.dev/api/badges/generate?primaryLabel=%C3%A7ay%20ile&secondaryLabel=derlendi)</code></pre>
             </div>
           </section>
 
           <!-- Endpoint -->
           <section id="endpoint" class="doc-section">
-            <h2>Endpoint</h2>
+            <h2>Uç Nokta</h2>
             <div class="endpoint-box">
               <div class="method get">GET</div>
               <div class="path">/api/badges/generate</div>
             </div>
-            <p><strong>Base URL:</strong> <code>https://forthebadge.com</code></p>
-            <p><strong>Response Type:</strong> <code>image/svg+xml</code></p>
-            <p><strong>Cache:</strong> Responses are cached for 1 year with immutable flag for optimal performance.</p>
+            <p><strong>Temel adres:</strong> <code>https://rozet.dev</code></p>
+            <p><strong>Yanıt türü:</strong> <code>image/svg+xml</code></p>
+            <p><strong>Önbellek:</strong> Yanıtlar en iyi performans için immutable bayrağıyla 1 yıl önbelleğe alınır.</p>
           </section>
 
           <!-- Parameters -->
           <section id="parameters" class="doc-section">
-            <h2>Query Parameters</h2>
+            <h2>Sorgu Parametreleri</h2>
             
             <div class="params-section">
-              <h3>Required Parameters</h3>
+              <h3>Zorunlu Parametreler</h3>
               <table class="params-table">
                 <thead>
                   <tr>
-                    <th>Parameter</th>
-                    <th>Type</th>
-                    <th>Description</th>
+                    <th>Parametre</th>
+                    <th>Tür</th>
+                    <th>Açıklama</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td><code>primaryLabel</code></td>
                     <td>string</td>
-                    <td>Text for the first (primary) panel. URL encode special characters.</td>
+                    <td>Birinci panelin metni. Özel karakterleri URL kodlamasıyla gönder.</td>
                   </tr>
                   <tr>
                     <td><code>secondaryLabel</code></td>
                     <td>string</td>
-                    <td>Text for the second (secondary) panel. URL encode special characters.</td>
+                    <td>İkinci panelin metni. Özel karakterleri URL kodlamasıyla gönder.</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryLabel</code></td>
                     <td>string</td>
-                    <td>Text for the third panel. <strong>Required only when</strong> <code>panels=3</code></td>
+                    <td>Üçüncü panelin metni. <strong>Sadece şu durumda zorunlu:</strong> <code>panels=3</code></td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
             <div class="params-section">
-              <h3>Optional Parameters</h3>
+              <h3>İsteğe Bağlı Parametreler</h3>
               <table class="params-table">
                 <thead>
                   <tr>
-                    <th>Parameter</th>
-                    <th>Type</th>
-                    <th>Default</th>
-                    <th>Description</th>
+                    <th>Parametre</th>
+                    <th>Tür</th>
+                    <th>Varsayılan</th>
+                    <th>Açıklama</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -135,339 +135,345 @@
                     <td><code>panels</code></td>
                     <td>number</td>
                     <td>2</td>
-                    <td>Number of panels: 2 or 3</td>
+                    <td>Panel sayısı: 2 veya 3</td>
+                  </tr>
+                  <tr>
+                    <td><code>lang</code></td>
+                    <td>string</td>
+                    <td>tr</td>
+                    <td>Büyük/küçük harf kuralları: <code>tr</code> (i → İ, ı → I) veya <code>en</code> (i → I)</td>
                   </tr>
                   <tr>
                     <td><code>primaryBGColor</code></td>
-                    <td>hex color</td>
+                    <td>hex renk</td>
                     <td>#31C4F3</td>
-                    <td>Primary panel background color</td>
+                    <td>Birinci panelin arka plan rengi</td>
                   </tr>
                   <tr>
                     <td><code>primaryTextColor</code></td>
-                    <td>hex color</td>
+                    <td>hex renk</td>
                     <td>#FFFFFF</td>
-                    <td>Primary panel text color</td>
+                    <td>Birinci panelin metin rengi</td>
                   </tr>
                   <tr>
                     <td><code>secondaryBGColor</code></td>
-                    <td>hex color</td>
+                    <td>hex renk</td>
                     <td>#389AD5</td>
-                    <td>Secondary panel background color</td>
+                    <td>İkinci panelin arka plan rengi</td>
                   </tr>
                   <tr>
                     <td><code>secondaryTextColor</code></td>
-                    <td>hex color</td>
+                    <td>hex renk</td>
                     <td>#FFFFFF</td>
-                    <td>Secondary panel text color</td>
+                    <td>İkinci panelin metin rengi</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryBGColor</code></td>
-                    <td>hex color</td>
+                    <td>hex renk</td>
                     <td>#2674A4</td>
-                    <td>Tertiary panel background color (3-panel badges only)</td>
+                    <td>Üçüncü panelin arka plan rengi (sadece 3 panelli rozetler)</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryTextColor</code></td>
-                    <td>hex color</td>
+                    <td>hex renk</td>
                     <td>#FFFFFF</td>
-                    <td>Tertiary panel text color (3-panel badges only)</td>
+                    <td>Üçüncü panelin metin rengi (sadece 3 panelli rozetler)</td>
                   </tr>
                   <tr>
                     <td><code>primaryFontSize</code></td>
                     <td>number</td>
                     <td>12</td>
-                    <td>Font size for primary text (pixels)</td>
+                    <td>Birinci metnin yazı boyutu (piksel)</td>
                   </tr>
                   <tr>
                     <td><code>secondaryFontSize</code></td>
                     <td>number</td>
                     <td>12</td>
-                    <td>Font size for secondary text (pixels)</td>
+                    <td>İkinci metnin yazı boyutu (piksel)</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryFontSize</code></td>
                     <td>number</td>
                     <td>12</td>
-                    <td>Font size for tertiary text (pixels)</td>
+                    <td>Üçüncü metnin yazı boyutu (piksel)</td>
                   </tr>
                   <tr>
                     <td><code>primaryFontWeight</code></td>
                     <td>number</td>
                     <td>600</td>
-                    <td>Font weight for primary text (100-900)</td>
+                    <td>Birinci metnin kalınlığı (100-900)</td>
                   </tr>
                   <tr>
                     <td><code>secondaryFontWeight</code></td>
                     <td>number</td>
                     <td>900</td>
-                    <td>Font weight for secondary text (100-900)</td>
+                    <td>İkinci metnin kalınlığı (100-900)</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryFontWeight</code></td>
                     <td>number</td>
                     <td>500</td>
-                    <td>Font weight for tertiary text (100-900)</td>
+                    <td>Üçüncü metnin kalınlığı (100-900)</td>
                   </tr>
                   <tr>
                     <td><code>primaryLetterSpacing</code></td>
                     <td>number</td>
                     <td>2</td>
-                    <td>Letter spacing for primary text</td>
+                    <td>Birinci metnin harf aralığı</td>
                   </tr>
                   <tr>
                     <td><code>secondaryLetterSpacing</code></td>
                     <td>number</td>
                     <td>2</td>
-                    <td>Letter spacing for secondary text</td>
+                    <td>İkinci metnin harf aralığı</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryLetterSpacing</code></td>
                     <td>number</td>
                     <td>2</td>
-                    <td>Letter spacing for tertiary text</td>
+                    <td>Üçüncü metnin harf aralığı</td>
                   </tr>
                   <tr>
                     <td><code>primaryFontFamily</code></td>
                     <td>string</td>
                     <td>Roboto</td>
-                    <td>Font family for primary text</td>
+                    <td>Birinci metnin yazı tipi</td>
                   </tr>
                   <tr>
                     <td><code>secondaryFontFamily</code></td>
                     <td>string</td>
                     <td>Montserrat</td>
-                    <td>Font family for secondary text</td>
+                    <td>İkinci metnin yazı tipi</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryFontFamily</code></td>
                     <td>string</td>
                     <td>Roboto</td>
-                    <td>Font family for tertiary text</td>
+                    <td>Üçüncü metnin yazı tipi</td>
                   </tr>
                   <tr>
                     <td><code>primaryTextTransform</code></td>
                     <td>string</td>
                     <td>uppercase</td>
-                    <td>Text transform: uppercase, lowercase, capitalize, none</td>
+                    <td>Harf dönüşümü: uppercase, lowercase, capitalize, none</td>
                   </tr>
                   <tr>
                     <td><code>secondaryTextTransform</code></td>
                     <td>string</td>
                     <td>uppercase</td>
-                    <td>Text transform: uppercase, lowercase, capitalize, none</td>
+                    <td>Harf dönüşümü: uppercase, lowercase, capitalize, none</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryTextTransform</code></td>
                     <td>string</td>
                     <td>uppercase</td>
-                    <td>Text transform: uppercase, lowercase, capitalize, none</td>
+                    <td>Harf dönüşümü: uppercase, lowercase, capitalize, none</td>
                   </tr>
                   <tr>
                     <td><code>scale</code></td>
                     <td>number</td>
                     <td>1</td>
-                    <td>Badge size multiplier (0.5-2.0)</td>
+                    <td>Rozet boyut çarpanı (0.5-2.0)</td>
                   </tr>
                   <tr>
                     <td><code>borderRadius</code></td>
                     <td>number</td>
                     <td>0</td>
-                    <td>Corner radius in pixels (0-10)</td>
+                    <td>Köşe yarıçapı, piksel (0-10)</td>
                   </tr>
                   <tr>
                     <td><code>primaryTextDecoration</code></td>
                     <td>string</td>
                     <td>none</td>
-                    <td>Text decoration: none, underline, line-through</td>
+                    <td>Metin süsü: none, underline, line-through</td>
                   </tr>
                   <tr>
                     <td><code>primaryFontStyle</code></td>
                     <td>string</td>
                     <td>normal</td>
-                    <td>Font style: normal, italic</td>
+                    <td>Yazı stili: normal, italic</td>
                   </tr>
                   <tr>
                     <td><code>secondaryTextDecoration</code></td>
                     <td>string</td>
                     <td>none</td>
-                    <td>Text decoration: none, underline, line-through</td>
+                    <td>Metin süsü: none, underline, line-through</td>
                   </tr>
                   <tr>
                     <td><code>secondaryFontStyle</code></td>
                     <td>string</td>
                     <td>normal</td>
-                    <td>Font style: normal, italic</td>
+                    <td>Yazı stili: normal, italic</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryTextDecoration</code></td>
                     <td>string</td>
                     <td>none</td>
-                    <td>Text decoration (3-panel badges only): none, underline, line-through</td>
+                    <td>Metin süsü (sadece 3 panelli rozetler): none, underline, line-through</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryFontStyle</code></td>
                     <td>string</td>
                     <td>normal</td>
-                    <td>Font style (3-panel badges only): normal, italic</td>
+                    <td>Yazı stili (sadece 3 panelli rozetler): normal, italic</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
             <div class="params-section">
-              <h3>Advanced Text Styling</h3>
-              <p>Apply advanced styling effects to text in each panel. These parameters allow you to add text shadows, rotation, opacity, and font variants.</p>
+              <h3>İleri Düzey Metin Stili</h3>
+              <p>Her paneldeki metne ileri düzey efektler uygula: gölge, döndürme, opaklık ve yazı varyantı.</p>
               <table class="params-table">
                 <thead>
                   <tr>
-                    <th>Parameter</th>
-                    <th>Type</th>
-                    <th>Default</th>
-                    <th>Description</th>
+                    <th>Parametre</th>
+                    <th>Tür</th>
+                    <th>Varsayılan</th>
+                    <th>Açıklama</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td><code>primaryTextShadowColor</code></td>
-                    <td>hex color</td>
+                    <td>hex renk</td>
                     <td>#000000</td>
-                    <td>Shadow color for primary panel text</td>
+                    <td>Birinci panel metninin gölge rengi</td>
                   </tr>
                   <tr>
                     <td><code>primaryTextShadowOffsetX</code></td>
                     <td>number</td>
                     <td>0</td>
-                    <td>Horizontal shadow offset in pixels (-10 to 10)</td>
+                    <td>Yatay gölge kayması, piksel (-10 ile 10 arası)</td>
                   </tr>
                   <tr>
                     <td><code>primaryTextShadowOffsetY</code></td>
                     <td>number</td>
                     <td>0</td>
-                    <td>Vertical shadow offset in pixels (-10 to 10)</td>
+                    <td>Dikey gölge kayması, piksel (-10 ile 10 arası)</td>
                   </tr>
                   <tr>
                     <td><code>primaryTextShadowBlur</code></td>
                     <td>number</td>
                     <td>0</td>
-                    <td>Shadow blur radius in pixels (0 to 10)</td>
+                    <td>Gölge bulanıklığı, piksel (0 ile 10 arası)</td>
                   </tr>
                   <tr>
                     <td><code>primaryTextRotation</code></td>
                     <td>number</td>
                     <td>0</td>
-                    <td>Text rotation angle in degrees (-15 to 15)</td>
+                    <td>Metin döndürme açısı, derece (-15 ile 15 arası)</td>
                   </tr>
                   <tr>
                     <td><code>primaryTextOpacity</code></td>
                     <td>number</td>
                     <td>100</td>
-                    <td>Text opacity percentage (0 to 100)</td>
+                    <td>Metin opaklığı, yüzde (0 ile 100 arası)</td>
                   </tr>
                   <tr>
                     <td><code>primaryFontVariant</code></td>
                     <td>string</td>
                     <td>normal</td>
-                    <td>Font variant: normal, small-caps</td>
+                    <td>Yazı varyantı: normal, small-caps</td>
                   </tr>
                   <tr>
                     <td><code>secondaryTextShadowColor</code></td>
-                    <td>hex color</td>
+                    <td>hex renk</td>
                     <td>#000000</td>
-                    <td>Shadow color for secondary panel text</td>
+                    <td>İkinci panel metninin gölge rengi</td>
                   </tr>
                   <tr>
                     <td><code>secondaryTextShadowOffsetX</code></td>
                     <td>number</td>
                     <td>0</td>
-                    <td>Horizontal shadow offset in pixels (-10 to 10)</td>
+                    <td>Yatay gölge kayması, piksel (-10 ile 10 arası)</td>
                   </tr>
                   <tr>
                     <td><code>secondaryTextShadowOffsetY</code></td>
                     <td>number</td>
                     <td>0</td>
-                    <td>Vertical shadow offset in pixels (-10 to 10)</td>
+                    <td>Dikey gölge kayması, piksel (-10 ile 10 arası)</td>
                   </tr>
                   <tr>
                     <td><code>secondaryTextShadowBlur</code></td>
                     <td>number</td>
                     <td>0</td>
-                    <td>Shadow blur radius in pixels (0 to 10)</td>
+                    <td>Gölge bulanıklığı, piksel (0 ile 10 arası)</td>
                   </tr>
                   <tr>
                     <td><code>secondaryTextRotation</code></td>
                     <td>number</td>
                     <td>0</td>
-                    <td>Text rotation angle in degrees (-15 to 15)</td>
+                    <td>Metin döndürme açısı, derece (-15 ile 15 arası)</td>
                   </tr>
                   <tr>
                     <td><code>secondaryTextOpacity</code></td>
                     <td>number</td>
                     <td>100</td>
-                    <td>Text opacity percentage (0 to 100)</td>
+                    <td>Metin opaklığı, yüzde (0 ile 100 arası)</td>
                   </tr>
                   <tr>
                     <td><code>secondaryFontVariant</code></td>
                     <td>string</td>
                     <td>normal</td>
-                    <td>Font variant: normal, small-caps</td>
+                    <td>Yazı varyantı: normal, small-caps</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryTextShadowColor</code></td>
-                    <td>hex color</td>
+                    <td>hex renk</td>
                     <td>#000000</td>
-                    <td>Shadow color for tertiary panel text (3-panel badges only)</td>
+                    <td>Üçüncü panel metninin gölge rengi (sadece 3 panelli rozetler)</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryTextShadowOffsetX</code></td>
                     <td>number</td>
                     <td>0</td>
-                    <td>Horizontal shadow offset in pixels (-10 to 10)</td>
+                    <td>Yatay gölge kayması, piksel (-10 ile 10 arası)</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryTextShadowOffsetY</code></td>
                     <td>number</td>
                     <td>0</td>
-                    <td>Vertical shadow offset in pixels (-10 to 10)</td>
+                    <td>Dikey gölge kayması, piksel (-10 ile 10 arası)</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryTextShadowBlur</code></td>
                     <td>number</td>
                     <td>0</td>
-                    <td>Shadow blur radius in pixels (0 to 10)</td>
+                    <td>Gölge bulanıklığı, piksel (0 ile 10 arası)</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryTextRotation</code></td>
                     <td>number</td>
                     <td>0</td>
-                    <td>Text rotation angle in degrees (-15 to 15)</td>
+                    <td>Metin döndürme açısı, derece (-15 ile 15 arası)</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryTextOpacity</code></td>
                     <td>number</td>
                     <td>100</td>
-                    <td>Text opacity percentage (0 to 100)</td>
+                    <td>Metin opaklığı, yüzde (0 ile 100 arası)</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryFontVariant</code></td>
                     <td>string</td>
                     <td>normal</td>
-                    <td>Font variant: normal, small-caps</td>
+                    <td>Yazı varyantı: normal, small-caps</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
             <div class="params-section">
-              <h3>Icon Parameters</h3>
-              <p>Add icons to any panel using Simple Icons. Icons are sourced from the <a href="https://simpleicons.org" target="_blank" rel="noopener">Simple Icons</a> library.</p>
+              <h3>İkon Parametreleri</h3>
+              <p>Herhangi bir panele Simple Icons ile ikon ekleyebilirsin. İkonlar şu kütüphaneden gelir: <a href="https://simpleicons.org" target="_blank" rel="noopener">Simple Icons</a> kütüphanesi.</p>
               <table class="params-table">
                 <thead>
                   <tr>
-                    <th>Parameter</th>
-                    <th>Type</th>
-                    <th>Default</th>
-                    <th>Description</th>
+                    <th>Parametre</th>
+                    <th>Tür</th>
+                    <th>Varsayılan</th>
+                    <th>Açıklama</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -475,73 +481,73 @@
                     <td><code>primaryIcon</code></td>
                     <td>string</td>
                     <td>-</td>
-                    <td>Icon slug for primary panel (e.g., "react", "github", "typescript")</td>
+                    <td>Birinci panelin ikon kısa adı (ör. "react", "github", "typescript")</td>
                   </tr>
                   <tr>
                     <td><code>primaryIconColor</code></td>
-                    <td>hex color</td>
+                    <td>hex renk</td>
                     <td>primaryTextColor</td>
-                    <td>Color for primary icon</td>
+                    <td>Birinci ikonun rengi</td>
                   </tr>
                   <tr>
                     <td><code>primaryIconSize</code></td>
                     <td>number</td>
                     <td>16</td>
-                    <td>Size of primary icon in pixels (12-24 recommended)</td>
+                    <td>Birinci ikonun boyutu, piksel (12-24 önerilir)</td>
                   </tr>
                   <tr>
                     <td><code>primaryIconPosition</code></td>
                     <td>string</td>
                     <td>left</td>
-                    <td>Icon position: "left" or "right" of text</td>
+                    <td>İkon konumu: metnin solu ("left") ya da sağı ("right")</td>
                   </tr>
                   <tr>
                     <td><code>secondaryIcon</code></td>
                     <td>string</td>
                     <td>-</td>
-                    <td>Icon slug for secondary panel</td>
+                    <td>İkinci panelin ikon kısa adı</td>
                   </tr>
                   <tr>
                     <td><code>secondaryIconColor</code></td>
-                    <td>hex color</td>
+                    <td>hex renk</td>
                     <td>secondaryTextColor</td>
-                    <td>Color for secondary icon</td>
+                    <td>İkinci ikonun rengi</td>
                   </tr>
                   <tr>
                     <td><code>secondaryIconSize</code></td>
                     <td>number</td>
                     <td>16</td>
-                    <td>Size of secondary icon in pixels</td>
+                    <td>İkinci ikonun boyutu, piksel</td>
                   </tr>
                   <tr>
                     <td><code>secondaryIconPosition</code></td>
                     <td>string</td>
                     <td>left</td>
-                    <td>Icon position: "left" or "right" of text</td>
+                    <td>İkon konumu: metnin solu ("left") ya da sağı ("right")</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryIcon</code></td>
                     <td>string</td>
                     <td>-</td>
-                    <td>Icon slug for tertiary panel (3-panel badges only)</td>
+                    <td>Üçüncü panelin ikon kısa adı (sadece 3 panelli rozetler)</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryIconColor</code></td>
-                    <td>hex color</td>
+                    <td>hex renk</td>
                     <td>tertiaryTextColor</td>
-                    <td>Color for tertiary icon</td>
+                    <td>Üçüncü ikonun rengi</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryIconSize</code></td>
                     <td>number</td>
                     <td>16</td>
-                    <td>Size of tertiary icon in pixels</td>
+                    <td>Üçüncü ikonun boyutu, piksel</td>
                   </tr>
                   <tr>
                     <td><code>tertiaryIconPosition</code></td>
                     <td>string</td>
                     <td>left</td>
-                    <td>Icon position: "left" or "right" of text</td>
+                    <td>İkon konumu: metnin solu ("left") ya da sağı ("right")</td>
                   </tr>
                 </tbody>
               </table>
@@ -550,253 +556,253 @@
 
           <!-- Response -->
           <section id="response" class="doc-section">
-            <h2>Response</h2>
-            <p>The API returns an SVG image with the following characteristics:</p>
+            <h2>Yanıt</h2>
+            <p>API şu özelliklerde bir SVG görsel döndürür:</p>
             <ul>
               <li><strong>Content-Type:</strong> <code>image/svg+xml; charset=utf-8</code></li>
-              <li><strong>Format:</strong> Scalable Vector Graphics (SVG)</li>
-              <li><strong>Dimensions:</strong> Dynamic width based on text content, fixed 35px height</li>
-              <li><strong>Caching:</strong> <code>Cache-Control: public, max-age=31536000, immutable</code></li>
+              <li><strong>Biçim:</strong> Scalable Vector Graphics (SVG)</li>
+              <li><strong>Boyutlar:</strong> Genişlik metne göre değişir, yükseklik sabit 35px</li>
+              <li><strong>Önbellek:</strong> <code>Cache-Control: public, max-age=31536000, immutable</code></li>
             </ul>
-            <p>The SVG is fully rendered and can be used directly in web pages, markdown, or any context that supports SVG images.</p>
+            <p>SVG tamamen hazır gelir; web sayfalarında, Markdown'da ya da SVG destekleyen her yerde doğrudan kullanılabilir.</p>
           </section>
 
           <!-- Examples -->
           <section id="examples" class="doc-section">
-            <h2>Examples</h2>
+            <h2>Örnekler</h2>
 
             <div class="example-block">
-              <h3>Example 1: Simple 2-Panel Badge</h3>
-              <p>Create a basic "BUILT WITH" badge:</p>
+              <h3>Örnek 1: Basit 2 Panelli Rozet</h3>
+              <p>Basit bir "ÇAY İLE DERLENDİ" rozeti:</p>
               <div class="code-block">
-                <pre><code>https://forthebadge.com/api/badges/generate?primaryLabel=BUILT&secondaryLabel=WITH</code></pre>
+                <pre><code>https://rozet.dev/api/badges/generate?primaryLabel=%C3%A7ay%20ile&secondaryLabel=derlendi</code></pre>
               </div>
               <div class="badge-preview">
-                <img :src="exampleBadges.simple" :alt="'Simple badge example'" />
+                <img :src="exampleBadges.simple" :alt="'Basit rozet örneği'" />
               </div>
             </div>
 
             <div class="example-block">
-              <h3>Example 2: Custom Colors</h3>
-              <p>Generate with custom colors:</p>
+              <h3>Örnek 2: Özel Renkler</h3>
+              <p>Kendi renklerinle üret:</p>
               <div class="code-block">
-                <pre><code>https://forthebadge.com/api/badges/generate?primaryLabel=MADE&secondaryLabel=WITH&primaryBGColor=%23FF6B6B&primaryTextColor=%23FFFFFF&secondaryBGColor=%234ECDC4&secondaryTextColor=%23FFFFFF</code></pre>
+                <pre><code>https://rozet.dev/api/badges/generate?primaryLabel=MADE&secondaryLabel=WITH&primaryBGColor=%23FF6B6B&primaryTextColor=%23FFFFFF&secondaryBGColor=%234ECDC4&secondaryTextColor=%23FFFFFF</code></pre>
               </div>
               <div class="badge-preview">
-                <img :src="exampleBadges.colors" :alt="'Custom colors badge example'" />
+                <img :src="exampleBadges.colors" :alt="'Özel renkli rozet örneği'" />
               </div>
             </div>
 
             <div class="example-block">
-              <h3>Example 3: 3-Panel Badge</h3>
-              <p>Create a 3-panel badge:</p>
+              <h3>Örnek 3: 3 Panelli Rozet</h3>
+              <p>3 panelli bir rozet:</p>
               <div class="code-block">
-                <pre><code>https://forthebadge.com/api/badges/generate?panels=3&primaryLabel=BUILT&secondaryLabel=WITH&tertiaryLabel=LOVE&primaryBGColor=%2331C4F3&secondaryBGColor=%23389AD5&tertiaryBGColor=%232674A4</code></pre>
+                <pre><code>https://rozet.dev/api/badges/generate?panels=3&primaryLabel=BUILT&secondaryLabel=WITH&tertiaryLabel=LOVE&primaryBGColor=%2331C4F3&secondaryBGColor=%23389AD5&tertiaryBGColor=%232674A4</code></pre>
               </div>
               <div class="badge-preview">
-                <img :src="exampleBadges.threePanels" :alt="'3-panel badge example'" />
+                <img :src="exampleBadges.threePanels" :alt="'3 panelli rozet örneği'" />
               </div>
             </div>
 
             <div class="example-block">
-              <h3>Example 4: Badge with Icon</h3>
-              <p>Add an icon from Simple Icons (browse at <a href="https://simpleicons.org" target="_blank" rel="noopener">simpleicons.org</a>):</p>
+              <h3>Örnek 4: İkonlu Rozet</h3>
+              <p>Simple Icons'tan bir ikon ekle (göz atmak için: <a href="https://simpleicons.org" target="_blank" rel="noopener">simpleicons.org</a>):</p>
               <div class="code-block">
-                <pre><code>https://forthebadge.com/api/badges/generate?panels=2&primaryLabel=Build&secondaryLabel=with+nuxt&primaryBGColor=%2331C4F3&primaryTextColor=%23FFFFFF&secondaryBGColor=%23389AD5&secondaryTextColor=%23FFFFFF&primaryFontSize=12&primaryFontWeight=600&primaryLetterSpacing=2&primaryFontFamily=Roboto&primaryTextTransform=uppercase&secondaryFontSize=12&secondaryFontWeight=900&secondaryLetterSpacing=2&secondaryFontFamily=Montserrat&secondaryTextTransform=uppercase&secondaryIcon=nuxt&secondaryIconColor=%23FFFFFF&secondaryIconSize=16&secondaryIconPosition=right</code></pre>
+                <pre><code>https://rozet.dev/api/badges/generate?panels=2&primaryLabel=Build&secondaryLabel=with+nuxt&primaryBGColor=%2331C4F3&primaryTextColor=%23FFFFFF&secondaryBGColor=%23389AD5&secondaryTextColor=%23FFFFFF&primaryFontSize=12&primaryFontWeight=600&primaryLetterSpacing=2&primaryFontFamily=Roboto&primaryTextTransform=uppercase&secondaryFontSize=12&secondaryFontWeight=900&secondaryLetterSpacing=2&secondaryFontFamily=Montserrat&secondaryTextTransform=uppercase&secondaryIcon=nuxt&secondaryIconColor=%23FFFFFF&secondaryIconSize=16&secondaryIconPosition=right</code></pre>
               </div>
               <div class="badge-preview">
-                <img :src="exampleBadges.withIcon" :alt="'Badge with Nuxt icon example'" />
+                <img :src="exampleBadges.withIcon" :alt="'Nuxt ikonlu rozet örneği'" />
               </div>
             </div>
 
             <div class="example-block">
-              <h3>Example 5: Text Shadow Effect</h3>
-              <p>Add dramatic text shadows to make your badges stand out:</p>
+              <h3>Örnek 5: Metin Gölgesi</h3>
+              <p>Rozetini öne çıkaran belirgin gölgeler:</p>
               <div class="code-block">
-                <pre><code>https://forthebadge.com/api/badges/generate?primaryLabel=POWERED&secondaryLabel=BY+SHADOWS&primaryBGColor=%23FF6B35&secondaryBGColor=%23004E89&primaryTextShadowColor=%23000000&primaryTextShadowOffsetX=2&primaryTextShadowOffsetY=2&primaryTextShadowBlur=4&secondaryTextShadowColor=%2300F5FF&secondaryTextShadowOffsetX=0&secondaryTextShadowOffsetY=0&secondaryTextShadowBlur=8</code></pre>
+                <pre><code>https://rozet.dev/api/badges/generate?primaryLabel=POWERED&secondaryLabel=BY+SHADOWS&primaryBGColor=%23FF6B35&secondaryBGColor=%23004E89&primaryTextShadowColor=%23000000&primaryTextShadowOffsetX=2&primaryTextShadowOffsetY=2&primaryTextShadowBlur=4&secondaryTextShadowColor=%2300F5FF&secondaryTextShadowOffsetX=0&secondaryTextShadowOffsetY=0&secondaryTextShadowBlur=8</code></pre>
               </div>
               <div class="badge-preview">
-                <img :src="exampleBadges.textShadow" :alt="'Badge with text shadow example'" />
+                <img :src="exampleBadges.textShadow" :alt="'Metin gölgeli rozet örneği'" />
               </div>
             </div>
 
             <div class="example-block">
-              <h3>Example 6: Rotated Text</h3>
-              <p>Apply subtle rotation for a dynamic look:</p>
+              <h3>Örnek 6: Döndürülmüş Metin</h3>
+              <p>Dinamik bir görünüm için hafif döndürme:</p>
               <div class="code-block">
-                <pre><code>https://forthebadge.com/api/badges/generate?primaryLabel=SLIGHTLY&secondaryLabel=TILTED&primaryBGColor=%23FFD23F&primaryTextColor=%23000000&secondaryBGColor=%23EE4266&primaryTextRotation=-5&secondaryTextRotation=5</code></pre>
+                <pre><code>https://rozet.dev/api/badges/generate?primaryLabel=SLIGHTLY&secondaryLabel=TILTED&primaryBGColor=%23FFD23F&primaryTextColor=%23000000&secondaryBGColor=%23EE4266&primaryTextRotation=-5&secondaryTextRotation=5</code></pre>
               </div>
               <div class="badge-preview">
-                <img :src="exampleBadges.rotated" :alt="'Badge with rotated text example'" />
+                <img :src="exampleBadges.rotated" :alt="'Döndürülmüş metinli rozet örneği'" />
               </div>
             </div>
 
             <div class="example-block">
-              <h3>Example 7: Opacity & Small Caps</h3>
-              <p>Combine opacity and font variant for sophisticated styling:</p>
+              <h3>Örnek 7: Opaklık ve Küçük Büyük Harf</h3>
+              <p>Şık bir görünüm için opaklık ve yazı varyantını birleştir:</p>
               <div class="code-block">
-                <pre><code>https://forthebadge.com/api/badges/generate?primaryLabel=Elegant&secondaryLabel=Design&primaryBGColor=%232B2D42&secondaryBGColor=%238D99AE&primaryFontVariant=small-caps&secondaryFontVariant=small-caps&primaryTextOpacity=85&secondaryTextOpacity=90&primaryTextTransform=none&secondaryTextTransform=none</code></pre>
+                <pre><code>https://rozet.dev/api/badges/generate?primaryLabel=Elegant&secondaryLabel=Design&primaryBGColor=%232B2D42&secondaryBGColor=%238D99AE&primaryFontVariant=small-caps&secondaryFontVariant=small-caps&primaryTextOpacity=85&secondaryTextOpacity=90&primaryTextTransform=none&secondaryTextTransform=none</code></pre>
               </div>
               <div class="badge-preview">
-                <img :src="exampleBadges.opacity" :alt="'Badge with opacity and small caps example'" />
+                <img :src="exampleBadges.opacity" :alt="'Opaklık ve küçük büyük harf örneği'" />
               </div>
             </div>
 
             <div class="example-block">
-              <h3>Example 8: 3-Panel Advanced Styling</h3>
-              <p>Combine multiple advanced effects on a 3-panel badge:</p>
+              <h3>Örnek 8: 3 Panelde İleri Düzey Stil</h3>
+              <p>3 panelli bir rozette birkaç efekti bir arada kullan:</p>
               <div class="code-block">
-                <pre><code>https://forthebadge.com/api/badges/generate?panels=3&primaryLabel=ULTRA&secondaryLabel=STYLED&tertiaryLabel=BADGE&primaryBGColor=%23F72585&secondaryBGColor=%237209B7&tertiaryBGColor=%234361EE&primaryTextShadowColor=%23000000&primaryTextShadowOffsetX=1&primaryTextShadowOffsetY=1&primaryTextShadowBlur=2&secondaryFontVariant=small-caps&secondaryTextTransform=none&tertiaryTextRotation=3&tertiaryTextOpacity=95</code></pre>
+                <pre><code>https://rozet.dev/api/badges/generate?panels=3&primaryLabel=ULTRA&secondaryLabel=STYLED&tertiaryLabel=BADGE&primaryBGColor=%23F72585&secondaryBGColor=%237209B7&tertiaryBGColor=%234361EE&primaryTextShadowColor=%23000000&primaryTextShadowOffsetX=1&primaryTextShadowOffsetY=1&primaryTextShadowBlur=2&secondaryFontVariant=small-caps&secondaryTextTransform=none&tertiaryTextRotation=3&tertiaryTextOpacity=95</code></pre>
               </div>
               <div class="badge-preview">
-                <img :src="exampleBadges.advancedThreePanel" :alt="'3-panel badge with advanced styling'" />
+                <img :src="exampleBadges.advancedThreePanel" :alt="'İleri düzey stilli 3 panelli rozet'" />
               </div>
             </div>
 
             <div class="example-block">
-              <h3>Example 9: Glowing Effect</h3>
-              <p>Create a glowing effect using blur without offset:</p>
+              <h3>Örnek 9: Parlama Efekti</h3>
+              <p>Kaydırmadan sadece bulanıklıkla parlama efekti:</p>
               <div class="code-block">
-                <pre><code>https://forthebadge.com/api/badges/generate?primaryLabel=NEON&secondaryLabel=GLOW&primaryBGColor=%23000000&secondaryBGColor=%231A1A1A&primaryTextColor=%2300FFF5&secondaryTextColor=%23FF00FF&primaryTextShadowColor=%2300FFF5&primaryTextShadowOffsetX=0&primaryTextShadowOffsetY=0&primaryTextShadowBlur=10&secondaryTextShadowColor=%23FF00FF&secondaryTextShadowOffsetX=0&secondaryTextShadowOffsetY=0&secondaryTextShadowBlur=10</code></pre>
+                <pre><code>https://rozet.dev/api/badges/generate?primaryLabel=NEON&secondaryLabel=GLOW&primaryBGColor=%23000000&secondaryBGColor=%231A1A1A&primaryTextColor=%2300FFF5&secondaryTextColor=%23FF00FF&primaryTextShadowColor=%2300FFF5&primaryTextShadowOffsetX=0&primaryTextShadowOffsetY=0&primaryTextShadowBlur=10&secondaryTextShadowColor=%23FF00FF&secondaryTextShadowOffsetX=0&secondaryTextShadowOffsetY=0&secondaryTextShadowBlur=10</code></pre>
               </div>
               <div class="badge-preview">
-                <img :src="exampleBadges.glow" :alt="'Badge with glowing text effect'" />
+                <img :src="exampleBadges.glow" :alt="'Parlayan metinli rozet örneği'" />
               </div>
             </div>
 
             <div class="example-block">
-              <h3>Example 10: Markdown Usage</h3>
-              <p>Use any badge in your README with markdown:</p>
+              <h3>Örnek 10: Markdown'da Kullanım</h3>
+              <p>Herhangi bir rozeti README'nde Markdown ile kullan:</p>
               <div class="code-block">
-                <pre><code>[![Badge](https://forthebadge.com/api/badges/generate?primaryLabel=BUILT&secondaryLabel=AWESOME)](https://yourproject.com)</code></pre>
+                <pre><code>[![Badge](https://rozet.dev/api/badges/generate?primaryLabel=BUILT&secondaryLabel=AWESOME)](https://yourproject.com)</code></pre>
               </div>
             </div>
 
             <div class="example-block">
-              <h3>Example 11: HTML Usage</h3>
-              <p>Embed badges in HTML:</p>
+              <h3>Örnek 11: HTML'de Kullanım</h3>
+              <p>Rozetleri HTML'e göm:</p>
               <div class="code-block">
-                <pre><code>&lt;img src="https://forthebadge.com/api/badges/generate?primaryLabel=BUILT&secondaryLabel=AMAZING" alt="Badge" /&gt;</code></pre>
+                <pre><code>&lt;img src="https://rozet.dev/api/badges/generate?primaryLabel=BUILT&secondaryLabel=AMAZING" alt="Badge" /&gt;</code></pre>
               </div>
             </div>
           </section>
 
           <!-- Styling -->
           <section id="styling" class="doc-section">
-            <h2>Styling Options</h2>
-            <p>The API provides comprehensive styling options to match your brand:</p>
+            <h2>Stil Seçenekleri</h2>
+            <p>API, markana uyacak geniş stil seçenekleri sunar:</p>
             
             <div class="styling-section">
-              <h3>Colors</h3>
-              <p>Use any valid hex color code (with or without #). Remember to URL-encode the # symbol as %23:</p>
+              <h3>Renkler</h3>
+              <p>Geçerli herhangi bir hex renk kodu kullanabilirsin (# ile ya da #'siz). # işaretini URL'de %23 olarak kodlamayı unutma:</p>
               <ul>
-                <li><code>%23FF0000</code> → Red</li>
-                <li><code>%2300FF00</code> → Green</li>
-                <li><code>%230000FF</code> → Blue</li>
+                <li><code>%23FF0000</code> → Kırmızı</li>
+                <li><code>%2300FF00</code> → Yeşil</li>
+                <li><code>%230000FF</code> → Mavi</li>
               </ul>
             </div>
 
             <div class="styling-section">
-              <h3>Text Transform</h3>
-              <p>Control how text is displayed:</p>
+              <h3>Harf Dönüşümü</h3>
+              <p>Metnin nasıl görüneceğini belirle:</p>
               <ul>
-                <li><code>uppercase</code> - Convert to UPPERCASE (default)</li>
-                <li><code>lowercase</code> - Convert to lowercase</li>
-                <li><code>capitalize</code> - Capitalize First Letter</li>
-                <li><code>none</code> - Keep original casing</li>
+                <li><code>uppercase</code> - BÜYÜK HARFE çevir (varsayılan)</li>
+                <li><code>lowercase</code> - küçük harfe çevir</li>
+                <li><code>capitalize</code> - İlk harfi büyüt</li>
+                <li><code>none</code> - Olduğu gibi bırak</li>
               </ul>
             </div>
 
             <div class="styling-section">
-              <h3>Font Families</h3>
-              <p>Supported font families include common web-safe fonts. The defaults are:</p>
+              <h3>Yazı Tipleri</h3>
+              <p>Yaygın web güvenli yazı tipleri desteklenir. Varsayılanlar:</p>
               <ul>
-                <li>Primary: Roboto</li>
-                <li>Secondary: Montserrat</li>
-                <li>Tertiary: Roboto</li>
+                <li>Birinci: Roboto</li>
+                <li>İkinci: Montserrat</li>
+                <li>Üçüncü: Roboto</li>
               </ul>
             </div>
 
             <div class="styling-section">
-              <h3>Font Sizes and Weights</h3>
-              <p>Customize individual panel styling:</p>
+              <h3>Yazı Boyutu ve Kalınlığı</h3>
+              <p>Her paneli ayrı ayrı özelleştir:</p>
               <ul>
-                <li>Font sizes can be any positive number (default: 12px)</li>
-                <li>Font weights range from 100 (thin) to 900 (black)</li>
-                <li>Letter spacing controls the space between characters</li>
+                <li>Yazı boyutu herhangi bir pozitif sayı olabilir (varsayılan: 12px)</li>
+                <li>Kalınlık 100 (ince) ile 900 (çok kalın) arasındadır</li>
+                <li>Harf aralığı karakterler arasındaki boşluğu belirler</li>
               </ul>
             </div>
 
             <div class="styling-section">
-              <h3>Icons</h3>
-              <p>Add icons to any panel using Simple Icons:</p>
+              <h3>İkonlar</h3>
+              <p>Herhangi bir panele Simple Icons ile ikon ekle:</p>
               <ul>
-                <li>Browse available icons at <a href="https://simpleicons.org" target="_blank" rel="noopener">simpleicons.org</a></li>
-                <li>Use the icon slug (e.g., "react", "vue", "python") as the icon parameter</li>
-                <li>Icons can be positioned left or right of the text</li>
-                <li>Icon size can be adjusted from 12-24 pixels (16px default)</li>
-                <li>Icon colors default to the panel text color but can be customized</li>
+                <li>Mevcut ikonlara göz at: <a href="https://simpleicons.org" target="_blank" rel="noopener">simpleicons.org</a></li>
+                <li>İkon parametresine ikonun kısa adını yaz (ör. "react", "vue", "python")</li>
+                <li>İkon metnin soluna ya da sağına konabilir</li>
+                <li>İkon boyutu 12-24 piksel arasında ayarlanabilir (varsayılan 16px)</li>
+                <li>İkon rengi varsayılan olarak panel metninin rengidir, değiştirilebilir</li>
               </ul>
             </div>
 
             <div class="styling-section">
-              <h3>Advanced Text Effects</h3>
-              <p>Take your badges to the next level with advanced text styling:</p>
+              <h3>İleri Düzey Metin Efektleri</h3>
+              <p>İleri düzey metin stilleriyle rozetlerini bir üst seviyeye taşı:</p>
               
-              <h4>Text Shadows</h4>
+              <h4>Metin Gölgeleri</h4>
               <ul>
-                <li><strong>Shadow Color:</strong> Choose any hex color for the shadow (default: #000000)</li>
-                <li><strong>Offset X/Y:</strong> Move the shadow horizontally and vertically (-10 to 10 pixels)</li>
-                <li><strong>Blur:</strong> Control shadow softness (0-10 pixels, 0 = sharp, 10 = soft)</li>
-                <li><strong>Tip:</strong> Use no offset with high blur to create glowing effects</li>
-              </ul>
-              
-              <h4>Text Rotation</h4>
-              <ul>
-                <li>Rotate text from -15° to +15° for dynamic, tilted badges</li>
-                <li>Subtle rotations (±3-5°) work best for readability</li>
-                <li>Different panels can have different rotations for creative effects</li>
+                <li><strong>Gölge rengi:</strong> Gölge için herhangi bir hex renk seç (varsayılan: #000000)</li>
+                <li><strong>X/Y kayması:</strong> Gölgeyi yatay ve dikey kaydır (-10 ile 10 piksel)</li>
+                <li><strong>Bulanıklık:</strong> Gölgenin yumuşaklığı (0-10 piksel; 0 = keskin, 10 = yumuşak)</li>
+                <li><strong>İpucu:</strong> Kaydırma vermeden yüksek bulanıklıkla parlama efekti elde edersin</li>
               </ul>
               
-              <h4>Text Opacity</h4>
+              <h4>Metin Döndürme</h4>
               <ul>
-                <li>Control text transparency from 0 (fully transparent) to 100 (fully opaque)</li>
-                <li>Create watermark effects or subtle text with lower opacity (60-80%)</li>
-                <li>Default is 100% opacity</li>
+                <li>Eğik, dinamik rozetler için metni -15° ile +15° arasında döndür</li>
+                <li>Okunabilirlik için hafif açılar (±3-5°) en iyisi</li>
+                <li>Paneller farklı açılarla döndürülebilir</li>
               </ul>
               
-              <h4>Font Variant</h4>
+              <h4>Metin Opaklığı</h4>
               <ul>
-                <li><code>normal</code> - Regular text rendering (default)</li>
-                <li><code>small-caps</code> - Elegant small capital letters for sophisticated badges</li>
-                <li>Works best with <code>textTransform=none</code> or <code>capitalize</code></li>
+                <li>Metnin şeffaflığını 0 (tamamen şeffaf) ile 100 (tamamen opak) arasında ayarla</li>
+                <li>Düşük opaklıkla (%60-80) filigran ya da silik metin efekti</li>
+                <li>Varsayılan opaklık %100</li>
+              </ul>
+              
+              <h4>Yazı Varyantı</h4>
+              <ul>
+                <li><code>normal</code> - Normal metin (varsayılan)</li>
+                <li><code>small-caps</code> - Şık rozetler için küçük büyük harfler</li>
+                <li>En iyi sonuç için: <code>textTransform=none</code> veya <code>capitalize</code></li>
               </ul>
             </div>
           </section>
 
           <!-- Error Handling -->
           <section id="errors" class="doc-section">
-            <h2>Error Handling</h2>
-            <p>The API returns appropriate HTTP status codes and error messages:</p>
+            <h2>Hata Yönetimi</h2>
+            <p>API uygun HTTP durum kodlarını ve hata mesajlarını döndürür:</p>
             <table class="params-table">
               <thead>
                 <tr>
-                  <th>Status Code</th>
-                  <th>Description</th>
+                  <th>Durum Kodu</th>
+                  <th>Açıklama</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td><code>200 OK</code></td>
-                  <td>Badge generated successfully</td>
+                  <td>Rozet başarıyla üretildi</td>
                 </tr>
                 <tr>
                   <td><code>400 Bad Request</code></td>
-                  <td>Missing or invalid parameters (e.g., missing required labels, invalid panel count)</td>
+                  <td>Eksik ya da geçersiz parametre (ör. zorunlu etiket eksik, geçersiz panel sayısı)</td>
                 </tr>
                 <tr>
                   <td><code>500 Server Error</code></td>
-                  <td>Internal server error while generating badge</td>
+                  <td>Rozet üretilirken sunucu hatası oluştu</td>
                 </tr>
               </tbody>
             </table>
@@ -807,7 +813,7 @@
             <canvas ref="particlesCanvas" class="particles-canvas"></canvas>
             <div class="footer-content">
               <NuxtLink to="/generator" class="btn btn-primary">
-                <span class="btn-text">TRY THE GENERATOR</span>
+                <span class="btn-text">OLUŞTURUCUYU DENE</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z" />
                 </svg>
@@ -839,15 +845,15 @@ const isMobile = computed(() => {
 
 // Example badge URLs
 const exampleBadges = {
-  simple: 'https://forthebadge.com/api/badges/generate?primaryLabel=BUILT&secondaryLabel=WITH',
-  colors: 'https://forthebadge.com/api/badges/generate?primaryLabel=MADE&secondaryLabel=WITH&primaryBGColor=%23FF6B6B&primaryTextColor=%23FFFFFF&secondaryBGColor=%234ECDC4&secondaryTextColor=%23FFFFFF',
-  threePanels: 'https://forthebadge.com/api/badges/generate?panels=3&primaryLabel=BUILT&secondaryLabel=WITH&tertiaryLabel=LOVE&primaryBGColor=%2331C4F3&secondaryBGColor=%23389AD5&tertiaryBGColor=%232674A4',
-  withIcon: 'https://forthebadge.com/api/badges/generate?panels=2&primaryLabel=Build&secondaryLabel=with+nuxt&primaryBGColor=%2331C4F3&primaryTextColor=%23FFFFFF&secondaryBGColor=%23389AD5&secondaryTextColor=%23FFFFFF&primaryFontSize=12&primaryFontWeight=600&primaryLetterSpacing=2&primaryFontFamily=Roboto&primaryTextTransform=uppercase&secondaryFontSize=12&secondaryFontWeight=900&secondaryLetterSpacing=2&secondaryFontFamily=Montserrat&secondaryTextTransform=uppercase&secondaryIcon=nuxt&secondaryIconColor=%23FFFFFF&secondaryIconSize=16&secondaryIconPosition=right',
-  textShadow: 'https://forthebadge.com/api/badges/generate?primaryLabel=POWERED&secondaryLabel=BY+SHADOWS&primaryBGColor=%23FF6B35&secondaryBGColor=%23004E89&primaryTextShadowColor=%23000000&primaryTextShadowOffsetX=2&primaryTextShadowOffsetY=2&primaryTextShadowBlur=4&secondaryTextShadowColor=%2300F5FF&secondaryTextShadowOffsetX=0&secondaryTextShadowOffsetY=0&secondaryTextShadowBlur=8',
-  rotated: 'https://forthebadge.com/api/badges/generate?primaryLabel=SLIGHTLY&secondaryLabel=TILTED&primaryBGColor=%23FFD23F&primaryTextColor=%23000000&secondaryBGColor=%23EE4266&primaryTextRotation=-5&secondaryTextRotation=5',
-  opacity: 'https://forthebadge.com/api/badges/generate?primaryLabel=Elegant&secondaryLabel=Design&primaryBGColor=%232B2D42&secondaryBGColor=%238D99AE&primaryFontVariant=small-caps&secondaryFontVariant=small-caps&primaryTextOpacity=85&secondaryTextOpacity=90&primaryTextTransform=none&secondaryTextTransform=none',
-  advancedThreePanel: 'https://forthebadge.com/api/badges/generate?panels=3&primaryLabel=ULTRA&secondaryLabel=STYLED&tertiaryLabel=BADGE&primaryBGColor=%23F72585&secondaryBGColor=%237209B7&tertiaryBGColor=%234361EE&primaryTextShadowColor=%23000000&primaryTextShadowOffsetX=1&primaryTextShadowOffsetY=1&primaryTextShadowBlur=2&secondaryFontVariant=small-caps&secondaryTextTransform=none&tertiaryTextRotation=3&tertiaryTextOpacity=95',
-  glow: 'https://forthebadge.com/api/badges/generate?primaryLabel=NEON&secondaryLabel=GLOW&primaryBGColor=%23000000&secondaryBGColor=%231A1A1A&primaryTextColor=%2300FFF5&secondaryTextColor=%23FF00FF&primaryTextShadowColor=%2300FFF5&primaryTextShadowOffsetX=0&primaryTextShadowOffsetY=0&primaryTextShadowBlur=10&secondaryTextShadowColor=%23FF00FF&secondaryTextShadowOffsetX=0&secondaryTextShadowOffsetY=0&secondaryTextShadowBlur=10',
+  simple: '/api/badges/generate?primaryLabel=%C3%A7ay%20ile&secondaryLabel=derlendi',
+  colors: '/api/badges/generate?primaryLabel=MADE&secondaryLabel=WITH&primaryBGColor=%23FF6B6B&primaryTextColor=%23FFFFFF&secondaryBGColor=%234ECDC4&secondaryTextColor=%23FFFFFF',
+  threePanels: '/api/badges/generate?panels=3&primaryLabel=BUILT&secondaryLabel=WITH&tertiaryLabel=LOVE&primaryBGColor=%2331C4F3&secondaryBGColor=%23389AD5&tertiaryBGColor=%232674A4',
+  withIcon: '/api/badges/generate?panels=2&primaryLabel=Build&secondaryLabel=with+nuxt&primaryBGColor=%2331C4F3&primaryTextColor=%23FFFFFF&secondaryBGColor=%23389AD5&secondaryTextColor=%23FFFFFF&primaryFontSize=12&primaryFontWeight=600&primaryLetterSpacing=2&primaryFontFamily=Roboto&primaryTextTransform=uppercase&secondaryFontSize=12&secondaryFontWeight=900&secondaryLetterSpacing=2&secondaryFontFamily=Montserrat&secondaryTextTransform=uppercase&secondaryIcon=nuxt&secondaryIconColor=%23FFFFFF&secondaryIconSize=16&secondaryIconPosition=right',
+  textShadow: '/api/badges/generate?primaryLabel=POWERED&secondaryLabel=BY+SHADOWS&primaryBGColor=%23FF6B35&secondaryBGColor=%23004E89&primaryTextShadowColor=%23000000&primaryTextShadowOffsetX=2&primaryTextShadowOffsetY=2&primaryTextShadowBlur=4&secondaryTextShadowColor=%2300F5FF&secondaryTextShadowOffsetX=0&secondaryTextShadowOffsetY=0&secondaryTextShadowBlur=8',
+  rotated: '/api/badges/generate?primaryLabel=SLIGHTLY&secondaryLabel=TILTED&primaryBGColor=%23FFD23F&primaryTextColor=%23000000&secondaryBGColor=%23EE4266&primaryTextRotation=-5&secondaryTextRotation=5',
+  opacity: '/api/badges/generate?primaryLabel=Elegant&secondaryLabel=Design&primaryBGColor=%232B2D42&secondaryBGColor=%238D99AE&primaryFontVariant=small-caps&secondaryFontVariant=small-caps&primaryTextOpacity=85&secondaryTextOpacity=90&primaryTextTransform=none&secondaryTextTransform=none',
+  advancedThreePanel: '/api/badges/generate?panels=3&primaryLabel=ULTRA&secondaryLabel=STYLED&tertiaryLabel=BADGE&primaryBGColor=%23F72585&secondaryBGColor=%237209B7&tertiaryBGColor=%234361EE&primaryTextShadowColor=%23000000&primaryTextShadowOffsetX=1&primaryTextShadowOffsetY=1&primaryTextShadowBlur=2&secondaryFontVariant=small-caps&secondaryTextTransform=none&tertiaryTextRotation=3&tertiaryTextOpacity=95',
+  glow: '/api/badges/generate?primaryLabel=NEON&secondaryLabel=GLOW&primaryBGColor=%23000000&secondaryBGColor=%231A1A1A&primaryTextColor=%2300FFF5&secondaryTextColor=%23FF00FF&primaryTextShadowColor=%2300FFF5&primaryTextShadowOffsetX=0&primaryTextShadowOffsetY=0&primaryTextShadowBlur=10&secondaryTextShadowColor=%23FF00FF&secondaryTextShadowOffsetX=0&secondaryTextShadowOffsetY=0&secondaryTextShadowBlur=10',
 };
 
 function scrollTo(sectionId: string) {

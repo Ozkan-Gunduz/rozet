@@ -6,50 +6,23 @@ export default defineNuxtConfig(
     {
         modules: [
             "@nuxt/eslint",
-            "@nuxthub/core",
-            "nuxt-auth-utils",
             "nuxt-security",
+            // @nuxtjs/seo v6 bundles robots, sitemap, skew protection and the rest
             "@nuxtjs/seo",
-            "nuxt-skew-protection",
-            "@nuxtjs/sitemap",
-            "@nuxtjs/robots",
         ],
         ssr: true,
         app: {
             head: {
-                title: "For the Badge - Badges for badges sake",
-                htmlAttrs: { lang: "en" },
+                title: "Rozet - README rozetleri, Türkçe",
+                htmlAttrs: { lang: "tr" },
                 meta: [],
                 link: [],
             },
         },
         prerender: false,
-        // prerender: {
-        //     crawlLinks: true,
-        //     routes: [
-        //         "/",
-        //         "/sitemap.xml",
-        //         "/robots.txt",
-        //         "/company/about",
-        //         "/company/contact",
-        //         "/company/roadmap",
-        //         "/legal/cookies",
-        //         "/legal/gdpr",
-        //         "/legal/privacy",
-        //         "/legal/terms",
-        //         "/viewer",
-        //     ],
-        //     ignore: ["/api", "/admin"],
-        // },
         devtools: { enabled: true },
         debug: process.env.NODE_ENV === "development",
         css: ["~/assets/css/scroll-improvements.css"],
-
-        runtimeConfig: {
-            passwordPepper: process.env.PASSWORD_PEPPER,
-            accountHmacSecret: process.env.ACCOUNT_HMAC_SECRET,
-            badgeEncryptionKey: process.env.BADGE_ENCRYPTION_KEY,
-        },
 
         // Route-specific security rules and rendering modes
         routeRules: {
@@ -58,119 +31,25 @@ export default defineNuxtConfig(
             // === RENDERING MODES ===
             ["/"]: { prerender: false },
 
-            ["/remove-background"]: {
-                prerender: false,
-                security: {
-                    headers: {
-                        contentSecurityPolicy: {
-                            // Same as the default script-src, plus:
-                            //  - 'wasm-unsafe-eval' so onnxruntime-web can compile its
-                            //    WebAssembly model
-                            //  - 'unsafe-eval' because the ndarray dependency builds tensor
-                            //    views via `new Function(...)` codegen
-                            // Scope: this page only — the rest of the site keeps strict CSP.
-                            "script-src": [
-                                "'self'",
-                                "https:",
-                                "'unsafe-inline'",
-                                "'strict-dynamic'",
-                                "'unsafe-eval'",
-                                "'wasm-unsafe-eval'",
-                                "'nonce-{{nonce}}'",
-                            ],
-                            // Default connect-src + blob:/data: — the background remover
-                            // loads its wasm/model through blob: object URLs.
-                            "connect-src": [
-                                "'self'",
-                                "https:",
-                                "wss:",
-                                "ws://localhost:*",
-                                "http://localhost:*",
-                                "blob:",
-                                "data:",
-                            ],
-                        },
-                    },
-                },
-            },
-
-            ["/admin"]: { ssr: true },
-
-            ["/app"]: { ssr: false },
-            ["/app/**"]: { ssr: false },
-
-            ["/account"]: { ssr: false },
-            ["/account/**"]: { ssr: false },
-
-            ["/account-capture"]: { ssr: false },
-
-            ["/viewer"]: { ssr: false },
-
-            ["/company/**"]: { prerender: false },
-            ["/legal/**"]: { prerender: false },
             ["/images/badges/**"]: {
                 redirect: {
                     to: "/badges/**",
                     statusCode: 301,
                 },
             },
-            ["/api/_auth/**"]: { csurf: false },
-            ["/api/feedback"]: { csurf: false },
-            ["/api/badges"]: {
+            // Badges are embedded in READMEs and other sites: allow cross-origin
+            // embedding and skip per-IP rate limiting (GitHub's Camo proxy
+            // fetches every README image from a small set of IPs).
+            ["/api/badges/generate"]: {
                 security: {
-                    xssValidator: false,
+                    rateLimiter: false,
+                    headers: { crossOriginResourcePolicy: "cross-origin" },
                 },
             },
-            ["/api/account/generate"]: {
+            ["/badges/**"]: {
                 security: {
-                    rateLimiter: process.env.NODE_ENV === "development"
-                        ? false
-                        : {
-                            tokensPerInterval: 3,
-                            interval: 604800000, // 7 days (7 * 24 * 60 * 60 * 1000)
-                            throwError: true,
-                        },
-                    requestSizeLimiter: {
-                        maxRequestSizeInBytes: 1024, // Small requests only
-                        throwError: true,
-                    },
-                },
-            },
-
-            // Strict rate limiting for PIN challenge endpoint (brute force protection)
-            ["/api/account/login/challenge"]: {
-                security: {
-                    rateLimiter: process.env.NODE_ENV === "development"
-                        ? false
-                        : {
-                            tokensPerInterval: 5,
-                            interval: 900000, // 15 minutes - longer window for failed PIN attempts
-                            throwError: true,
-                        },
-                },
-            },
-            // Account management endpoints (disabled in dev)
-            ["/api/account/**"]: {
-                security: {
-                    rateLimiter: process.env.NODE_ENV === "development"
-                        ? false
-                        : {
-                            tokensPerInterval: 30,
-                            interval: 300000, // 5 minutes
-                            throwError: true,
-                        },
-                },
-            },
-            // Developer awards submission - strict rate limiting
-            ["/api/awards/submit"]: {
-                security: {
-                    rateLimiter: process.env.NODE_ENV === "development"
-                        ? false
-                        : {
-                            tokensPerInterval: 3,
-                            interval: 86400000, // 24 hours
-                            throwError: true,
-                        },
+                    rateLimiter: false,
+                    headers: { crossOriginResourcePolicy: "cross-origin" },
                 },
             },
         },
@@ -191,11 +70,6 @@ export default defineNuxtConfig(
             },
             compatibilityFlags: ["nodejs_compat"],
         },
-        hub:
-        {
-            database: true,
-            kv: true,
-        },
         vite: { server: { watch: { usePolling: true } } },
         devServer: {
             https: !(fs.existsSync("./key.pem") && fs.existsSync("./cert.pem"))
@@ -206,11 +80,6 @@ export default defineNuxtConfig(
                 },
             port: 3000,
             host: "localhost",
-        },
-        auth:
-        {
-            sessionMaxAge: 60 * 15, // 15 minutes
-            sessionRefresh: 60 * 60 * 2, // 2 hours max refresh
         },
         eslint: {
             config: {
@@ -322,13 +191,6 @@ export default defineNuxtConfig(
                     tokensPerInterval: 100,
                     interval: 300000, // 5 minutes
                     headers: true,
-                    driver: {
-                        name: "cloudflare-kv-binding",
-                        options: {
-                            binding: "KV",
-                            base: "rate-limiter:",
-                        },
-                    },
                     throwError: true,
                     ipHeader: "cf-connecting-ip",
                 },
@@ -353,7 +215,7 @@ export default defineNuxtConfig(
             // CORS configuration
             corsHandler: {
                 origin: process.env.NODE_ENV === "production"
-                    ? ["https://forthebadge.com"]
+                    ? ["https://rozet.dev"]
                     : "*",
                 methods: [
                     "GET",
@@ -400,7 +262,6 @@ export default defineNuxtConfig(
                     secure: process.env.NODE_ENV === "production",
                     sameSite: "lax",
                 },
-                excludedUrls: ["/api/feedback"],
             },
 
             nonce: true,
@@ -420,11 +281,6 @@ export default defineNuxtConfig(
 
         skewProtection: {
             debug: process.env.NODE_ENV !== "production",
-            // Skew protection cannot use KV with nuxt hub, as there is no way for it to see the KV namespace AOT. Thats fine, it will still work 100% without it
-            // storage: {
-            //     driver: "cloudflare-kv-binding",
-            //     binding: "KV",
-            // },
         },
         robots: {
             metaTag: true,
@@ -433,26 +289,19 @@ export default defineNuxtConfig(
             blockAiBots: false,
             allow: [
                 "/",
-                "/company/about",
-                "/company/contact",
-                "/company/roadmap",
-                "/legal/cookies",
-                "/legal/gdpr",
-                "/legal/privacy",
-                "/legal/terms",
-                "/viewer",
+                "/generator",
+                "/badges",
+                "/api",
+                "/gizlilik",
             ],
             disallow: [
-                "/api",
-                "/admin",
-                "/account-capture",
-                "/mobile-scan",
+                "/api/",
             ],
             debug: process.env.NODE_ENV === "development",
         },
         site: {
-            url: "https://forthebadge.com",
-            name: "For the Badge - Badges for badges sake",
+            url: "https://rozet.dev",
+            name: "Rozet - README rozetleri, Türkçe",
             indexable: process.env.NODE_ENV === "production",
             debug: process.env.NODE_ENV === "development",
             trailingSlash: true,
