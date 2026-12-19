@@ -98,6 +98,21 @@
             </div>
 
             <div class="footer-bottom">
+                <div class="footer-built-with">
+                    <p class="footer-built-with-title">
+                        {{ $t('built_with') }}
+                    </p>
+                    <div class="footer-built-with-badges">
+                        <img
+                            v-for="tech in builtWith"
+                            :key="tech.key"
+                            :src="tech.src"
+                            :alt="tech.alt"
+                            height="35"
+                            loading="lazy"
+                        >
+                    </div>
+                </div>
                 <img
                     class="footer-ataturk"
                     src="/badges/ataturkun-izindeyiz.svg"
@@ -125,6 +140,18 @@ import { ref, onMounted, computed } from "vue";
 const particles = ref([]);
 const route = useRoute();
 const currentYear = new Date().getFullYear();
+const { locale } = useI18n();
+
+// Rozet's own stack, shown with Rozet's own "made with" badges
+const STACK = [
+    { key: "nuxt", name: "Nuxt" },
+    { key: "vue", name: "Vue" },
+    { key: "typescript", name: "TypeScript" },
+    { key: "cloudflare", name: "Cloudflare" },
+];
+const builtWith = computed(() => STACK.map(tech => locale.value === "en"
+    ? { key: tech.key, src: `/badges/made-with-${tech.key}.svg`, alt: `Made with ${tech.name}` }
+    : { key: tech.key, src: `/badges/${tech.key}-ile-yapildi.svg`, alt: `${tech.name} ile yapıldı` }));
 
 // Check if we're on the home page
 const localePath = useLocalePath();
@@ -386,6 +413,31 @@ onMounted(() =>
     grid-template-columns: 1fr;
   }
 }
+.footer-built-with {
+  margin-bottom: 1.5rem;
+}
+
+.footer-built-with-title {
+  color: #6b7280;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin: 0 0 0.75rem;
+}
+
+.footer-built-with-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.footer-built-with-badges img {
+  height: 35px;
+  width: auto;
+}
+
 .footer-ataturk {
   display: block;
   height: 35px;
