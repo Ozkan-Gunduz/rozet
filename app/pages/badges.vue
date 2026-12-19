@@ -172,12 +172,13 @@ import { computed, onMounted } from "vue";
 
 import { isMobileDevice } from "~/utils/deviceDetection";
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 
 interface Badge {
     name: string;
     path: string;
     filename: string;
+    lang?: "tr" | "en";
 }
 
 // Mobile detection based on user agent
@@ -268,9 +269,24 @@ const filteredBadges = computed(() =>
     );
 });
 
+const PINNED_TR = ["ataturkun-izindeyiz.svg"];
+
 const sortedOfficialBadges = computed(() =>
 {
-    return [...filteredBadges.value].sort((a, b) => a.name.localeCompare(b.name));
+    // On the Turkish site the Turkish collection comes first, led by the pinned badges
+    const preferred = locale.value === "en" ? "en" : "tr";
+    return [...filteredBadges.value].sort((a, b) =>
+    {
+        const rank = (badge : Badge) =>
+        {
+            if (preferred === "tr" && PINNED_TR.includes(badge.filename))
+            {
+                return -1;
+            }
+            return badge.lang === preferred ? 0 : 1;
+        };
+        return rank(a) - rank(b) || a.name.localeCompare(b.name, locale.value);
+    });
 });
 
 const totalResults = computed(() =>

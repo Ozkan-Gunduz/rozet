@@ -25,8 +25,16 @@ Sitedeki tüm metinler `i18n/locales/tr.json` ve `i18n/locales/en.json` dosyalar
 
 ## Yeni hazır rozet eklemek
 
-1. SVG dosyasını `public/badges/` içine koy (ör. `cay-ile-derlendi.svg`).
-2. `npm run build` sırasında `server/data/badges-manifest.ts` kendiliğinden yeniden üretilir.
+**Türkçe koleksiyon:** `data/tr-badges.json` dosyasına bir satır ekle (dosya adı, görünen ad, küçük harfli panel metinleri, renkler), sonra rozetleri yeniden üret:
+
+```bash
+pip install fonttools
+python3 scripts/build-tr-badges.py --roboto "Roboto[wdth,wght].ttf" --montserrat "Montserrat[wght].ttf"
+```
+
+Fontlar Google Fonts'tan (Roboto ve Montserrat, değişken font dosyaları). Bir rozetin başına `data/icons/` içindeki bir ikonu koymak için satıra `"icon": "dosya-adı"` ekle (ör. `ataturk-imza`). Metinler SVG yoluna çevrildiği için rozetler her yerde aynı görünür.
+
+**Diğer rozetler:** SVG dosyasını `public/badges/` içine koy. Her iki durumda da `npm run build` sırasında `server/data/badges-manifest.ts` kendiliğinden güncellenir.
 
 ## Kod katkısı
 
