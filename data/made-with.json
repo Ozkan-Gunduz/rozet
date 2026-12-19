@@ -1376,6 +1376,52 @@
         "iconPanel": 0
     },
     {
+        "file": "made-with-cloudflare",
+        "name": "Made with Cloudflare",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "CLOUDFLARE"
+        ],
+        "labels": [
+            "made with",
+            "Cloudflare"
+        ],
+        "colors": [
+            "#AA5916",
+            "#F38020"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "cloudflare",
+        "iconPanel": 1
+    },
+    {
+        "file": "cloudflare-ile-yapildi",
+        "name": "Cloudflare ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "CLOUDFLARE İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Cloudflare ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#F38020",
+            "#AA5916"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "cloudflare",
+        "iconPanel": 0
+    },
+    {
         "file": "made-with-kubernetes",
         "name": "Made with Kubernetes",
         "lang": "en",

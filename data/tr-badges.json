@@ -13,6 +13,39 @@
         "icon": "ataturk-imza"
     },
     {
+        "file": "sonsuz-mutluluk",
+        "name": "∞ Mutluluk",
+        "labels": [
+            "∞",
+            "mutluluk"
+        ],
+        "display": [
+            "∞",
+            "MUTLULUK"
+        ],
+        "colors": [
+            "#8B5CF6",
+            "#6D28D9"
+        ]
+    },
+    {
+        "file": "infinite-fun",
+        "name": "∞ Fun",
+        "lang": "en",
+        "labels": [
+            "∞",
+            "fun"
+        ],
+        "display": [
+            "∞",
+            "FUN"
+        ],
+        "colors": [
+            "#8B5CF6",
+            "#6D28D9"
+        ]
+    },
+    {
         "file": "boyoz-yerken-yapildi",
         "name": "Boyoz yerken yapıldı",
         "labels": [

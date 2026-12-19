@@ -461,6 +461,29 @@ export const badges: Badge[] = [
         }
     },
     {
+        "filename": "cloudflare-ile-yapildi.svg",
+        "path": "/badges/cloudflare-ile-yapildi.svg",
+        "name": "Cloudflare ile yapıldı",
+        "lang": "tr",
+        "recipe": {
+            "labels": [
+                "Cloudflare ile",
+                "yapıldı"
+            ],
+            "colors": [
+                "#F38020",
+                "#AA5916"
+            ],
+            "textColors": [
+                "#FFFFFF",
+                "#FFFFFF"
+            ],
+            "lang": "tr",
+            "icon": "cloudflare",
+            "iconPanel": 0
+        }
+    },
+    {
         "filename": "compatibility-betamax.svg",
         "path": "/badges/compatibility-betamax.svg",
         "name": "Compatibility Betamax",
@@ -962,6 +985,27 @@ export const badges: Badge[] = [
         }
     },
     {
+        "filename": "infinite-fun.svg",
+        "path": "/badges/infinite-fun.svg",
+        "name": "∞ Fun",
+        "lang": "en",
+        "recipe": {
+            "labels": [
+                "∞",
+                "fun"
+            ],
+            "colors": [
+                "#8B5CF6",
+                "#6D28D9"
+            ],
+            "textColors": [
+                "#FFFFFF",
+                "#FFFFFF"
+            ],
+            "lang": "en"
+        }
+    },
+    {
         "filename": "it-works-why.svg",
         "path": "/badges/it-works-why.svg",
         "name": "It Works Why",
@@ -1310,6 +1354,29 @@ export const badges: Badge[] = [
             ],
             "lang": "en",
             "icon": "c",
+            "iconPanel": 1
+        }
+    },
+    {
+        "filename": "made-with-cloudflare.svg",
+        "path": "/badges/made-with-cloudflare.svg",
+        "name": "Made with Cloudflare",
+        "lang": "en",
+        "recipe": {
+            "labels": [
+                "made with",
+                "Cloudflare"
+            ],
+            "colors": [
+                "#AA5916",
+                "#F38020"
+            ],
+            "textColors": [
+                "#FFFFFF",
+                "#FFFFFF"
+            ],
+            "lang": "en",
+            "icon": "cloudflare",
             "iconPanel": 1
         }
     },
@@ -2815,6 +2882,27 @@ export const badges: Badge[] = [
         }
     },
     {
+        "filename": "sonsuz-mutluluk.svg",
+        "path": "/badges/sonsuz-mutluluk.svg",
+        "name": "∞ Mutluluk",
+        "lang": "tr",
+        "recipe": {
+            "labels": [
+                "∞",
+                "mutluluk"
+            ],
+            "colors": [
+                "#8B5CF6",
+                "#6D28D9"
+            ],
+            "textColors": [
+                "#FFFFFF",
+                "#FFFFFF"
+            ],
+            "lang": "tr"
+        }
+    },
+    {
         "filename": "spring-boot-ile-yapildi.svg",
         "path": "/badges/spring-boot-ile-yapildi.svg",
         "name": "Spring Boot ile yapıldı",
@@ -3142,6 +3230,6 @@ export const badges: Badge[] = [
     }
 ];
 
-export const count = 217;
+export const count = 221;
 
 export default { badges, count };

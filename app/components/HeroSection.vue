@@ -37,6 +37,8 @@
                     </NuxtLinkLocale>
                 </div>
 
+                <StatsStrip />
+
             </div>
         </div>
     </section>
