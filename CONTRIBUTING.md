@@ -40,6 +40,8 @@ Fontlar Google Fonts'tan (Roboto ve Montserrat, değişken font dosyaları). Bir
 python3 scripts/build-font-outlines.py --roboto "Roboto[wdth,wght].ttf" --montserrat "Montserrat[wght].ttf"
 ```
 
+**İkonlar:** Simple Icons sunucu koduna gömülmez. `npm run build` (ve `npm run dev`) öncesinde `scripts/generate-icon-assets.ts` ikonları `public/icons/` altına statik dosya olarak yazar; bu klasör git'e girmez.
+
 **Diğer rozetler:** SVG dosyasını `public/badges/` içine koy. Her iki durumda da `npm run build` sırasında `server/data/badges-manifest.ts` kendiliğinden güncellenir.
 
 ## Kod katkısı

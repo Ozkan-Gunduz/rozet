@@ -48,3 +48,6 @@ public/imgly/bg-removal/
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
+
+# Generated from simple-icons at build time (scripts/generate-icon-assets.ts)
+public/icons/

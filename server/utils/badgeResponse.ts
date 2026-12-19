@@ -1,11 +1,13 @@
-import { createError, setHeader } from "h3";
+import { createError } from "h3";
 import type { H3Event } from "h3";
 
 import { charWidthFactor, escapeXml, parseBadgeLang, transformBadgeText } from "../../shared/utils/badgeText";
 import type { BadgeLang } from "../../shared/utils/badgeText";
 import { BADGE_DEFAULTS, normaliseColor } from "../../shared/utils/badgeDefaults";
-import { generateIconSVG, getIcon } from "./icons";
+import { generateIconSVG, useIcons } from "./icons";
+import type { IconData } from "~/shared/types/icon";
 import { outlineText } from "./textOutline";
+import { setSvgHeaders } from "./svgResponse";
 
 interface BadgeConfig {
     panels: number;
@@ -241,7 +243,14 @@ function calculateTextWidth(
     return totalCharWidth + spacingWidth + buffer;
 }
 
-function generateSVG(config : BadgeConfig) : string
+interface PanelIcons
+{
+    primary : IconData | null;
+    secondary : IconData | null;
+    tertiary : IconData | null;
+}
+
+function generateSVG(config : BadgeConfig, icons : PanelIcons) : string
 {
     const scale = config.scale || DEFAULTS.scale;
     const borderRadius = config.borderRadius || DEFAULTS.borderRadius;
@@ -420,7 +429,7 @@ function generateSVG(config : BadgeConfig) : string
     // Primary icon and text
     if (config.primaryIcon)
     {
-        const iconData = getIcon(config.primaryIcon);
+        const iconData = icons.primary;
         if (iconData)
         {
             const iconColor = config.primaryIconColor || config.primaryTextColor;
@@ -474,7 +483,7 @@ function generateSVG(config : BadgeConfig) : string
     // Secondary icon and text
     if (config.secondaryIcon)
     {
-        const iconData = getIcon(config.secondaryIcon);
+        const iconData = icons.secondary;
         if (iconData)
         {
             const iconColor = config.secondaryIconColor || config.secondaryTextColor;
@@ -530,7 +539,7 @@ function generateSVG(config : BadgeConfig) : string
     {
         if (config.tertiaryIcon)
         {
-            const iconData = getIcon(config.tertiaryIcon);
+            const iconData = icons.tertiary;
             if (iconData)
             {
                 const iconColor = config.tertiaryIconColor || config.tertiaryTextColor;
@@ -587,6 +596,72 @@ function generateSVG(config : BadgeConfig) : string
     return svg;
 }
 
+// ---- input limits: keep every badge small and cheap to render ----
+
+const MAX_LABEL_LENGTH = 100;
+
+const ALLOWED : Record<string, readonly string[]> = {
+    FontFamily: ["Roboto", "Montserrat"],
+    TextTransform: ["none", "uppercase", "lowercase", "capitalize"],
+    TextDecoration: ["none", "underline", "line-through", "overline"],
+    FontStyle: ["normal", "italic", "oblique"],
+    FontVariant: ["normal", "small-caps"],
+    IconPosition: ["left", "right"],
+};
+
+// [min, max] for numeric parameters, by name suffix
+const RANGES : Record<string, [number, number]> = {
+    FontSize: [6, 32],
+    FontWeight: [100, 900],
+    LetterSpacing: [-2, 10],
+    IconSize: [8, 32],
+    TextShadowOffsetX: [-10, 10],
+    TextShadowOffsetY: [-10, 10],
+    TextShadowBlur: [0, 10],
+    TextRotation: [-360, 360],
+    TextOpacity: [0, 1],
+    scale: [0.25, 8],
+    borderRadius: [0, 17],
+};
+
+function badRequest(detail : string) : Error
+{
+    return createError({
+        statusCode: 400,
+        statusMessage: "Bad Request",
+        data: {
+            type: "https://tools.ietf.org/html/rfc7231#section-6.5.1",
+            title: "Bad Request",
+            status: 400,
+            detail,
+        },
+    });
+}
+
+/** Clamps numbers into their range and replaces unknown keywords with the default. */
+function enforceLimits(config : Record<string, unknown>)
+{
+    for (const [key, value] of Object.entries(config))
+    {
+        const suffix = key.replace(/^(primary|secondary|tertiary)/, "");
+        const range = RANGES[suffix];
+        if (range && value !== undefined)
+        {
+            const number = typeof value === "number" ? value : Number.NaN;
+            const fallback = (DEFAULTS as Record<string, unknown>)[key];
+            config[key] = Number.isFinite(number)
+                ? Math.min(Math.max(number, range[0]), range[1])
+                : (typeof fallback === "number" ? fallback : undefined);
+            continue;
+        }
+        const allowed = ALLOWED[suffix];
+        if (allowed && typeof value === "string" && !allowed.includes(value))
+        {
+            config[key] = (DEFAULTS as Record<string, unknown>)[key] ?? allowed[0];
+        }
+    }
+}
+
 /**
  * Renders a badge for /api/badges/generate and the short /b/... URLs.
  * `query` holds the long parameter names (primaryLabel, primaryBGColor, ...).
@@ -595,6 +670,10 @@ export async function respondWithBadge(event : H3Event, query : Record<string, u
 {
     try
     {
+        // A repeated parameter (?a=1&a=2) arrives as an array: use the first value
+        query = Object.fromEntries(Object.entries(query).map(([key, value]) =>
+            [key, Array.isArray(value) ? String(value[0] ?? "") : value == null ? value : String(value)]));
+
 
         // Parse and validate required parameters
         const panels = parseInt(query.panels as string, 10) || 2;
@@ -630,6 +709,11 @@ export async function respondWithBadge(event : H3Event, query : Record<string, u
                     detail: "primaryLabel and secondaryLabel are required query parameters",
                 },
             });
+        }
+
+        if ([primaryLabel, secondaryLabel, tertiaryLabel].some(label => Array.from(label).length > MAX_LABEL_LENGTH))
+        {
+            throw badRequest(`Labels can be at most ${MAX_LABEL_LENGTH} characters`);
         }
 
         if (panels === 3 && !tertiaryLabel)
@@ -721,6 +805,8 @@ export async function respondWithBadge(event : H3Event, query : Record<string, u
             tertiaryFontVariant: (query.tertiaryFontVariant as string) || DEFAULTS.tertiaryFontVariant,
         };
 
+        enforceLimits(config as unknown as Record<string, unknown>);
+
         // Every remaining string ends up inside an SVG attribute: escape it so a
         // crafted value (e.g. a colour of `"><script>`) cannot inject markup.
         const rawKeys = new Set(["primaryLabel", "secondaryLabel", "tertiaryLabel", "primaryIcon", "secondaryIcon", "tertiaryIcon"]);
@@ -735,11 +821,17 @@ export async function respondWithBadge(event : H3Event, query : Record<string, u
         }
 
         // Generate SVG
-        const svg = generateSVG(config);
+        // Icons are read from static files (see server/utils/icons.ts)
+        const iconStore = useIcons(event);
+        const [primaryIcon, secondaryIcon, tertiaryIcon] = await Promise.all([
+            config.primaryIcon ? iconStore.getIcon(config.primaryIcon) : null,
+            config.secondaryIcon ? iconStore.getIcon(config.secondaryIcon) : null,
+            config.panels === 3 && config.tertiaryIcon ? iconStore.getIcon(config.tertiaryIcon) : null,
+        ]);
+        const svg = generateSVG(config, { primary: primaryIcon, secondary: secondaryIcon, tertiary: tertiaryIcon });
 
         // Set response headers for SVG
-        setHeader(event, "Content-Type", "image/svg+xml; charset=utf-8");
-        setHeader(event, "Cache-Control", "public, max-age=31536000, immutable");
+        setSvgHeaders(event);
 
         return svg;
     }

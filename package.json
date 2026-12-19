@@ -24,7 +24,7 @@
     ],
     "type": "module",
     "scripts": {
-        "prebuild": "tsx scripts/generate-tech-terms.ts && tsx scripts/generate-badges-manifest.ts",
+        "prebuild": "tsx scripts/generate-tech-terms.ts && tsx scripts/generate-badges-manifest.ts && tsx scripts/generate-icon-assets.ts",
         "build": "nuxt build",
         "dev": "nuxt dev",
         "generate": "nuxt generate",
@@ -43,7 +43,8 @@
         "coverage:clean": "rimraf coverage",
         "security:lockfile": "lockfile-lint --path package-lock.json --type npm --allowed-hosts npm --validate-https",
         "security:audit": "npm audit",
-        "security:check": "npm run security:lockfile && npm run security:audit"
+        "security:check": "npm run security:lockfile && npm run security:audit",
+        "predev": "tsx scripts/generate-icon-assets.ts"
     },
     "dependencies": {
         "@nuxtjs/i18n": "^10.8.0",
@@ -70,5 +71,8 @@
     "engines": {
         "node": ">=24.15.0",
         "npm": ">=10"
+    },
+    "overrides": {
+        "tar": "^8.1.10"
     }
 }

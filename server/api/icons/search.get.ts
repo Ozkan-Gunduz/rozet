@@ -1,16 +1,25 @@
-import { defineEventHandler, getQuery, createError } from "h3";
+import { defineEventHandler, getQuery, createError, setHeader } from "h3";
+
+import { useIcons } from "../../utils/icons";
+
+const MAX_LIMIT = 60;
+const MAX_QUERY = 50;
 
 export default defineEventHandler(async (event) =>
 {
     try
     {
         const query = getQuery(event);
-        const searchQuery = (query.q as string) || "";
+        const searchQuery = String(query.q ?? "").slice(0, MAX_QUERY);
+        const icons = useIcons(event);
+
+        // the icon set only changes on deploy
+        setHeader(event, "Cache-Control", "public, max-age=3600");
 
         // If no search query, return popular icons
-        if (!searchQuery || searchQuery.trim().length === 0)
+        if (searchQuery.trim().length === 0)
         {
-            const popularIcons = getPopularIcons(30);
+            const popularIcons = await icons.getPopularIcons(30);
             return {
                 success: true,
                 icons: popularIcons,
@@ -18,14 +27,14 @@ export default defineEventHandler(async (event) =>
             };
         }
 
-        // Search for icons matching the query
-        const limit = query.limit ? parseInt(query.limit as string, 10) : 50;
-        const icons = searchIcons(searchQuery, limit);
+        const requested = parseInt(String(query.limit ?? ""), 10);
+        const limit = Number.isFinite(requested) ? Math.min(Math.max(requested, 1), MAX_LIMIT) : 50;
+        const found = await icons.searchIcons(searchQuery, limit);
 
         return {
             success: true,
-            icons,
-            count: icons.length,
+            icons: found,
+            count: found.length,
         };
     }
     catch (error)

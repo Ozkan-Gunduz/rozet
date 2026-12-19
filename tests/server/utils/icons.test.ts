@@ -1,122 +1,82 @@
 import { describe, it, expect } from "vitest";
-import { getIcon, searchIcons, getPopularIcons, generateIconSVG } from "../../../server/utils/icons";
+import { createIconStore, generateIconSVG } from "../../../server/utils/icons";
 
-describe("Icon Utilities", () =>
+// Stand-in for public/icons/ (scripts/generate-icon-assets.ts)
+const FILES : Record<string, unknown> = {
+    "index.json": [
+        ["github", "GitHub", "181717"],
+        ["preact", "Preact", "673AB8"],
+        ["python", "Python", "3776AB"],
+        ["react", "React", "61DAFB"],
+    ],
+    "github.json": { slug: "github", title: "GitHub", hex: "181717", path: "M1 1" },
+    "preact.json": { slug: "preact", title: "Preact", hex: "673AB8", path: "M2 2" },
+    "python.json": { slug: "python", title: "Python", hex: "3776AB", path: "M3 3" },
+    "react.json": { slug: "react", title: "React", hex: "61DAFB", path: "M4 4" },
+};
+
+function store()
 {
-    describe("getIcon", () =>
+    const requested : string[] = [];
+    const icons = createIconStore(async (file) =>
     {
-        it("should return icon data for a valid slug", () =>
-        {
-            const icon = getIcon("react");
-            
-            expect(icon).toBeDefined();
-            expect(icon).toHaveProperty("slug");
-            expect(icon).toHaveProperty("title");
-            expect(icon).toHaveProperty("hex");
-            expect(icon).toHaveProperty("path");
-            expect(icon?.slug).toBe("react");
-        });
+        requested.push(file);
+        return FILES[file] ?? null;
+    });
+    return { icons, requested };
+}
 
-        it("should return null for an invalid slug", () =>
-        {
-            const icon = getIcon("nonexistenticon12345");
-            
-            expect(icon).toBeNull();
-        });
-
-        it("should handle case-insensitive slugs", () =>
-        {
-            const icon = getIcon("GitHub");
-            
-            expect(icon).toBeDefined();
-            expect(icon?.slug).toBe("github");
-        });
+describe("Icon store", () =>
+{
+    it("returns an icon by slug, ignoring case", async () =>
+    {
+        const { icons } = store();
+        expect((await icons.getIcon("GitHub"))?.path).toBe("M1 1");
+        expect((await icons.getIcon("react"))?.title).toBe("React");
     });
 
-    describe("searchIcons", () =>
+    it("returns null for unknown or malformed slugs without reading files", async () =>
     {
-        it("should return matching icons for a search query", () =>
-        {
-            const icons = searchIcons("react", 10);
-            
-            expect(Array.isArray(icons)).toBe(true);
-            expect(icons.length).toBeGreaterThan(0);
-            expect(icons.some(icon => icon.slug === "react")).toBe(true);
-        });
-
-        it("should return empty array for empty query", () =>
-        {
-            const icons = searchIcons("", 10);
-            
-            expect(Array.isArray(icons)).toBe(true);
-            expect(icons.length).toBe(0);
-        });
-
-        it("should respect the limit parameter", () =>
-        {
-            const icons = searchIcons("a", 5);
-            
-            expect(icons.length).toBeLessThanOrEqual(5);
-        });
-
-        it("should find icons by title or slug", () =>
-        {
-            const icons = searchIcons("python", 10);
-            
-            expect(icons.length).toBeGreaterThan(0);
-            expect(icons.some(icon => icon.title.toLowerCase().includes("python"))).toBe(true);
-        });
+        const { icons, requested } = store();
+        expect(await icons.getIcon("nonexistenticon12345")).toBeNull();
+        expect(await icons.getIcon("../secret")).toBeNull();
+        expect(await icons.getIcon("")).toBeNull();
+        expect(requested).toEqual(["nonexistenticon12345.json"]);
     });
 
-    describe("getPopularIcons", () =>
+    it("reads each icon file once", async () =>
     {
-        it("should return a list of popular icons", () =>
-        {
-            const icons = getPopularIcons(10);
-            
-            expect(Array.isArray(icons)).toBe(true);
-            expect(icons.length).toBeGreaterThan(0);
-            expect(icons.length).toBeLessThanOrEqual(10);
-        });
-
-        it("should include common icons like react, typescript, javascript", () =>
-        {
-            const icons = getPopularIcons(20);
-            const slugs = icons.map(icon => icon.slug);
-            
-            expect(slugs).toContain("react");
-            expect(slugs).toContain("typescript");
-            expect(slugs).toContain("javascript");
-        });
+        const { icons, requested } = store();
+        await icons.getIcon("react");
+        await icons.getIcon("react");
+        expect(requested).toEqual(["react.json"]);
     });
 
-    describe("generateIconSVG", () =>
+    it("puts exact matches first and respects the limit", async () =>
     {
-        it("should generate SVG markup for an icon", () =>
-        {
-            const icon = getIcon("react");
-            
-            if (icon)
-            {
-                const svg = generateIconSVG(icon.path, 10, 17.5, 16, "#FFFFFF");
-                
-                expect(svg).toContain("<g transform=");
-                expect(svg).toContain("<path d=");
-                expect(svg).toContain("fill=\"#FFFFFF\"");
-            }
-        });
+        const { icons } = store();
+        const found = await icons.searchIcons("react", 10);
+        expect(found.map(icon => icon.slug)).toEqual(["react", "preact"]);
+        expect((await icons.searchIcons("react", 1)).map(icon => icon.slug)).toEqual(["react"]);
+        expect(await icons.searchIcons("", 10)).toEqual([]);
+    });
 
-        it("should apply correct scaling based on size", () =>
-        {
-            const icon = getIcon("react");
-            
-            if (icon)
-            {
-                const svg = generateIconSVG(icon.path, 10, 17.5, 24, "#000000");
-                
-                expect(svg).toContain("scale(1)"); // 24/24 = 1
-                expect(svg).toContain("fill=\"#000000\"");
-            }
-        });
+    it("returns the popular icons that exist", async () =>
+    {
+        const { icons } = store();
+        const popular = (await icons.getPopularIcons(40)).map(icon => icon.slug);
+        expect(popular).toContain("react");
+        expect(popular).toContain("github");
+    });
+});
+
+describe("generateIconSVG", () =>
+{
+    it("scales a 24px Simple Icons path to the requested size", () =>
+    {
+        const svg = generateIconSVG("M4 4", 10, 17.5, 24, "#000000");
+        expect(svg).toContain("scale(1)");
+        expect(svg).toContain("fill=\"#000000\"");
+        expect(svg).toContain("<path d=\"M4 4\"");
     });
 });
