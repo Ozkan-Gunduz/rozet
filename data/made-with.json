@@ -1,0 +1,2114 @@
+[
+    {
+        "file": "made-with-java",
+        "name": "Made with Java",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "JAVA"
+        ],
+        "labels": [
+            "made with",
+            "Java"
+        ],
+        "colors": [
+            "#A56100",
+            "#ED8B00"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "openjdk",
+        "iconPanel": 1
+    },
+    {
+        "file": "java-ile-yapildi",
+        "name": "Java ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "JAVA İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Java ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#ED8B00",
+            "#A56100"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "openjdk",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-spring-boot",
+        "name": "Made with Spring Boot",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "SPRING BOOT"
+        ],
+        "labels": [
+            "made with",
+            "Spring Boot"
+        ],
+        "colors": [
+            "#4C7D2C",
+            "#6DB33F"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "springboot",
+        "iconPanel": 1
+    },
+    {
+        "file": "spring-boot-ile-yapildi",
+        "name": "Spring Boot ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "SPRING BOOT İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Spring Boot ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#6DB33F",
+            "#4C7D2C"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "springboot",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-kotlin",
+        "name": "Made with Kotlin",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "KOTLIN"
+        ],
+        "labels": [
+            "made with",
+            "Kotlin"
+        ],
+        "colors": [
+            "#5839B2",
+            "#7F52FF"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "kotlin",
+        "iconPanel": 1
+    },
+    {
+        "file": "kotlin-ile-yapildi",
+        "name": "Kotlin ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "KOTLIN İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Kotlin ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#7F52FF",
+            "#5839B2"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "kotlin",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-python",
+        "name": "Made with Python",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "PYTHON"
+        ],
+        "labels": [
+            "made with",
+            "Python"
+        ],
+        "colors": [
+            "#265277",
+            "#3776AB"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "python",
+        "iconPanel": 1
+    },
+    {
+        "file": "python-ile-yapildi",
+        "name": "Python ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "PYTHON İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Python ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#3776AB",
+            "#265277"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "python",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-javascript",
+        "name": "Made with JavaScript",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "JAVASCRIPT"
+        ],
+        "labels": [
+            "made with",
+            "JavaScript"
+        ],
+        "colors": [
+            "#877A10",
+            "#F7DF1E"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#1F2937"
+        ],
+        "iconSlug": "javascript",
+        "iconPanel": 1
+    },
+    {
+        "file": "javascript-ile-yapildi",
+        "name": "JavaScript ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "JAVASCRIPT İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "JavaScript ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#F7DF1E",
+            "#877A10"
+        ],
+        "textColors": [
+            "#1F2937",
+            "#FFFFFF"
+        ],
+        "iconSlug": "javascript",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-typescript",
+        "name": "Made with TypeScript",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "TYPESCRIPT"
+        ],
+        "labels": [
+            "made with",
+            "TypeScript"
+        ],
+        "colors": [
+            "#22548A",
+            "#3178C6"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "typescript",
+        "iconPanel": 1
+    },
+    {
+        "file": "typescript-ile-yapildi",
+        "name": "TypeScript ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "TYPESCRIPT İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "TypeScript ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#3178C6",
+            "#22548A"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "typescript",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-go",
+        "name": "Made with Go",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "GO"
+        ],
+        "labels": [
+            "made with",
+            "Go"
+        ],
+        "colors": [
+            "#007997",
+            "#00ADD8"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "go",
+        "iconPanel": 1
+    },
+    {
+        "file": "go-ile-yapildi",
+        "name": "Go ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "GO İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Go ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#00ADD8",
+            "#007997"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "go",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-rust",
+        "name": "Made with Rust",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "RUST"
+        ],
+        "labels": [
+            "made with",
+            "Rust"
+        ],
+        "colors": [
+            "#802D09",
+            "#B7410E"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "rust",
+        "iconPanel": 1
+    },
+    {
+        "file": "rust-ile-yapildi",
+        "name": "Rust ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "RUST İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Rust ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#B7410E",
+            "#802D09"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "rust",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-swift",
+        "name": "Made with Swift",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "SWIFT"
+        ],
+        "labels": [
+            "made with",
+            "Swift"
+        ],
+        "colors": [
+            "#A83827",
+            "#F05138"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "swift",
+        "iconPanel": 1
+    },
+    {
+        "file": "swift-ile-yapildi",
+        "name": "Swift ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "SWIFT İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Swift ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#F05138",
+            "#A83827"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "swift",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-dart",
+        "name": "Made with Dart",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "DART"
+        ],
+        "labels": [
+            "made with",
+            "Dart"
+        ],
+        "colors": [
+            "#005187",
+            "#0175C2"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "dart",
+        "iconPanel": 1
+    },
+    {
+        "file": "dart-ile-yapildi",
+        "name": "Dart ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "DART İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Dart ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#0175C2",
+            "#005187"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "dart",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-flutter",
+        "name": "Made with Flutter",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "FLUTTER"
+        ],
+        "labels": [
+            "made with",
+            "Flutter"
+        ],
+        "colors": [
+            "#013C6C",
+            "#02569B"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "flutter",
+        "iconPanel": 1
+    },
+    {
+        "file": "flutter-ile-yapildi",
+        "name": "Flutter ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "FLUTTER İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Flutter ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#02569B",
+            "#013C6C"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "flutter",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-php",
+        "name": "Made with PHP",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "PHP"
+        ],
+        "labels": [
+            "made with",
+            "PHP"
+        ],
+        "colors": [
+            "#53567D",
+            "#777BB4"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "php",
+        "iconPanel": 1
+    },
+    {
+        "file": "php-ile-yapildi",
+        "name": "PHP ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "PHP İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "PHP ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#777BB4",
+            "#53567D"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "php",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-laravel",
+        "name": "Made with Laravel",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "LARAVEL"
+        ],
+        "labels": [
+            "made with",
+            "Laravel"
+        ],
+        "colors": [
+            "#B21F16",
+            "#FF2D20"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "laravel",
+        "iconPanel": 1
+    },
+    {
+        "file": "laravel-ile-yapildi",
+        "name": "Laravel ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "LARAVEL İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Laravel ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#FF2D20",
+            "#B21F16"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "laravel",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-ruby",
+        "name": "Made with Ruby",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "RUBY"
+        ],
+        "labels": [
+            "made with",
+            "Ruby"
+        ],
+        "colors": [
+            "#8E241F",
+            "#CC342D"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "ruby",
+        "iconPanel": 1
+    },
+    {
+        "file": "ruby-ile-yapildi",
+        "name": "Ruby ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "RUBY İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Ruby ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#CC342D",
+            "#8E241F"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "ruby",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-ruby-on-rails",
+        "name": "Made with Ruby on Rails",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "RUBY ON RAILS"
+        ],
+        "labels": [
+            "made with",
+            "Ruby on Rails"
+        ],
+        "colors": [
+            "#930000",
+            "#D30001"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "rubyonrails",
+        "iconPanel": 1
+    },
+    {
+        "file": "ruby-on-rails-ile-yapildi",
+        "name": "Ruby on Rails ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "RUBY ON RAILS İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Ruby on Rails ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#D30001",
+            "#930000"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "rubyonrails",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-c-sharp",
+        "name": "Made with C#",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "C#"
+        ],
+        "labels": [
+            "made with",
+            "C#"
+        ],
+        "colors": [
+            "#381E94",
+            "#512BD4"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ]
+    },
+    {
+        "file": "c-sharp-ile-yapildi",
+        "name": "C# ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "C# İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "C# ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#512BD4",
+            "#381E94"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ]
+    },
+    {
+        "file": "made-with-dotnet",
+        "name": "Made with .NET",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            ".NET"
+        ],
+        "labels": [
+            "made with",
+            ".NET"
+        ],
+        "colors": [
+            "#381E94",
+            "#512BD4"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "dotnet",
+        "iconPanel": 1
+    },
+    {
+        "file": "dotnet-ile-yapildi",
+        "name": ".NET ile yapıldı",
+        "lang": "tr",
+        "display": [
+            ".NET İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            ".NET ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#512BD4",
+            "#381E94"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "dotnet",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-c-plus-plus",
+        "name": "Made with C++",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "C++"
+        ],
+        "labels": [
+            "made with",
+            "C++"
+        ],
+        "colors": [
+            "#003E6D",
+            "#00599C"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "cplusplus",
+        "iconPanel": 1
+    },
+    {
+        "file": "c-plus-plus-ile-yapildi",
+        "name": "C++ ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "C++ İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "C++ ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#00599C",
+            "#003E6D"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "cplusplus",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-c",
+        "name": "Made with C",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "C"
+        ],
+        "labels": [
+            "made with",
+            "C"
+        ],
+        "colors": [
+            "#404A86",
+            "#5C6BC0"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "c",
+        "iconPanel": 1
+    },
+    {
+        "file": "c-ile-yapildi",
+        "name": "C ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "C İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "C ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#5C6BC0",
+            "#404A86"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "c",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-react",
+        "name": "Made with React",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "REACT"
+        ],
+        "labels": [
+            "made with",
+            "React"
+        ],
+        "colors": [
+            "#35778A",
+            "#61DAFB"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#1F2937"
+        ],
+        "iconSlug": "react",
+        "iconPanel": 1
+    },
+    {
+        "file": "react-ile-yapildi",
+        "name": "React ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "REACT İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "React ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#61DAFB",
+            "#35778A"
+        ],
+        "textColors": [
+            "#1F2937",
+            "#FFFFFF"
+        ],
+        "iconSlug": "react",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-vue",
+        "name": "Made with Vue.js",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "VUE.JS"
+        ],
+        "labels": [
+            "made with",
+            "Vue.js"
+        ],
+        "colors": [
+            "#2B694D",
+            "#4FC08D"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#1F2937"
+        ],
+        "iconSlug": "vuedotjs",
+        "iconPanel": 1
+    },
+    {
+        "file": "vue-ile-yapildi",
+        "name": "Vue.js ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "VUE.JS İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Vue.js ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#4FC08D",
+            "#2B694D"
+        ],
+        "textColors": [
+            "#1F2937",
+            "#FFFFFF"
+        ],
+        "iconSlug": "vuedotjs",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-angular",
+        "name": "Made with Angular",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "ANGULAR"
+        ],
+        "labels": [
+            "made with",
+            "Angular"
+        ],
+        "colors": [
+            "#9A0022",
+            "#DD0031"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "angular",
+        "iconPanel": 1
+    },
+    {
+        "file": "angular-ile-yapildi",
+        "name": "Angular ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "ANGULAR İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Angular ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#DD0031",
+            "#9A0022"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "angular",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-svelte",
+        "name": "Made with Svelte",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "SVELTE"
+        ],
+        "labels": [
+            "made with",
+            "Svelte"
+        ],
+        "colors": [
+            "#B22B00",
+            "#FF3E00"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "svelte",
+        "iconPanel": 1
+    },
+    {
+        "file": "svelte-ile-yapildi",
+        "name": "Svelte ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "SVELTE İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Svelte ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#FF3E00",
+            "#B22B00"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "svelte",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-nextjs",
+        "name": "Made with Next.js",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "NEXT.JS"
+        ],
+        "labels": [
+            "made with",
+            "Next.js"
+        ],
+        "colors": [
+            "#4B5563",
+            "#000000"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "nextdotjs",
+        "iconPanel": 1
+    },
+    {
+        "file": "nextjs-ile-yapildi",
+        "name": "Next.js ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "NEXT.JS İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Next.js ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#000000",
+            "#4B5563"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "nextdotjs",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-nuxt",
+        "name": "Made with Nuxt",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "NUXT"
+        ],
+        "labels": [
+            "made with",
+            "Nuxt"
+        ],
+        "colors": [
+            "#007947",
+            "#00DC82"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#1F2937"
+        ],
+        "iconSlug": "nuxt",
+        "iconPanel": 1
+    },
+    {
+        "file": "nuxt-ile-yapildi",
+        "name": "Nuxt ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "NUXT İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Nuxt ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#00DC82",
+            "#007947"
+        ],
+        "textColors": [
+            "#1F2937",
+            "#FFFFFF"
+        ],
+        "iconSlug": "nuxt",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-nodejs",
+        "name": "Made with Node.js",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "NODE.JS"
+        ],
+        "labels": [
+            "made with",
+            "Node.js"
+        ],
+        "colors": [
+            "#427036",
+            "#5FA04E"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "nodedotjs",
+        "iconPanel": 1
+    },
+    {
+        "file": "nodejs-ile-yapildi",
+        "name": "Node.js ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "NODE.JS İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Node.js ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#5FA04E",
+            "#427036"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "nodedotjs",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-deno",
+        "name": "Made with Deno",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "DENO"
+        ],
+        "labels": [
+            "made with",
+            "Deno"
+        ],
+        "colors": [
+            "#4B5563",
+            "#000000"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "deno",
+        "iconPanel": 1
+    },
+    {
+        "file": "deno-ile-yapildi",
+        "name": "Deno ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "DENO İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Deno ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#000000",
+            "#4B5563"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "deno",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-django",
+        "name": "Made with Django",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "DJANGO"
+        ],
+        "labels": [
+            "made with",
+            "Django"
+        ],
+        "colors": [
+            "#4B5563",
+            "#092E20"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "django",
+        "iconPanel": 1
+    },
+    {
+        "file": "django-ile-yapildi",
+        "name": "Django ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "DJANGO İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Django ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#092E20",
+            "#4B5563"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "django",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-fastapi",
+        "name": "Made with FastAPI",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "FASTAPI"
+        ],
+        "labels": [
+            "made with",
+            "FastAPI"
+        ],
+        "colors": [
+            "#00695F",
+            "#009688"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "fastapi",
+        "iconPanel": 1
+    },
+    {
+        "file": "fastapi-ile-yapildi",
+        "name": "FastAPI ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "FASTAPI İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "FastAPI ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#009688",
+            "#00695F"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "fastapi",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-docker",
+        "name": "Made with Docker",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "DOCKER"
+        ],
+        "labels": [
+            "made with",
+            "Docker"
+        ],
+        "colors": [
+            "#1969A5",
+            "#2496ED"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "docker",
+        "iconPanel": 1
+    },
+    {
+        "file": "docker-ile-yapildi",
+        "name": "Docker ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "DOCKER İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Docker ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#2496ED",
+            "#1969A5"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "docker",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-kubernetes",
+        "name": "Made with Kubernetes",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "KUBERNETES"
+        ],
+        "labels": [
+            "made with",
+            "Kubernetes"
+        ],
+        "colors": [
+            "#234BA0",
+            "#326CE5"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "kubernetes",
+        "iconPanel": 1
+    },
+    {
+        "file": "kubernetes-ile-yapildi",
+        "name": "Kubernetes ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "KUBERNETES İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Kubernetes ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#326CE5",
+            "#234BA0"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "kubernetes",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-postgresql",
+        "name": "Made with PostgreSQL",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "POSTGRESQL"
+        ],
+        "labels": [
+            "made with",
+            "PostgreSQL"
+        ],
+        "colors": [
+            "#2D499D",
+            "#4169E1"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "postgresql",
+        "iconPanel": 1
+    },
+    {
+        "file": "postgresql-ile-yapildi",
+        "name": "PostgreSQL ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "POSTGRESQL İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "PostgreSQL ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#4169E1",
+            "#2D499D"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "postgresql",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-mysql",
+        "name": "Made with MySQL",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "MYSQL"
+        ],
+        "labels": [
+            "made with",
+            "MySQL"
+        ],
+        "colors": [
+            "#2F5470",
+            "#4479A1"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "mysql",
+        "iconPanel": 1
+    },
+    {
+        "file": "mysql-ile-yapildi",
+        "name": "MySQL ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "MYSQL İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "MySQL ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#4479A1",
+            "#2F5470"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "mysql",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-mongodb",
+        "name": "Made with MongoDB",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "MONGODB"
+        ],
+        "labels": [
+            "made with",
+            "MongoDB"
+        ],
+        "colors": [
+            "#317132",
+            "#47A248"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "mongodb",
+        "iconPanel": 1
+    },
+    {
+        "file": "mongodb-ile-yapildi",
+        "name": "MongoDB ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "MONGODB İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "MongoDB ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#47A248",
+            "#317132"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "mongodb",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-redis",
+        "name": "Made with Redis",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "REDIS"
+        ],
+        "labels": [
+            "made with",
+            "Redis"
+        ],
+        "colors": [
+            "#B22F27",
+            "#FF4438"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "redis",
+        "iconPanel": 1
+    },
+    {
+        "file": "redis-ile-yapildi",
+        "name": "Redis ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "REDIS İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Redis ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#FF4438",
+            "#B22F27"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "redis",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-kafka",
+        "name": "Made with Kafka",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "KAFKA"
+        ],
+        "labels": [
+            "made with",
+            "Kafka"
+        ],
+        "colors": [
+            "#4B5563",
+            "#231F20"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "apachekafka",
+        "iconPanel": 1
+    },
+    {
+        "file": "kafka-ile-yapildi",
+        "name": "Kafka ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "KAFKA İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Kafka ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#231F20",
+            "#4B5563"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "apachekafka",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-rabbitmq",
+        "name": "Made with RabbitMQ",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "RABBITMQ"
+        ],
+        "labels": [
+            "made with",
+            "RabbitMQ"
+        ],
+        "colors": [
+            "#B24700",
+            "#FF6600"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "rabbitmq",
+        "iconPanel": 1
+    },
+    {
+        "file": "rabbitmq-ile-yapildi",
+        "name": "RabbitMQ ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "RABBITMQ İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "RabbitMQ ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#FF6600",
+            "#B24700"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "rabbitmq",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-graphql",
+        "name": "Made with GraphQL",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "GRAPHQL"
+        ],
+        "labels": [
+            "made with",
+            "GraphQL"
+        ],
+        "colors": [
+            "#9D006A",
+            "#E10098"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "graphql",
+        "iconPanel": 1
+    },
+    {
+        "file": "graphql-ile-yapildi",
+        "name": "GraphQL ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "GRAPHQL İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "GraphQL ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#E10098",
+            "#9D006A"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "graphql",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-tailwind-css",
+        "name": "Made with Tailwind CSS",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "TAILWIND CSS"
+        ],
+        "labels": [
+            "made with",
+            "Tailwind CSS"
+        ],
+        "colors": [
+            "#047F94",
+            "#06B6D4"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "tailwindcss",
+        "iconPanel": 1
+    },
+    {
+        "file": "tailwind-css-ile-yapildi",
+        "name": "Tailwind CSS ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "TAILWIND CSS İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Tailwind CSS ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#06B6D4",
+            "#047F94"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "tailwindcss",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-elixir",
+        "name": "Made with Elixir",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "ELIXIR"
+        ],
+        "labels": [
+            "made with",
+            "Elixir"
+        ],
+        "colors": [
+            "#5F3181",
+            "#8847B9"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "elixir",
+        "iconPanel": 1
+    },
+    {
+        "file": "elixir-ile-yapildi",
+        "name": "Elixir ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "ELIXIR İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Elixir ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#8847B9",
+            "#5F3181"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "elixir",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-scala",
+        "name": "Made with Scala",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "SCALA"
+        ],
+        "labels": [
+            "made with",
+            "Scala"
+        ],
+        "colors": [
+            "#9A2320",
+            "#DC322F"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "scala",
+        "iconPanel": 1
+    },
+    {
+        "file": "scala-ile-yapildi",
+        "name": "Scala ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "SCALA İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Scala ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#DC322F",
+            "#9A2320"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "scala",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-unity",
+        "name": "Made with Unity",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "UNITY"
+        ],
+        "labels": [
+            "made with",
+            "Unity"
+        ],
+        "colors": [
+            "#4B5563",
+            "#000000"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "unity",
+        "iconPanel": 1
+    },
+    {
+        "file": "unity-ile-yapildi",
+        "name": "Unity ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "UNITY İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Unity ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#000000",
+            "#4B5563"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "unity",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-godot",
+        "name": "Made with Godot",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "GODOT"
+        ],
+        "labels": [
+            "made with",
+            "Godot"
+        ],
+        "colors": [
+            "#316285",
+            "#478CBF"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "godotengine",
+        "iconPanel": 1
+    },
+    {
+        "file": "godot-ile-yapildi",
+        "name": "Godot ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "GODOT İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Godot ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#478CBF",
+            "#316285"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "godotengine",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-android",
+        "name": "Made with Android",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "ANDROID"
+        ],
+        "labels": [
+            "made with",
+            "Android"
+        ],
+        "colors": [
+            "#217948",
+            "#3DDC84"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#1F2937"
+        ],
+        "iconSlug": "android",
+        "iconPanel": 1
+    },
+    {
+        "file": "android-ile-yapildi",
+        "name": "Android ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "ANDROID İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Android ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#3DDC84",
+            "#217948"
+        ],
+        "textColors": [
+            "#1F2937",
+            "#FFFFFF"
+        ],
+        "iconSlug": "android",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-linux",
+        "name": "Made with Linux",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "LINUX"
+        ],
+        "labels": [
+            "made with",
+            "Linux"
+        ],
+        "colors": [
+            "#8A6C13",
+            "#FCC624"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#1F2937"
+        ],
+        "iconSlug": "linux",
+        "iconPanel": 1
+    },
+    {
+        "file": "linux-ile-yapildi",
+        "name": "Linux ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "LINUX İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Linux ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#FCC624",
+            "#8A6C13"
+        ],
+        "textColors": [
+            "#1F2937",
+            "#FFFFFF"
+        ],
+        "iconSlug": "linux",
+        "iconPanel": 0
+    },
+    {
+        "file": "made-with-git",
+        "name": "Made with Git",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "GIT"
+        ],
+        "labels": [
+            "made with",
+            "Git"
+        ],
+        "colors": [
+            "#A82A20",
+            "#F03C2E"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "git",
+        "iconPanel": 1
+    },
+    {
+        "file": "git-ile-yapildi",
+        "name": "Git ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "GIT İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "Git ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#F03C2E",
+            "#A82A20"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "iconSlug": "git",
+        "iconPanel": 0
+    }
+]

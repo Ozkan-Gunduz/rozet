@@ -98,6 +98,14 @@
             </div>
 
             <div class="footer-bottom">
+                <img
+                    class="footer-ataturk"
+                    src="/badges/ataturkun-izindeyiz.svg"
+                    alt="Atatürk'ün İzindeyiz"
+                    width="308"
+                    height="35"
+                    loading="lazy"
+                >
                 <div class="footer-disclaimer">
                     <p class="disclaimer-text">
                         <i18n-t keypath="footer_license" tag="span" scope="global">
@@ -377,5 +385,11 @@ onMounted(() =>
   .footer-links {
     grid-template-columns: 1fr;
   }
+}
+.footer-ataturk {
+  display: block;
+  height: 35px;
+  width: auto;
+  margin: 0 auto 1rem;
 }
 </style>

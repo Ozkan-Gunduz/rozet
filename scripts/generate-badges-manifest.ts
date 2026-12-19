@@ -1,6 +1,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+interface BadgeRecipe {
+    labels: string[];
+    colors: string[];
+    textColors: string[];
+    lang: 'tr' | 'en';
+    icon?: string;
+    iconPanel?: number;
+}
+
 /**
  * Generates a manifest of all badges in the public/badges directory
  * This runs at build time to create a static list for Cloudflare Workers
@@ -28,6 +37,25 @@ function generateBadgesManifest() {
         .filter(file => file.endsWith('.svg'))
         .sort(); // Sort alphabetically
     
+    // Badge definitions used by scripts/build-badges.py: they let the site recolour
+    // a badge and open it in the generator
+    const recipes = new Map<string, BadgeRecipe>();
+    for (const dataFile of ['tr-badges.json', 'made-with.json']) {
+        const dataPath = path.join(process.cwd(), 'data', dataFile);
+        if (!fs.existsSync(dataPath)) {
+            continue;
+        }
+        for (const def of JSON.parse(fs.readFileSync(dataPath, 'utf8'))) {
+            recipes.set(`${def.file}.svg`, {
+                labels: def.labels,
+                colors: def.colors,
+                textColors: def.textColors ?? def.labels.map(() => def.textColor ?? '#FFFFFF'),
+                lang: def.lang ?? 'tr',
+                ...(def.iconSlug ? { icon: def.iconSlug, iconPanel: def.iconPanel ?? 0 } : {}),
+            });
+        }
+    }
+
     // Map to badge objects
     const badges = svgFiles.map(filename => {
         // Badges with a readable <title> (the Turkish collection) keep it as their name;
@@ -47,6 +75,7 @@ function generateBadgesManifest() {
             path: `/badges/${filename}`,
             name,
             lang,
+            ...(recipes.has(filename) ? { recipe: recipes.get(filename) } : {}),
         };
     });
     
@@ -59,6 +88,14 @@ export interface Badge {
     path: string;
     name: string;
     lang: 'tr' | 'en';
+    recipe?: {
+        labels: string[];
+        colors: string[];
+        textColors: string[];
+        lang: 'tr' | 'en';
+        icon?: string;
+        iconPanel?: number;
+    };
 }
 
 export const badges: Badge[] = ${JSON.stringify(badges, null, 4)};
