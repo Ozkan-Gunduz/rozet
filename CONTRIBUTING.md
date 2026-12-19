@@ -25,11 +25,11 @@ Sitedeki tüm metinler `i18n/locales/tr.json` ve `i18n/locales/en.json` dosyalar
 
 ## Yeni hazır rozet eklemek
 
-**Türkçe koleksiyon:** `data/tr-badges.json` dosyasına bir satır ekle (dosya adı, görünen ad, küçük harfli panel metinleri, renkler), sonra rozetleri yeniden üret:
+**Rozet koleksiyonu:** `data/tr-badges.json` (Türkçe rozetler) ya da `data/made-with.json` (Made with / ile yapıldı serisi) dosyasına bir satır ekle (dosya adı, görünen ad, küçük harfli panel metinleri, renkler), sonra rozetleri yeniden üret:
 
 ```bash
 pip install fonttools
-python3 scripts/build-tr-badges.py --roboto "Roboto[wdth,wght].ttf" --montserrat "Montserrat[wght].ttf"
+python3 scripts/build-badges.py --roboto "Roboto[wdth,wght].ttf" --montserrat "Montserrat[wght].ttf"
 ```
 
 Fontlar Google Fonts'tan (Roboto ve Montserrat, değişken font dosyaları). Bir rozetin başına `data/icons/` içindeki bir ikonu koymak için satıra `"icon": "dosya-adı"` ekle (ör. `ataturk-imza`). Metinler SVG yoluna çevrildiği için rozetler her yerde aynı görünür.

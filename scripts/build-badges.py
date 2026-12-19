@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the static Turkish badges in public/badges/ from data/tr-badges.json.
+"""Builds Rozet's static badges in public/badges/ from data/tr-badges.json and data/made-with.json.
 
 Text is converted to outlines (SVG paths), like the original For the Badge
 collection, so the badges look the same everywhere without web fonts.
@@ -7,10 +7,18 @@ collection, so the badges look the same everywhere without web fonts.
 Needs Python 3 with fontTools (pip install fonttools) and the Roboto and
 Montserrat variable fonts from Google Fonts:
 
-    python3 scripts/build-tr-badges.py --roboto path/to/Roboto[wdth,wght].ttf \
+    python3 scripts/build-badges.py --roboto path/to/Roboto[wdth,wght].ttf \
         --montserrat path/to/Montserrat[wght].ttf
 
-A badge can start with an icon from data/icons/ ("icon": "ataturk-imza").
+Icons:
+  "icon": "ataturk-imza"        a file from data/icons/ (scaled to the badge)
+  "iconSlug": "springboot"      a Simple Icons icon (needs `npm install`,
+                                or --simple-icons path/to/icons)
+  "iconPanel": 1                which panel gets the icon (default 0)
+
+"textColors": [...] sets the text and icon colour of each panel (default white).
+
+Every rect and path carries data-panel="N", which the /r/ recolour route uses.
 
 Labels are written in lower case in the JSON file and upper-cased with
 Turkish rules (i → İ, ı → I). Give a badge "display": [...] to set the exact
@@ -33,8 +41,10 @@ FONT_SIZE = 12
 LETTER_SPACING = 2
 PADDING = 14
 
-ICON_HEIGHT = 25
+ICON_HEIGHT = 25        # data/icons files (wide signature)
+SIMPLE_ICON_SIZE = 16   # Simple Icons (24x24 view box)
 ICON_GAP = 8
+DATA_FILES = ["tr-badges.json", "made-with.json"]
 
 # panel font: (family, weight) — same defaults as the badge generator
 PANEL_FONTS = [("roboto", 600), ("montserrat", 900), ("roboto", 500)]
@@ -94,40 +104,56 @@ def load_icon(name):
     return d, (min(xs), min(ys), max(xs), max(ys))
 
 
+def load_simple_icon(slug, icons_dir):
+    """A Simple Icons icon: its path data and its 24x24 view box."""
+    with open(os.path.join(icons_dir, f"{slug}.svg"), encoding="utf-8") as handle:
+        svg = handle.read()
+    return re.search(r'\sd="([^"]+)"', svg).group(1), (0.0, 0.0, 24.0, 24.0)
+
+
 def fmt(value):
     return f"{value:.3f}".rstrip("0").rstrip(".")
 
 
-def build_badge(badge, faces):
+def build_badge(badge, faces, icons_dir):
     texts = badge.get("display") or [turkish_upper(label) for label in badge["labels"]]
+    text_colors = badge.get("textColors") or [badge.get("textColor", "#FFFFFF")] * len(texts)
+    icon_panel = badge.get("iconPanel", 0)
     parts = []
     x = 0.0
-    text_color = badge.get("textColor", "#FFFFFF")
     for index, text in enumerate(texts):
         face = faces[PANEL_FONTS[index]]
+        text_color = text_colors[index]
         icon_width = 0.0
         icon_svg = ""
-        if index == 0 and badge.get("icon"):
-            d, (x0, y0, x1, y1) = load_icon(badge["icon"])
-            scale = ICON_HEIGHT / (y1 - y0)
+        if index == icon_panel and (badge.get("icon") or badge.get("iconSlug")):
+            if badge.get("icon"):
+                d, (x0, y0, x1, y1) = load_icon(badge["icon"])
+                height = ICON_HEIGHT
+            else:
+                d, (x0, y0, x1, y1) = load_simple_icon(badge["iconSlug"], icons_dir)
+                height = SIMPLE_ICON_SIZE
+            scale = height / (y1 - y0)
             icon_width = (x1 - x0) * scale + ICON_GAP
             tx = x + PADDING - x0 * scale
-            ty = (HEIGHT - ICON_HEIGHT) / 2 - y0 * scale
-            icon_svg = f'  <path fill="{text_color}" transform="translate({fmt(tx)} {fmt(ty)}) scale({scale:.5f})" d="{d}"/>'
+            ty = (HEIGHT - height) / 2 - y0 * scale
+            icon_svg = (f'  <path data-panel="{index}" fill="{text_color}" '
+                        f'transform="translate({fmt(tx)} {fmt(ty)}) scale({scale:.5f})" d="{d}"/>')
         width = icon_width + face.measure(text) + PADDING * 2
         baseline = HEIGHT / 2 + face.cap_height * FONT_SIZE / face.upem / 2
         color = badge["colors"][index]
-        parts.append(f'  <rect x="{fmt(x)}" width="{fmt(width)}" height="{HEIGHT}" fill="{color}"/>')
+        parts.append(f'  <rect data-panel="{index}" x="{fmt(x)}" width="{fmt(width)}" height="{HEIGHT}" fill="{color}"/>')
         if icon_svg:
             parts.append(icon_svg)
         path = face.outline(text, x + PADDING + icon_width, baseline)
-        parts.append(f'  <path fill="{text_color}" d="{path}"/>')
+        parts.append(f'  <path data-panel="{index}" fill="{text_color}" d="{path}"/>')
         x += width
 
     title = escape(badge["name"])
+    lang = badge.get("lang", "tr")
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{fmt(x)}" height="{HEIGHT}" '
-        f'viewBox="0 0 {fmt(x)} {HEIGHT}" role="img" aria-label="{title}" data-lang="tr">\n'
+        f'viewBox="0 0 {fmt(x)} {HEIGHT}" role="img" aria-label="{title}" data-lang="{lang}" data-rozet="1">\n'
         f"  <title>{title}</title>\n" + "\n".join(parts) + "\n</svg>\n"
     )
 
@@ -136,17 +162,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--roboto", required=True)
     parser.add_argument("--montserrat", required=True)
+    parser.add_argument("--simple-icons", default=os.path.join(ROOT, "node_modules", "simple-icons", "icons"),
+                        help="folder with Simple Icons SVG files (default: node_modules/simple-icons/icons)")
     args = parser.parse_args()
 
     paths = {"roboto": args.roboto, "montserrat": args.montserrat}
     faces = {(family, weight): Face(paths[family], weight) for family, weight in set(PANEL_FONTS)}
 
-    with open(os.path.join(ROOT, "data", "tr-badges.json"), encoding="utf-8") as handle:
-        badges = json.load(handle)
+    badges = []
+    for name in DATA_FILES:
+        with open(os.path.join(ROOT, "data", name), encoding="utf-8") as handle:
+            badges.extend(json.load(handle))
 
     out_dir = os.path.join(ROOT, "public", "badges")
     for badge in badges:
-        svg = build_badge(badge, faces)
+        svg = build_badge(badge, faces, args.simple_icons)
         with open(os.path.join(out_dir, f"{badge['file']}.svg"), "w", encoding="utf-8") as handle:
             handle.write(svg)
     print(f"wrote {len(badges)} badges to public/badges/")
