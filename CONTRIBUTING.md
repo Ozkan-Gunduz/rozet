@@ -34,6 +34,12 @@ python3 scripts/build-badges.py --roboto "Roboto[wdth,wght].ttf" --montserrat "M
 
 Fontlar Google Fonts'tan (Roboto ve Montserrat, değişken font dosyaları). Bir rozetin başına `data/icons/` içindeki bir ikonu koymak için satıra `"icon": "dosya-adı"` ekle (ör. `ataturk-imza`). Metinler SVG yoluna çevrildiği için rozetler her yerde aynı görünür.
 
+**Dinamik rozetlerin font çizgileri:** `/b/...` ve `/api/badges/generate` rozetleri metni `server/data/fontOutlines.ts` içindeki Roboto/Montserrat çizgileriyle çizer (Outlook, Teams, Confluence ve PNG çıktısında aynı görünsün diye). Desteklenen karakterleri ya da ağırlıkları değiştirirsen dosyayı yeniden üret:
+
+```bash
+python3 scripts/build-font-outlines.py --roboto "Roboto[wdth,wght].ttf" --montserrat "Montserrat[wght].ttf"
+```
+
 **Diğer rozetler:** SVG dosyasını `public/badges/` içine koy. Her iki durumda da `npm run build` sırasında `server/data/badges-manifest.ts` kendiliğinden güncellenir.
 
 ## Kod katkısı

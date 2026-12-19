@@ -534,6 +534,12 @@
                                 </svg>
                                 {{ $t('download') }}
                             </button>
+                            <button class="btn btn-secondary" :title="$t('download_png_hint')" @click="downloadPNG">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M8.5,13.5L11,16.5L14.5,12L19,18H5M21,19V5C21,3.89 20.1,3 19,3H5A2,2 0 0,0 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19Z" />
+                                </svg>
+                                {{ $t('download_png') }}
+                            </button>
                             <button class="btn btn-secondary" @click="copyMarkdown">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                                     <path d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z" />
@@ -591,6 +597,7 @@
 </template>
 
 <script setup lang="ts">
+import { downloadBadgePng, saveBlob } from '~/utils/badgePng';
 import { ref, computed, watch, nextTick, onMounted } from 'vue';
 import TextStyler from '~/components/TextStyler.vue';
 import IconPicker from '~/components/IconPicker.vue';
@@ -1114,27 +1121,46 @@ function updateWidths() {
     }
 }
 
-function downloadSVG() {
-    if (!svgRef.value) return;
-
+function badgeFilename(extension: string): string {
     const labels = [primaryLabel.value, secondaryLabel.value, tertiaryLabel.value]
         .map(label => label.trim())
         .filter(label => label !== '')
         .map(label => label.toLocaleLowerCase(badgeLang.value).replace(/\s+/g, '-'));
 
-    const filename = labels.join('-') + '.svg';
+    return (labels.join('-') || 'rozet') + extension;
+}
 
-    const serializer = new XMLSerializer();
-    const source = serializer.serializeToString(svgRef.value);
-    const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+/** Same-origin path of the server-rendered badge, whose text is drawn as outlines. */
+function serverBadgePath(): string {
+    const url = new URL(apiUrl.value, window.location.origin);
+    return url.pathname + url.search;
+}
+
+async function downloadSVG() {
+    if (!svgRef.value) return;
+
+    // The server version draws its text as outlines, so it does not depend on web fonts.
+    let source: string;
+    try {
+        const response = await fetch(serverBadgePath());
+        if (!response.ok) throw new Error(String(response.status));
+        source = await response.text();
+    } catch {
+        source = new XMLSerializer().serializeToString(svgRef.value);
+    }
+    saveBlob(new Blob([source], { type: 'image/svg+xml;charset=utf-8' }), badgeFilename('.svg'));
+}
+
+async function downloadPNG() {
+    try {
+        await downloadBadgePng(serverBadgePath(), badgeFilename('.png'));
+        toastMessage.value = t('toast_png_downloaded');
+        toastType.value = 'success';
+    } catch {
+        toastMessage.value = t('toast_png_failed');
+        toastType.value = 'error';
+    }
+    showToast.value = true;
 }
 
 function copyMarkdown() {

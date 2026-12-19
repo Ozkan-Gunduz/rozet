@@ -117,6 +117,9 @@
                                 {{ badge.name }}
                             </p>
                             <div class="badge-actions">
+                                <button class="action-btn action-btn--text" :title="$t('download_png_hint')" @click="downloadPng(badge)">
+                                    PNG
+                                </button>
                                 <button class="action-btn" :title="$t('download_svg')" @click="downloadBadge(badge)">
                                     <svg
                                         width="18"
@@ -199,6 +202,7 @@
 import { computed, onMounted } from "vue";
 
 import { isMobileDevice } from "~/utils/deviceDetection";
+import { downloadBadgePng } from "~/utils/badgePng";
 
 const { t, locale } = useI18n();
 
@@ -415,6 +419,19 @@ function downloadBadge(badge : Badge)
         message: t("toast_badge_downloaded"),
         type: "success",
     };
+}
+
+async function downloadPng(badge : Badge)
+{
+    try
+    {
+        await downloadBadgePng(badgeSrc(badge), badge.filename);
+        toast.value = { show: true, message: t("toast_png_downloaded"), type: "success" };
+    }
+    catch
+    {
+        toast.value = { show: true, message: t("toast_png_failed"), type: "error" };
+    }
 }
 
 function copyBadgeMarkdown(badge : Badge)
@@ -950,5 +967,12 @@ definePageMeta({ layout: false });
     border: none;
     text-decoration: underline;
     cursor: pointer;
+}
+.action-btn--text {
+    width: auto;
+    padding: 0 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
 }
 </style>
