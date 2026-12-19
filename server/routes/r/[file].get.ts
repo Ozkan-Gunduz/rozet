@@ -1,6 +1,8 @@
-import { createError, defineEventHandler, getQuery, getRequestURL, getRouterParam, setHeader } from "h3";
+import { createError, defineEventHandler, getQuery, getRouterParam } from "h3";
 
 import { isRecolorable, parseColorList, recolorBadgeSvg } from "../../../shared/utils/recolorBadge";
+import { fetchAsset } from "../../utils/assets";
+import { cachedSvg } from "../../utils/svgResponse";
 
 /**
  * A collection badge with new colours, outlines unchanged:
@@ -10,27 +12,23 @@ import { isRecolorable, parseColorList, recolorBadgeSvg } from "../../../shared/
 export default defineEventHandler(async (event) =>
 {
     const file = getRouterParam(event, "file") ?? "";
-    if (!/^[a-z0-9-]+\.svg$/.test(file))
+    if (!/^[a-z0-9-]{1,100}\.svg$/.test(file))
     {
         throw createError({ statusCode: 404, statusMessage: "Badge not found" });
     }
 
-    // Read the static file: through the Workers assets binding in production, over HTTP in dev
-    const assetUrl = new URL(`/badges/${file}`, getRequestURL(event));
-    const env = (event.context as { cloudflare?: { env?: { ASSETS?: { fetch : (request : Request) => Promise<Response> } } } }).cloudflare?.env;
-    const response = env?.ASSETS ? await env.ASSETS.fetch(new Request(assetUrl)) : await fetch(assetUrl);
-    if (!response.ok)
+    return cachedSvg(event, async () =>
     {
-        throw createError({ statusCode: 404, statusMessage: "Badge not found" });
-    }
+        const response = await fetchAsset(event, `/badges/${file}`);
+        if (!response.ok)
+        {
+            throw createError({ statusCode: 404, statusMessage: "Badge not found" });
+        }
 
-    const original = await response.text();
-    const query = getQuery(event);
-    const svg = isRecolorable(original)
-        ? recolorBadgeSvg(original, parseColorList(query.c), parseColorList(query.t))
-        : original;
-
-    setHeader(event, "Content-Type", "image/svg+xml");
-    setHeader(event, "Cache-Control", "public, max-age=31536000, immutable");
-    return svg;
+        const original = await response.text();
+        const query = getQuery(event);
+        return isRecolorable(original)
+            ? recolorBadgeSvg(original, parseColorList(query.c), parseColorList(query.t))
+            : original;
+    });
 });

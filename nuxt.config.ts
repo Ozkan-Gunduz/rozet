@@ -70,17 +70,6 @@ export default defineNuxtConfig(
         compatibilityDate: "2025-07-15",
         nitro: {
             preset: "cloudflare-module",
-            experimental: {
-                wasm: true,
-                openAPI: true,
-            },
-            cloudflare: {
-                pages: {
-                    routes: {
-                        exclude: ["/api/*"],
-                    },
-                },
-            },
             compatibilityFlags: ["nodejs_compat"],
         },
         vite: { server: { watch: { usePolling: true } } },
@@ -191,7 +180,7 @@ export default defineNuxtConfig(
                     fullscreen: [],
                     geolocation: [],
                     microphone: [],
-                    payment: ["'self'"],
+                    payment: [],
                     usb: [],
                     serial: [],
                     bluetooth: [],
@@ -208,10 +197,10 @@ export default defineNuxtConfig(
                     ipHeader: "cf-connecting-ip",
                 },
 
-            // Request size limiting for file uploads
+            // The site takes no uploads or form posts: keep request bodies tiny
             requestSizeLimiter: {
-                maxRequestSizeInBytes: 10485760, // 10MB
-                maxUploadFileRequestInBytes: 10485760, // 10MB
+                maxRequestSizeInBytes: 65536,
+                maxUploadFileRequestInBytes: 65536,
                 throwError: true,
             },
 
@@ -230,52 +219,26 @@ export default defineNuxtConfig(
                 origin: process.env.NODE_ENV === "production"
                     ? ["https://rozet.dev"]
                     : "*",
-                methods: [
-                    "GET",
-                    "HEAD",
-                    "PUT",
-                    "PATCH",
-                    "POST",
-                    "DELETE",
-                ],
+                methods: ["GET", "HEAD", "OPTIONS"],
                 preflight: { statusCode: 204 },
-                credentials: true,
+                // no accounts or cookies: nothing to send with credentials
+                credentials: false,
             },
 
-            // HTTP methods restriction
+            // Every endpoint is read-only
             allowedMethodsRestricter: {
-                methods: [
-                    "GET",
-                    "HEAD",
-                    "POST",
-                    "PUT",
-                    "PATCH",
-                    "DELETE",
-                ],
+                methods: ["GET", "HEAD", "OPTIONS"],
                 throwError: true,
             },
 
             // Hide server information
             hidePoweredBy: true,
 
-            // Basic auth (disabled - using nuxt-auth-utils instead)
             basicAuth: false,
 
-            // CSRF protection - enabled with proper token generation
-            csrf: {
-                enabled: true,
-                methodsToProtect: [
-                    "POST",
-                    "PUT",
-                    "PATCH",
-                    "DELETE",
-                ],
-                cookie: {
-                    httpOnly: false,
-                    secure: process.env.NODE_ENV === "production",
-                    sameSite: "lax",
-                },
-            },
+            // No forms or state-changing endpoints (all GET), so no CSRF token
+            // and no csrf cookie on every page view
+            csrf: false,
 
             nonce: true,
 

@@ -2,6 +2,7 @@ import { defineEventHandler, getQuery } from "h3";
 
 import { expandShortBadge } from "../../../shared/utils/shortBadgeUrl";
 import { respondWithBadge } from "../../utils/badgeResponse";
+import { cachedSvg } from "../../utils/svgResponse";
 
 // Short form: /b/çay_ile/derlendi?c=e30a17,1f2937
 export default defineEventHandler((event) =>
@@ -11,5 +12,5 @@ export default defineEventHandler((event) =>
     const query = Object.fromEntries(
         Object.entries(getQuery(event)).map(([key, value]) => [key, Array.isArray(value) ? String(value[0]) : String(value)]),
     );
-    return respondWithBadge(event, expandShortBadge(rawPath, query));
+    return cachedSvg(event, () => respondWithBadge(event, expandShortBadge(rawPath, query)));
 });

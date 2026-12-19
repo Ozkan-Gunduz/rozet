@@ -1,125 +1,121 @@
-import * as simpleIcons from "simple-icons";
+import type { H3Event } from "h3";
+
 import type { IconData } from "~/shared/types/icon";
+import { fetchAsset } from "./assets";
 
 /**
- * Get icon data by slug from Simple Icons
- * @param slug - The icon slug (e.g., "react", "github", "typescript")
- * @returns Icon data including SVG path and default color, or null if not found
+ * Simple Icons, read from the static files that scripts/generate-icon-assets.ts
+ * writes to public/icons/ (the icon set is far too large to bundle into the worker).
  */
-export function getIcon(slug : string) : IconData | null
-{
-    try
-    {
-        // Simple Icons uses camelCase for slugs internally (e.g., "siReact")
-        const iconKey = `si${slug.charAt(0).toUpperCase()}${slug.slice(1).toLowerCase()}` as keyof typeof simpleIcons;
-        const icon = simpleIcons[iconKey];
 
-        if (!icon)
+type IndexEntry = [slug : string, title : string, hex : string];
+
+/** Reads a JSON file from public/icons/, or null when it does not exist. */
+export type IconLoader = (file : string) => Promise<unknown | null>;
+
+const SLUG = /^[a-z0-9_-]{1,64}$/;
+const CACHE_LIMIT = 300;
+
+const POPULAR_SLUGS = [
+    "react", "vuedotjs", "angular", "svelte",
+    "typescript", "javascript", "python", "openjdk", "rust", "go",
+    "nodedotjs", "npm", "yarn", "pnpm",
+    "github", "gitlab", "bitbucket",
+    "docker", "kubernetes",
+    "springboot", "googlecloud", "cloudflare",
+    "webpack", "vite", "rollup",
+    "jest", "vitest", "cypress",
+    "eslint", "prettier",
+    "mongodb", "postgresql", "redis",
+];
+
+export function createIconStore(load : IconLoader)
+{
+    let index : Promise<IndexEntry[]> | null = null;
+    const icons = new Map<string, Promise<IconData | null>>();
+
+    function loadIndex() : Promise<IndexEntry[]>
+    {
+        index ??= load("index.json").then(data => (Array.isArray(data) ? data as IndexEntry[] : []));
+        // a failed load is retried on the next request
+        index.then(entries => entries.length === 0 && (index = null), () => (index = null));
+        return index;
+    }
+
+    async function getIcon(slug : string) : Promise<IconData | null>
+    {
+        const key = (slug ?? "").trim().toLowerCase();
+        if (!SLUG.test(key))
         {
             return null;
         }
-
-        return {
-            slug: icon.slug,
-            title: icon.title,
-            hex: icon.hex,
-            path: icon.path,
-        };
+        let icon = icons.get(key);
+        if (!icon)
+        {
+            icon = load(`${key}.json`).then(data =>
+            {
+                const value = data as IconData | null;
+                return value && typeof value.path === "string" ? value : null;
+            }).catch(() => null);
+            if (icons.size >= CACHE_LIMIT)
+            {
+                icons.delete(icons.keys().next().value!);
+            }
+            icons.set(key, icon);
+        }
+        return icon;
     }
-    catch (error)
+
+    async function searchIcons(query : string, limit = 50) : Promise<IconData[]>
     {
-        console.error(`Error fetching icon "${slug}":`, error);
+        const needle = (query ?? "").toLowerCase().trim();
+        if (needle === "")
+        {
+            return [];
+        }
+        const matches = (await loadIndex())
+            .filter(([slug, title]) => slug.includes(needle) || title.toLowerCase().includes(needle))
+            // exact and prefix matches first
+            .sort((a, b) => rank(a, needle) - rank(b, needle))
+            .slice(0, limit);
+        const found = await Promise.all(matches.map(([slug]) => getIcon(slug)));
+        return found.filter((icon) : icon is IconData => icon !== null);
+    }
+
+    async function getPopularIcons(count = 20) : Promise<IconData[]>
+    {
+        const found = await Promise.all(POPULAR_SLUGS.slice(0, count).map(slug => getIcon(slug)));
+        return found.filter((icon) : icon is IconData => icon !== null);
+    }
+
+    return { getIcon, searchIcons, getPopularIcons };
+}
+
+function rank([slug, title] : IndexEntry, needle : string) : number
+{
+    const name = title.toLowerCase();
+    if (slug === needle || name === needle) return 0;
+    if (slug.startsWith(needle) || name.startsWith(needle)) return 1;
+    return 2;
+}
+
+// One store per worker isolate; the loader is bound to the request that needs it.
+let currentEvent : H3Event | null = null;
+const store = createIconStore(async (file) =>
+{
+    if (!currentEvent)
+    {
         return null;
     }
-}
+    const response = await fetchAsset(currentEvent, `/icons/${file}`);
+    return response.ok ? response.json() : null;
+});
 
-/**
- * Search for icons by query string
- * @param query - Search term
- * @param limit - Maximum number of results (default 50)
- * @returns Array of matching icon data
- */
-export function searchIcons(query : string, limit : number = 50) : IconData[]
+/** The icon store, reading files through this request's assets binding. */
+export function useIcons(event : H3Event)
 {
-    if (!query || query.trim().length === 0)
-    {
-        return [];
-    }
-
-    const normalizedQuery = query.toLowerCase().trim();
-    const results : IconData[] = [];
-
-    // Iterate through all Simple Icons
-    for (const key of Object.keys(simpleIcons))
-    {
-        if (!key.startsWith("si"))
-        {
-            continue;
-        }
-
-        const icon = simpleIcons[key as keyof typeof simpleIcons];
-        
-        if (typeof icon !== "object" || !("title" in icon) || !("slug" in icon))
-        {
-            continue;
-        }
-
-        // Match against title or slug
-        if (
-            icon.title.toLowerCase().includes(normalizedQuery)
-            || icon.slug.toLowerCase().includes(normalizedQuery)
-        )
-        {
-            results.push({
-                slug: icon.slug,
-                title: icon.title,
-                hex: icon.hex,
-                path: icon.path,
-            });
-
-            if (results.length >= limit)
-            {
-                break;
-            }
-        }
-    }
-
-    return results;
-}
-
-/**
- * Get list of popular/featured icons
- * @param count - Number of icons to return
- * @returns Array of popular icon data
- */
-export function getPopularIcons(count : number = 20) : IconData[]
-{
-    // List of commonly used icons for badges
-    const popularSlugs = [
-        "react", "vue", "angular", "svelte",
-        "typescript", "javascript", "python", "java", "rust", "go",
-        "nodejs", "npm", "yarn", "pnpm",
-        "github", "gitlab", "bitbucket",
-        "docker", "kubernetes",
-        "aws", "googlecloud", "azure",
-        "webpack", "vite", "rollup",
-        "jest", "vitest", "cypress",
-        "eslint", "prettier",
-        "mongodb", "postgresql", "redis",
-    ];
-
-    const icons : IconData[] = [];
-
-    for (const slug of popularSlugs.slice(0, count))
-    {
-        const icon = getIcon(slug);
-        if (icon)
-        {
-            icons.push(icon);
-        }
-    }
-
-    return icons;
+    currentEvent = event;
+    return store;
 }
 
 /**
@@ -142,7 +138,7 @@ export function generateIconSVG(
     // Simple Icons use a 24x24 viewBox, we scale to desired size
     const scale = size / 24;
     const translateY = y - (size / 2); // Center vertically in the 35px height badge
-    
+
     return `<g transform="translate(${x}, ${translateY}) scale(${scale})">
         <path d="${iconPath}" fill="${color}" />
     </g>`;
