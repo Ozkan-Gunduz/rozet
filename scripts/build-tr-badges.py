@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Builds the static Turkish badges in public/badges/ from data/tr-badges.json.
+
+Text is converted to outlines (SVG paths), like the original For the Badge
+collection, so the badges look the same everywhere without web fonts.
+
+Needs Python 3 with fontTools (pip install fonttools) and the Roboto and
+Montserrat variable fonts from Google Fonts:
+
+    python3 scripts/build-tr-badges.py --roboto path/to/Roboto[wdth,wght].ttf \
+        --montserrat path/to/Montserrat[wght].ttf
+
+Labels are written in lower case in the JSON file and upper-cased with
+Turkish rules (i → İ, ı → I). Give a badge "display": [...] to set the exact
+text of each panel instead.
+"""
+import argparse
+import json
+import os
+from xml.sax.saxutils import escape
+
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
+from fontTools.ttLib import TTFont
+from fontTools.varLib import instancer
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HEIGHT = 35
+FONT_SIZE = 12
+LETTER_SPACING = 2
+PADDING = 14
+
+# panel font: (family, weight) — same defaults as the badge generator
+PANEL_FONTS = [("roboto", 600), ("montserrat", 900), ("roboto", 500)]
+
+
+def turkish_upper(text):
+    return text.replace("i", "İ").replace("ı", "I").upper()
+
+
+class Face:
+    def __init__(self, path, weight):
+        font = TTFont(path)
+        axes = {axis.axisTag for axis in font["fvar"].axes} if "fvar" in font else set()
+        location = {"wght": weight}
+        if "wdth" in axes:
+            location["wdth"] = 100
+        if axes:
+            font = instancer.instantiateVariableFont(font, location)
+        self.font = font
+        self.glyphs = font.getGlyphSet()
+        self.cmap = font.getBestCmap()
+        self.upem = font["head"].unitsPerEm
+        self.cap_height = getattr(font["OS/2"], "sCapHeight", 0) or int(self.upem * 0.7)
+
+    def glyph_name(self, char):
+        name = self.cmap.get(ord(char))
+        if name is None:
+            raise SystemExit(f"Font has no glyph for {char!r}")
+        return name
+
+    def measure(self, text):
+        scale = FONT_SIZE / self.upem
+        advance = sum(self.glyphs[self.glyph_name(c)].width * scale for c in text)
+        return advance + LETTER_SPACING * max(len(text) - 1, 0)
+
+    def outline(self, text, x, baseline):
+        scale = FONT_SIZE / self.upem
+        pen = SVGPathPen(self.glyphs, ntos=lambda n: f"{n:.2f}".rstrip("0").rstrip("."))
+        cursor = x
+        for char in text:
+            name = self.glyph_name(char)
+            glyph = self.glyphs[name]
+            # font units are y-up; SVG is y-down
+            glyph.draw(TransformPen(pen, (scale, 0, 0, -scale, cursor, baseline)))
+            cursor += glyph.width * scale + LETTER_SPACING
+        return pen.getCommands()
+
+
+def fmt(value):
+    return f"{value:.3f}".rstrip("0").rstrip(".")
+
+
+def build_badge(badge, faces):
+    texts = badge.get("display") or [turkish_upper(label) for label in badge["labels"]]
+    parts = []
+    x = 0.0
+    for index, text in enumerate(texts):
+        face = faces[PANEL_FONTS[index]]
+        width = face.measure(text) + PADDING * 2
+        baseline = HEIGHT / 2 + face.cap_height * FONT_SIZE / face.upem / 2
+        color = badge["colors"][index]
+        parts.append(f'  <rect x="{fmt(x)}" width="{fmt(width)}" height="{HEIGHT}" fill="{color}"/>')
+        path = face.outline(text, x + PADDING, baseline)
+        parts.append(f'  <path fill="{badge.get("textColor", "#FFFFFF")}" d="{path}"/>')
+        x += width
+
+    title = escape(badge["name"])
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{fmt(x)}" height="{HEIGHT}" '
+        f'viewBox="0 0 {fmt(x)} {HEIGHT}" role="img" aria-label="{title}" data-lang="tr">\n'
+        f"  <title>{title}</title>\n" + "\n".join(parts) + "\n</svg>\n"
+    )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--roboto", required=True)
+    parser.add_argument("--montserrat", required=True)
+    args = parser.parse_args()
+
+    paths = {"roboto": args.roboto, "montserrat": args.montserrat}
+    faces = {(family, weight): Face(paths[family], weight) for family, weight in set(PANEL_FONTS)}
+
+    with open(os.path.join(ROOT, "data", "tr-badges.json"), encoding="utf-8") as handle:
+        badges = json.load(handle)
+
+    out_dir = os.path.join(ROOT, "public", "badges")
+    for badge in badges:
+        svg = build_badge(badge, faces)
+        with open(os.path.join(out_dir, f"{badge['file']}.svg"), "w", encoding="utf-8") as handle:
+            handle.write(svg)
+    print(f"wrote {len(badges)} badges to public/badges/")
+
+
+if __name__ == "__main__":
+    main()

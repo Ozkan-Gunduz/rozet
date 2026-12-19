@@ -362,7 +362,7 @@ import { computed } from "vue";
 
 import { isMobileDevice } from "~/utils/deviceDetection";
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 
 const route = useRoute();
 
@@ -388,17 +388,32 @@ const isMobile = computed(() =>
     return false;
 });
 
-const featuredBadges = ref<Badge[]>([
+// Turkish home shows the Turkish collection; English home keeps the For the Badge classics
+const featuredTr : Badge[] = [
+    { name: "Boyoz yerken yapıldı", path: "/badges/boyoz-yerken-yapildi.svg" },
+    { name: "İzmir'de üretilmiştir", path: "/badges/izmirde-uretilmistir.svg" },
+    { name: "Çay ile derlendi", path: "/badges/cay-ile-derlendi.svg" },
+    { name: "Yapay zeka kullanılmadı (yalan)", path: "/badges/yapay-zeka-kullanilmadi-yalan.svg" },
+    { name: "Claude halletti, sağ olsun", path: "/badges/claude-halletti-sag-olsun.svg" },
+    { name: "Abi hangi prompt'la yaptın?", path: "/badges/abi-hangi-promptla-yaptin.svg" },
+    { name: "Token'ları bitirme pahasına yapıldı", path: "/badges/tokenlari-bitirme-pahasina-yapildi.svg" },
+    { name: "Cuma 17:59'da deploy edildi", path: "/badges/cuma-1759da-deploy-edildi.svg" },
+    { name: "Hol up!!!", path: "/badges/hol-up.svg" },
+];
+
+const featuredEn : Badge[] = [
     { name: "Built with Love", path: "/featured/featured-built-with-love.svg" },
     { name: "Compatibility Betamax", path: "/featured/featured-compatibility-betamax.svg" },
     { name: "Contains Cat Gifs", path: "/featured/featured-contains-cat-gifs.svg" },
     { name: "Gluten Free", path: "/featured/featured-gluten-free.svg" },
     { name: "Made with Crayons", path: "/featured/featured-made-with-crayons.svg" },
-    { name: "Oooo Kill Em", path: "/featured/featured-oooo-kill-em.svg" },
     { name: "Powered by Electricity", path: "/featured/featured-powered-by-electricity.svg" },
     { name: "Uses Badges", path: "/featured/featured-uses-badges.svg" },
     { name: "Uses HTML", path: "/featured/featured-uses-html.svg" },
-]);
+    { name: "Çay ile derlendi", path: "/badges/cay-ile-derlendi.svg" },
+];
+
+const featuredBadges = computed(() => (locale.value === "en" ? featuredEn : featuredTr));
 
 
 function downloadBadge(badge : Badge)

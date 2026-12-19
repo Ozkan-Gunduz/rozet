@@ -30,7 +30,13 @@ function generateBadgesManifest() {
     
     // Map to badge objects
     const badges = svgFiles.map(filename => {
-        const name = filename
+        // Badges with a readable <title> (the Turkish collection) keep it as their name;
+        // older badges have a slug title, so their name comes from the file name
+        const svg = fs.readFileSync(path.join(badgesDir, filename), 'utf8');
+        const title = svg.match(/<title>([^<]+)<\/title>/)?.[1]
+            ?.replace(/&amp;/g, '&').replace(/&apos;/g, "'").replace(/&quot;/g, '"');
+        const lang = /data-lang="tr"/.test(svg) ? 'tr' : 'en';
+        const name = title && /\s/.test(title) ? title : filename
             .replace('.svg', '')
             .split('-')
             .map(word => word.charAt(0).toUpperCase() + word.slice(1))
@@ -40,6 +46,7 @@ function generateBadgesManifest() {
             filename,
             path: `/badges/${filename}`,
             name,
+            lang,
         };
     });
     
@@ -51,6 +58,7 @@ export interface Badge {
     filename: string;
     path: string;
     name: string;
+    lang: 'tr' | 'en';
 }
 
 export const badges: Badge[] = ${JSON.stringify(badges, null, 4)};
