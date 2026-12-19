@@ -359,8 +359,18 @@
                     <!-- Right Panel: Preview -->
                     <div ref="previewPanelRef" class="preview-panel" :style="{ transform: `translateY(${previewOffset}px)` }">
                         <div class="preview-container">
+                            <!-- The badge exactly as the server draws it (text as outlines, same as the download) -->
+                            <img
+                                v-if="serverPreview"
+                                :src="serverPreview"
+                                :alt="previewAlt"
+                                class="badge-svg"
+                            >
+                            <!-- Instant local preview: shown until the server badge loads, and used for measuring -->
                             <svg
                                 ref="svgRef"
+                                :class="{ 'badge-measure': !!serverPreview }"
+                                :aria-hidden="serverPreview ? 'true' : undefined"
                                 xmlns="http://www.w3.org/2000/svg"
                                 :lang="badgeLang"
                                 :width="badgeWidth * badgeScale"
@@ -598,7 +608,7 @@
 
 <script setup lang="ts">
 import { downloadBadgePng, saveBlob } from '~/utils/badgePng';
-import { ref, computed, watch, nextTick, onMounted } from 'vue';
+import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue';
 import TextStyler from '~/components/TextStyler.vue';
 import IconPicker from '~/components/IconPicker.vue';
 import { transformBadgeText, parseBadgeLang, DEFAULT_BADGE_LANG } from '#shared/utils/badgeText';
@@ -1135,6 +1145,38 @@ function serverBadgePath(): string {
     const url = new URL(apiUrl.value, window.location.origin);
     return url.pathname + url.search;
 }
+
+// ---- server-rendered preview ----
+const serverPreview = ref<string | null>(null);
+const previewAlt = computed(() => [primaryLabel.value, secondaryLabel.value, panels.value === 3 ? tertiaryLabel.value : '']
+    .map(label => label.trim())
+    .filter(label => label !== '')
+    .join(' ') || 'badge');
+let previewTimer: ReturnType<typeof setTimeout> | undefined;
+let previewRequest = 0;
+
+/** Loads the server badge for the current settings and swaps it in once it has loaded (no flicker). */
+function refreshServerPreview() {
+    if (!import.meta.client) return;
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(() => {
+        const src = serverBadgePath();
+        const request = ++previewRequest;
+        const image = new Image();
+        image.onload = () => {
+            if (request === previewRequest) serverPreview.value = src;
+        };
+        image.onerror = () => {
+            // e.g. offline: fall back to the local preview
+            if (request === previewRequest) serverPreview.value = null;
+        };
+        image.src = src;
+    }, 200);
+}
+
+watch(apiUrl, refreshServerPreview);
+onMounted(refreshServerPreview);
+onBeforeUnmount(() => clearTimeout(previewTimer));
 
 async function downloadSVG() {
     if (!svgRef.value) return;
@@ -1765,6 +1807,7 @@ definePageMeta({
 }
 
 .preview-container {
+    position: relative;
     background: #fafafa;
     border: 1px solid #e5e5e5;
     border-radius: 8px;
@@ -1779,6 +1822,13 @@ definePageMeta({
     max-width: 100%;
     height: auto;
     filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.08));
+}
+
+/* kept in the page (not display: none) so getBBox() still measures it */
+.badge-measure {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
 }
 
 .account-callout {
