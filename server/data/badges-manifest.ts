@@ -64,6 +64,12 @@ export const badges: Badge[] = [
         "lang": "en"
     },
     {
+        "filename": "ataturkun-izindeyiz.svg",
+        "path": "/badges/ataturkun-izindeyiz.svg",
+        "name": "Atatürk'ün İzindeyiz",
+        "lang": "tr"
+    },
+    {
         "filename": "bende-calisiyordu.svg",
         "path": "/badges/bende-calisiyordu.svg",
         "name": "Bende çalışıyordu",
@@ -911,6 +917,6 @@ export const badges: Badge[] = [
     }
 ];
 
-export const count = 150;
+export const count = 151;
 
 export default { badges, count };

@@ -10,6 +10,8 @@ Montserrat variable fonts from Google Fonts:
     python3 scripts/build-tr-badges.py --roboto path/to/Roboto[wdth,wght].ttf \
         --montserrat path/to/Montserrat[wght].ttf
 
+A badge can start with an icon from data/icons/ ("icon": "ataturk-imza").
+
 Labels are written in lower case in the JSON file and upper-cased with
 Turkish rules (i → İ, ı → I). Give a badge "display": [...] to set the exact
 text of each panel instead.
@@ -17,6 +19,7 @@ text of each panel instead.
 import argparse
 import json
 import os
+import re
 from xml.sax.saxutils import escape
 
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -29,6 +32,9 @@ HEIGHT = 35
 FONT_SIZE = 12
 LETTER_SPACING = 2
 PADDING = 14
+
+ICON_HEIGHT = 25
+ICON_GAP = 8
 
 # panel font: (family, weight) — same defaults as the badge generator
 PANEL_FONTS = [("roboto", 600), ("montserrat", 900), ("roboto", 500)]
@@ -77,6 +83,17 @@ class Face:
         return pen.getCommands()
 
 
+def load_icon(name):
+    """Reads data/icons/<name>.svg: its path data and the bounding box of its points."""
+    with open(os.path.join(ROOT, "data", "icons", f"{name}.svg"), encoding="utf-8") as handle:
+        svg = handle.read()
+    d = re.search(r'\sd="([^"]+)"', svg).group(1)
+    # the icon files use absolute commands only, so the points bound the shape
+    numbers = [float(n) for n in re.findall(r"-?\d+(?:\.\d+)?", d)]
+    xs, ys = numbers[0::2], numbers[1::2]
+    return d, (min(xs), min(ys), max(xs), max(ys))
+
+
 def fmt(value):
     return f"{value:.3f}".rstrip("0").rstrip(".")
 
@@ -85,14 +102,26 @@ def build_badge(badge, faces):
     texts = badge.get("display") or [turkish_upper(label) for label in badge["labels"]]
     parts = []
     x = 0.0
+    text_color = badge.get("textColor", "#FFFFFF")
     for index, text in enumerate(texts):
         face = faces[PANEL_FONTS[index]]
-        width = face.measure(text) + PADDING * 2
+        icon_width = 0.0
+        icon_svg = ""
+        if index == 0 and badge.get("icon"):
+            d, (x0, y0, x1, y1) = load_icon(badge["icon"])
+            scale = ICON_HEIGHT / (y1 - y0)
+            icon_width = (x1 - x0) * scale + ICON_GAP
+            tx = x + PADDING - x0 * scale
+            ty = (HEIGHT - ICON_HEIGHT) / 2 - y0 * scale
+            icon_svg = f'  <path fill="{text_color}" transform="translate({fmt(tx)} {fmt(ty)}) scale({scale:.5f})" d="{d}"/>'
+        width = icon_width + face.measure(text) + PADDING * 2
         baseline = HEIGHT / 2 + face.cap_height * FONT_SIZE / face.upem / 2
         color = badge["colors"][index]
         parts.append(f'  <rect x="{fmt(x)}" width="{fmt(width)}" height="{HEIGHT}" fill="{color}"/>')
-        path = face.outline(text, x + PADDING, baseline)
-        parts.append(f'  <path fill="{badge.get("textColor", "#FFFFFF")}" d="{path}"/>')
+        if icon_svg:
+            parts.append(icon_svg)
+        path = face.outline(text, x + PADDING + icon_width, baseline)
+        parts.append(f'  <path fill="{text_color}" d="{path}"/>')
         x += width
 
     title = escape(badge["name"])

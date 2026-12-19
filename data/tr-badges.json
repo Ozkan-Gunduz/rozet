@@ -1,18 +1,211 @@
 [
-    { "file": "boyoz-yerken-yapildi", "name": "Boyoz yerken yapıldı", "labels": ["boyoz yerken", "yapıldı"], "colors": ["#C8102E", "#D97706"] },
-    { "file": "izmirde-uretilmistir", "name": "İzmir'de üretilmiştir", "labels": ["izmir'de", "üretilmiştir"], "colors": ["#0B3D91", "#1F8FD8"] },
-    { "file": "hol-up", "name": "Hol up!!!", "labels": ["hol", "up!!!"], "colors": ["#111827", "#E30A17"] },
-    { "file": "yapay-zeka-kullanilmadi-yalan", "name": "Yapay zeka kullanılmadı (yalan)", "labels": ["yapay zeka", "kullanılmadı", "(yalan)"], "colors": ["#4B5563", "#16A34A", "#DC2626"] },
-    { "file": "claude-halletti-sag-olsun", "name": "Claude halletti, sağ olsun", "labels": ["claude halletti", "sağ olsun"], "colors": ["#C15F3C", "#3F3A36"] },
-    { "file": "abi-hangi-promptla-yaptin", "name": "Abi hangi prompt'la yaptın?", "labels": ["abi hangi", "prompt'la yaptın?"], "colors": ["#6D28D9", "#8B5CF6"] },
-    { "file": "tokenlari-bitirme-pahasina-yapildi", "name": "Token'ları bitirme pahasına yapıldı", "labels": ["token'ları bitirme", "pahasına yapıldı"], "colors": ["#B91C1C", "#1F2937"] },
-    { "file": "cay-ile-derlendi", "name": "Çay ile derlendi", "labels": ["çay ile", "derlendi"], "colors": ["#E30A17", "#1F2937"] },
-    { "file": "cuma-1759da-deploy-edildi", "name": "Cuma 17:59'da deploy edildi", "labels": ["cuma 17:59'da", "deploy edildi"], "colors": ["#D97706", "#92400E"] },
-    { "file": "mesai-disinda-yazildi", "name": "Mesai dışında yazıldı", "labels": ["mesai", "dışında", "yazıldı"], "colors": ["#1E3A8A", "#2563EB", "#3B82F6"] },
-    { "file": "hemen-bakiyorum-abi", "name": "Hemen bakıyorum abi", "labels": ["hemen", "bakıyorum abi"], "colors": ["#115E59", "#0D9488"] },
-    { "file": "bende-calisiyordu", "name": "Bende çalışıyordu", "labels": ["bende", "çalışıyordu"], "colors": ["#374151", "#059669"] },
-    { "file": "yarin-bakariz", "name": "Yarın bakarız", "labels": ["yarın", "bakarız"], "colors": ["#4B5563", "#6B7280"] },
-    { "file": "prodda-test-edildi", "name": "Prod'da test edildi", "labels": ["prod'da", "test edildi"], "colors": ["#7F1D1D", "#DC2626"] },
-    { "file": "kahve-yok-cay-var", "name": "Kahve yok, çay var", "labels": ["kahve yok", "çay var"], "colors": ["#78350F", "#E30A17"] },
-    { "file": "stack-overflowdan-kopyalandi", "name": "Stack Overflow'dan kopyalandı", "labels": ["stack overflow'dan", "kopyalandı"], "colors": ["#E8701A", "#222426"] }
+    {
+        "file": "ataturkun-izindeyiz",
+        "name": "Atatürk'ün İzindeyiz",
+        "labels": [
+            "atatürk'ün",
+            "izindeyiz"
+        ],
+        "colors": [
+            "#E30A17",
+            "#A50010"
+        ],
+        "icon": "ataturk-imza"
+    },
+    {
+        "file": "boyoz-yerken-yapildi",
+        "name": "Boyoz yerken yapıldı",
+        "labels": [
+            "boyoz yerken",
+            "yapıldı"
+        ],
+        "colors": [
+            "#C8102E",
+            "#D97706"
+        ]
+    },
+    {
+        "file": "izmirde-uretilmistir",
+        "name": "İzmir'de üretilmiştir",
+        "labels": [
+            "izmir'de",
+            "üretilmiştir"
+        ],
+        "colors": [
+            "#0B3D91",
+            "#1F8FD8"
+        ]
+    },
+    {
+        "file": "hol-up",
+        "name": "Hol up!!!",
+        "labels": [
+            "hol",
+            "up!!!"
+        ],
+        "colors": [
+            "#111827",
+            "#E30A17"
+        ]
+    },
+    {
+        "file": "yapay-zeka-kullanilmadi-yalan",
+        "name": "Yapay zeka kullanılmadı (yalan)",
+        "labels": [
+            "yapay zeka",
+            "kullanılmadı",
+            "(yalan)"
+        ],
+        "colors": [
+            "#4B5563",
+            "#16A34A",
+            "#DC2626"
+        ]
+    },
+    {
+        "file": "claude-halletti-sag-olsun",
+        "name": "Claude halletti, sağ olsun",
+        "labels": [
+            "claude halletti",
+            "sağ olsun"
+        ],
+        "colors": [
+            "#C15F3C",
+            "#3F3A36"
+        ]
+    },
+    {
+        "file": "abi-hangi-promptla-yaptin",
+        "name": "Abi hangi prompt'la yaptın?",
+        "labels": [
+            "abi hangi",
+            "prompt'la yaptın?"
+        ],
+        "colors": [
+            "#6D28D9",
+            "#8B5CF6"
+        ]
+    },
+    {
+        "file": "tokenlari-bitirme-pahasina-yapildi",
+        "name": "Token'ları bitirme pahasına yapıldı",
+        "labels": [
+            "token'ları bitirme",
+            "pahasına yapıldı"
+        ],
+        "colors": [
+            "#B91C1C",
+            "#1F2937"
+        ]
+    },
+    {
+        "file": "cay-ile-derlendi",
+        "name": "Çay ile derlendi",
+        "labels": [
+            "çay ile",
+            "derlendi"
+        ],
+        "colors": [
+            "#E30A17",
+            "#1F2937"
+        ]
+    },
+    {
+        "file": "cuma-1759da-deploy-edildi",
+        "name": "Cuma 17:59'da deploy edildi",
+        "labels": [
+            "cuma 17:59'da",
+            "deploy edildi"
+        ],
+        "colors": [
+            "#D97706",
+            "#92400E"
+        ]
+    },
+    {
+        "file": "mesai-disinda-yazildi",
+        "name": "Mesai dışında yazıldı",
+        "labels": [
+            "mesai",
+            "dışında",
+            "yazıldı"
+        ],
+        "colors": [
+            "#1E3A8A",
+            "#2563EB",
+            "#3B82F6"
+        ]
+    },
+    {
+        "file": "hemen-bakiyorum-abi",
+        "name": "Hemen bakıyorum abi",
+        "labels": [
+            "hemen",
+            "bakıyorum abi"
+        ],
+        "colors": [
+            "#115E59",
+            "#0D9488"
+        ]
+    },
+    {
+        "file": "bende-calisiyordu",
+        "name": "Bende çalışıyordu",
+        "labels": [
+            "bende",
+            "çalışıyordu"
+        ],
+        "colors": [
+            "#374151",
+            "#059669"
+        ]
+    },
+    {
+        "file": "yarin-bakariz",
+        "name": "Yarın bakarız",
+        "labels": [
+            "yarın",
+            "bakarız"
+        ],
+        "colors": [
+            "#4B5563",
+            "#6B7280"
+        ]
+    },
+    {
+        "file": "prodda-test-edildi",
+        "name": "Prod'da test edildi",
+        "labels": [
+            "prod'da",
+            "test edildi"
+        ],
+        "colors": [
+            "#7F1D1D",
+            "#DC2626"
+        ]
+    },
+    {
+        "file": "kahve-yok-cay-var",
+        "name": "Kahve yok, çay var",
+        "labels": [
+            "kahve yok",
+            "çay var"
+        ],
+        "colors": [
+            "#78350F",
+            "#E30A17"
+        ]
+    },
+    {
+        "file": "stack-overflowdan-kopyalandi",
+        "name": "Stack Overflow'dan kopyalandı",
+        "labels": [
+            "stack overflow'dan",
+            "kopyalandı"
+        ],
+        "colors": [
+            "#E8701A",
+            "#222426"
+        ]
+    }
 ]

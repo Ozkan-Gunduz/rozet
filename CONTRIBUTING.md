@@ -32,7 +32,7 @@ pip install fonttools
 python3 scripts/build-tr-badges.py --roboto "Roboto[wdth,wght].ttf" --montserrat "Montserrat[wght].ttf"
 ```
 
-Fontlar Google Fonts'tan (Roboto ve Montserrat, değişken font dosyaları). Metinler SVG yoluna çevrildiği için rozetler her yerde aynı görünür.
+Fontlar Google Fonts'tan (Roboto ve Montserrat, değişken font dosyaları). Bir rozetin başına `data/icons/` içindeki bir ikonu koymak için satıra `"icon": "dosya-adı"` ekle (ör. `ataturk-imza`). Metinler SVG yoluna çevrildiği için rozetler her yerde aynı görünür.
 
 **Diğer rozetler:** SVG dosyasını `public/badges/` içine koy. Her iki durumda da `npm run build` sırasında `server/data/badges-manifest.ts` kendiliğinden güncellenir.
 

@@ -390,6 +390,7 @@ const isMobile = computed(() =>
 
 // Turkish home shows the Turkish collection; English home keeps the For the Badge classics
 const featuredTr : Badge[] = [
+    { name: "Atatürk'ün İzindeyiz", path: "/badges/ataturkun-izindeyiz.svg" },
     { name: "Boyoz yerken yapıldı", path: "/badges/boyoz-yerken-yapildi.svg" },
     { name: "İzmir'de üretilmiştir", path: "/badges/izmirde-uretilmistir.svg" },
     { name: "Çay ile derlendi", path: "/badges/cay-ile-derlendi.svg" },

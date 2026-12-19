@@ -269,13 +269,22 @@ const filteredBadges = computed(() =>
     );
 });
 
+const PINNED_TR = ["ataturkun-izindeyiz.svg"];
+
 const sortedOfficialBadges = computed(() =>
 {
-    // On the Turkish site the Turkish collection comes first
+    // On the Turkish site the Turkish collection comes first, led by the pinned badges
     const preferred = locale.value === "en" ? "en" : "tr";
     return [...filteredBadges.value].sort((a, b) =>
     {
-        const rank = (badge : Badge) => (badge.lang === preferred ? 0 : 1);
+        const rank = (badge : Badge) =>
+        {
+            if (preferred === "tr" && PINNED_TR.includes(badge.filename))
+            {
+                return -1;
+            }
+            return badge.lang === preferred ? 0 : 1;
+        };
         return rank(a) - rank(b) || a.name.localeCompare(b.name, locale.value);
     });
 });
