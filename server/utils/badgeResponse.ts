@@ -5,6 +5,7 @@ import { charWidthFactor, escapeXml, parseBadgeLang, transformBadgeText } from "
 import type { BadgeLang } from "../../shared/utils/badgeText";
 import { BADGE_DEFAULTS, normaliseColor } from "../../shared/utils/badgeDefaults";
 import { generateIconSVG, getIcon } from "./icons";
+import { outlineText } from "./textOutline";
 
 interface BadgeConfig {
     panels: number;
@@ -139,7 +140,14 @@ function buildTextShadowFilter(
     </filter>`;
 }
 
-function buildTextAttributes(
+/**
+ * The text of one panel. Drawn as outlines (a <path>) whenever the bundled
+ * fonts cover it, so it looks the same without web fonts: in <img> tags,
+ * Confluence, mail clients and PNG exports. Falls back to <text> for
+ * italic, decorated or small-caps text and for characters without a glyph.
+ */
+function buildText(
+    text : string,
     x : number,
     y : number,
     fontSize : number,
@@ -156,12 +164,23 @@ function buildTextAttributes(
     shadowFilterId : string
 ) : string
 {
-    const style = buildTextStyle(textTransform, textDecoration, fontStyle);
     const rotationTransform = rotation !== 0 ? ` transform="rotate(${rotation} ${x} ${y})"` : "";
     const filter = shadowFilterId ? ` filter="url(#${shadowFilterId})"` : "";
+    const opacityAttr = opacity !== 1 ? ` fill-opacity="${opacity}"` : "";
+
+    const plain = (!textDecoration || textDecoration === "none")
+        && (!fontStyle || fontStyle === "normal")
+        && (!fontVariant || fontVariant === "normal");
+    const outline = plain ? outlineText(text, fontFamily, fontWeight, fontSize, letterSpacing) : null;
+    if (outline)
+    {
+        const d = outline.path(x, y);
+        return d ? `<path d="${d}" fill="${fill}"${opacityAttr}${rotationTransform}${filter} />` : "";
+    }
+
+    const style = buildTextStyle(textTransform, textDecoration, fontStyle);
     const fontVariantAttr = fontVariant !== "normal" ? ` font-variant="${fontVariant}"` : "";
-    
-    return `x="${x}" y="${y}" dy="0.35em" font-size="${fontSize}" font-family="${fontFamily}, sans-serif" fill="${fill}" text-anchor="middle" letter-spacing="${letterSpacing}" font-weight="${fontWeight}" fill-opacity="${opacity}"${fontVariantAttr}${rotationTransform}${filter}${style ? ` style="${style}"` : ""}`;
+    return `<text x="${x}" y="${y}" dy="0.35em" font-size="${fontSize}" font-family="${fontFamily}, sans-serif" fill="${fill}" text-anchor="middle" letter-spacing="${letterSpacing}" font-weight="${fontWeight}" fill-opacity="${opacity}"${fontVariantAttr}${rotationTransform}${filter}${style ? ` style="${style}"` : ""}>${escapeXml(text)}</text>`;
 }
 
 function calculateTextWidth(
@@ -172,7 +191,13 @@ function calculateTextWidth(
     fontFamily : string = "Roboto"
 ) : number
 {
-    // More accurate text width calculation based on font metrics
+    const outline = outlineText(text, fontFamily, fontWeight, fontSize, letterSpacing);
+    if (outline)
+    {
+        return outline.width;
+    }
+
+    // Estimate for text the bundled fonts do not cover
     // This approximates browser rendering with per-character width estimation
     
     // Base character width ratios (relative to font size)
@@ -323,7 +348,10 @@ function generateSVG(config : BadgeConfig) : string
     // Remove undefined values
     Object.keys(metadata).forEach(key => metadata[key as keyof typeof metadata] === undefined && delete metadata[key as keyof typeof metadata]);
 
-    let svg = `<svg xmlns="http://www.w3.org/2000/svg" lang="${config.lang}" width="${scaledWidth}" height="${scaledHeight}" viewBox="0 0 ${totalWidth} ${badgeHeight}">`;
+    // Text is drawn as outlines, so screen readers get it from the title
+    const title = escapeXml([transformedPrimaryText, transformedSecondaryText, transformedTertiaryText]
+        .filter(text => text !== "").join(" "));
+    let svg = `<svg xmlns="http://www.w3.org/2000/svg" lang="${config.lang}" width="${scaledWidth}" height="${scaledHeight}" viewBox="0 0 ${totalWidth} ${badgeHeight}" role="img" aria-label="${title}"><title>${title}</title>`;
     
     // Add scale group if scale is not 1
     const needsScaleGroup = scale !== 1;
@@ -408,39 +436,39 @@ function generateSVG(config : BadgeConfig) : string
             
             svg += generateIconSVG(iconData.path, iconX, 17.5, primaryIconSize, iconColor);
             const primaryShadowFilterId = primaryShadowFilter ? "primaryShadow" : "";
-            const primaryAttrs = buildTextAttributes(
-                (primaryWidth / 2) + textOffset, 17.5, primaryFontSize, primaryFontFamily,
+            const primaryText = buildText(
+                transformedPrimaryText, (primaryWidth / 2) + textOffset, 17.5, primaryFontSize, primaryFontFamily,
                 config.primaryTextColor, primaryLetterSpacing, primaryFontWeight,
                 config.primaryTextTransform || DEFAULTS.primaryTextTransform,
                 primaryTextDecoration, primaryFontStyle,
                 primaryTextRotation, primaryTextOpacity, primaryFontVariant, primaryShadowFilterId
             );
-            svg += `<text ${primaryAttrs}>${escapeXml(transformedPrimaryText)}</text>`;
+            svg += primaryText;
         }
         else
         {
             const primaryShadowFilterId = primaryShadowFilter ? "primaryShadow" : "";
-            const primaryAttrs = buildTextAttributes(
-                primaryWidth / 2, 17.5, primaryFontSize, primaryFontFamily,
+            const primaryText = buildText(
+                transformedPrimaryText, primaryWidth / 2, 17.5, primaryFontSize, primaryFontFamily,
                 config.primaryTextColor, primaryLetterSpacing, primaryFontWeight,
                 config.primaryTextTransform || DEFAULTS.primaryTextTransform,
                 primaryTextDecoration, primaryFontStyle,
                 primaryTextRotation, primaryTextOpacity, primaryFontVariant, primaryShadowFilterId
             );
-            svg += `<text ${primaryAttrs}>${escapeXml(transformedPrimaryText)}</text>`;
+            svg += primaryText;
         }
     }
     else
     {
         const primaryShadowFilterId = primaryShadowFilter ? "primaryShadow" : "";
-        const primaryAttrs = buildTextAttributes(
-            primaryWidth / 2, 17.5, primaryFontSize, primaryFontFamily,
+        const primaryText = buildText(
+            transformedPrimaryText, primaryWidth / 2, 17.5, primaryFontSize, primaryFontFamily,
             config.primaryTextColor, primaryLetterSpacing, primaryFontWeight,
             config.primaryTextTransform || DEFAULTS.primaryTextTransform,
             primaryTextDecoration, primaryFontStyle,
             primaryTextRotation, primaryTextOpacity, primaryFontVariant, primaryShadowFilterId
         );
-        svg += `<text ${primaryAttrs}>${escapeXml(transformedPrimaryText)}</text>`;
+        svg += primaryText;
     }
 
     // Secondary icon and text
@@ -462,39 +490,39 @@ function generateSVG(config : BadgeConfig) : string
             
             svg += generateIconSVG(iconData.path, iconX, 17.5, secondaryIconSize, iconColor);
             const secondaryShadowFilterId = secondaryShadowFilter ? "secondaryShadow" : "";
-            const secondaryAttrs = buildTextAttributes(
-                primaryWidth + (secondaryWidth / 2) + textOffset, 17.5, secondaryFontSize, secondaryFontFamily,
+            const secondaryText = buildText(
+                transformedSecondaryText, primaryWidth + (secondaryWidth / 2) + textOffset, 17.5, secondaryFontSize, secondaryFontFamily,
                 config.secondaryTextColor, secondaryLetterSpacing, secondaryFontWeight,
                 config.secondaryTextTransform || DEFAULTS.secondaryTextTransform,
                 secondaryTextDecoration, secondaryFontStyle,
                 secondaryTextRotation, secondaryTextOpacity, secondaryFontVariant, secondaryShadowFilterId
             );
-            svg += `<text ${secondaryAttrs}>${escapeXml(transformedSecondaryText)}</text>`;
+            svg += secondaryText;
         }
         else
         {
             const secondaryShadowFilterId = secondaryShadowFilter ? "secondaryShadow" : "";
-            const secondaryAttrs = buildTextAttributes(
-                primaryWidth + secondaryWidth / 2, 17.5, secondaryFontSize, secondaryFontFamily,
+            const secondaryText = buildText(
+                transformedSecondaryText, primaryWidth + secondaryWidth / 2, 17.5, secondaryFontSize, secondaryFontFamily,
                 config.secondaryTextColor, secondaryLetterSpacing, secondaryFontWeight,
                 config.secondaryTextTransform || DEFAULTS.secondaryTextTransform,
                 secondaryTextDecoration, secondaryFontStyle,
                 secondaryTextRotation, secondaryTextOpacity, secondaryFontVariant, secondaryShadowFilterId
             );
-            svg += `<text ${secondaryAttrs}>${escapeXml(transformedSecondaryText)}</text>`;
+            svg += secondaryText;
         }
     }
     else
     {
         const secondaryShadowFilterId = secondaryShadowFilter ? "secondaryShadow" : "";
-        const secondaryAttrs = buildTextAttributes(
-            primaryWidth + secondaryWidth / 2, 17.5, secondaryFontSize, secondaryFontFamily,
+        const secondaryText = buildText(
+            transformedSecondaryText, primaryWidth + secondaryWidth / 2, 17.5, secondaryFontSize, secondaryFontFamily,
             config.secondaryTextColor, secondaryLetterSpacing, secondaryFontWeight,
             config.secondaryTextTransform || DEFAULTS.secondaryTextTransform,
             secondaryTextDecoration, secondaryFontStyle,
             secondaryTextRotation, secondaryTextOpacity, secondaryFontVariant, secondaryShadowFilterId
         );
-        svg += `<text ${secondaryAttrs}>${escapeXml(transformedSecondaryText)}</text>`;
+        svg += secondaryText;
     }
 
     // Tertiary icon and text (if applicable)
@@ -518,39 +546,39 @@ function generateSVG(config : BadgeConfig) : string
                 
                 svg += generateIconSVG(iconData.path, iconX, 17.5, tertiaryIconSize, iconColor);
                 const tertiaryShadowFilterId = tertiaryShadowFilter ? "tertiaryShadow" : "";
-                const tertiaryAttrs = buildTextAttributes(
-                    primaryWidth + secondaryWidth + (tertiaryWidth / 2) + textOffset, 17.5, tertiaryFontSize, tertiaryFontFamily,
+                const tertiaryText = buildText(
+                    transformedTertiaryText, primaryWidth + secondaryWidth + (tertiaryWidth / 2) + textOffset, 17.5, tertiaryFontSize, tertiaryFontFamily,
                     config.tertiaryTextColor, tertiaryLetterSpacing, tertiaryFontWeight,
                     config.tertiaryTextTransform || DEFAULTS.tertiaryTextTransform,
                     tertiaryTextDecoration, tertiaryFontStyle,
                     tertiaryTextRotation, tertiaryTextOpacity, tertiaryFontVariant, tertiaryShadowFilterId
                 );
-                svg += `<text ${tertiaryAttrs}>${escapeXml(transformedTertiaryText)}</text>`;
+                svg += tertiaryText;
             }
             else
             {
                 const tertiaryShadowFilterId = tertiaryShadowFilter ? "tertiaryShadow" : "";
-                const tertiaryAttrs = buildTextAttributes(
-                    primaryWidth + secondaryWidth + tertiaryWidth / 2, 17.5, tertiaryFontSize, tertiaryFontFamily,
+                const tertiaryText = buildText(
+                    transformedTertiaryText, primaryWidth + secondaryWidth + tertiaryWidth / 2, 17.5, tertiaryFontSize, tertiaryFontFamily,
                     config.tertiaryTextColor, tertiaryLetterSpacing, tertiaryFontWeight,
                     config.tertiaryTextTransform || DEFAULTS.tertiaryTextTransform,
                     tertiaryTextDecoration, tertiaryFontStyle,
                     tertiaryTextRotation, tertiaryTextOpacity, tertiaryFontVariant, tertiaryShadowFilterId
                 );
-                svg += `<text ${tertiaryAttrs}>${escapeXml(transformedTertiaryText)}</text>`;
+                svg += tertiaryText;
             }
         }
         else
         {
             const tertiaryShadowFilterId = tertiaryShadowFilter ? "tertiaryShadow" : "";
-            const tertiaryAttrs = buildTextAttributes(
-                primaryWidth + secondaryWidth + tertiaryWidth / 2, 17.5, tertiaryFontSize, tertiaryFontFamily,
+            const tertiaryText = buildText(
+                transformedTertiaryText, primaryWidth + secondaryWidth + tertiaryWidth / 2, 17.5, tertiaryFontSize, tertiaryFontFamily,
                 config.tertiaryTextColor, tertiaryLetterSpacing, tertiaryFontWeight,
                 config.tertiaryTextTransform || DEFAULTS.tertiaryTextTransform,
                 tertiaryTextDecoration, tertiaryFontStyle,
                 tertiaryTextRotation, tertiaryTextOpacity, tertiaryFontVariant, tertiaryShadowFilterId
             );
-            svg += `<text ${tertiaryAttrs}>${escapeXml(transformedTertiaryText)}</text>`;
+            svg += tertiaryText;
         }
     }
 

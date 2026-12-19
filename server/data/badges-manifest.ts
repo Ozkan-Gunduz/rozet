@@ -711,12 +711,6 @@ export const badges: Badge[] = [
         }
     },
     {
-        "filename": "eicar-antivirus-test-string.svg",
-        "path": "/badges/eicar-antivirus-test-string.svg",
-        "name": "Eicar Antivirus Test String",
-        "lang": "en"
-    },
-    {
         "filename": "elixir-ile-yapildi.svg",
         "path": "/badges/elixir-ile-yapildi.svg",
         "name": "Elixir ile yapıldı",
@@ -3148,6 +3142,6 @@ export const badges: Badge[] = [
     }
 ];
 
-export const count = 218;
+export const count = 217;
 
 export default { badges, count };
