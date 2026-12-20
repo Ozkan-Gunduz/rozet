@@ -41,7 +41,7 @@
 
 - **Türkçe doğru büyür.** `kod inceleme` → `KOD İNCELEME`, `ışık` → `IŞIK`. İngilizce metin ve marka adları (`Spring Boot`, `GitHub`) için İngilizce kurallar.
 - **Her yerde aynı görünür.** Yazılar font yerine çizgi olarak çizilir: GitHub, Confluence, Outlook imzası, Teams ya da PNG; fark etmez.
-- **Hazır koleksiyon.** Yüzlerce rozet; Türkçe yazılımcı klasikleri ve 47 teknoloji için *Made with X* / *X ile yapıldı* serisi. Renklerini kartın üstünde değiştir ya da oluşturucuda kendi rozetini türet.
+- **Hazır koleksiyon.** Yüzlerce rozet; Türkçe yazılımcı klasikleri ve 48 teknoloji için *Made with X* / *X ile yapıldı* serisi. Renklerini kartın üstünde değiştir ya da oluşturucuda kendi rozetini türet.
 - **PNG indir.** SVG kabul etmeyen yerler için tek tık.
 - **Kısa URL.** Rozetin adresi okunabilir kalır.
 
@@ -85,7 +85,7 @@ Nuxt 4 ile yazıldı, Cloudflare Workers üzerinde çalışır. Rozet eklemek ve
 
 - **Casing that knows its languages.** Turkish text gets Turkish capitals (`ışık` → `IŞIK`), English text and brand names (`Spring Boot`, `GitHub`) get English ones.
 - **Looks the same everywhere.** Text is drawn as outlines, not fonts: GitHub, Confluence, Outlook signatures, Teams or a PNG.
-- **A ready-made collection.** Hundreds of badges, including a *Made with X* series for 47 technologies. Recolour any of them right on the card, or open it in the generator and make it your own.
+- **A ready-made collection.** Hundreds of badges, including a *Made with X* series for 48 technologies. Recolour any of them right on the card, or open it in the generator and make it your own.
 - **PNG download.** One click for places that don't take SVG.
 - **Short URLs.** Badge links you can actually read.
 

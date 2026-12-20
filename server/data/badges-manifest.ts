@@ -2261,6 +2261,27 @@ export const badges: Badge[] = [
         }
     },
     {
+        "filename": "made-with-turkishc.svg",
+        "path": "/badges/made-with-turkishc.svg",
+        "name": "Made with TurkishC",
+        "lang": "en",
+        "recipe": {
+            "labels": [
+                "made with",
+                "TurkishC"
+            ],
+            "colors": [
+                "#B01414",
+                "#1F2937"
+            ],
+            "textColors": [
+                "#FFFFFF",
+                "#FFFFFF"
+            ],
+            "lang": "en"
+        }
+    },
+    {
         "filename": "made-with-typescript.svg",
         "path": "/badges/made-with-typescript.svg",
         "name": "Made with TypeScript",
@@ -3043,6 +3064,27 @@ export const badges: Badge[] = [
         }
     },
     {
+        "filename": "turkishc-ile-yapildi.svg",
+        "path": "/badges/turkishc-ile-yapildi.svg",
+        "name": "TurkishC ile yapıldı",
+        "lang": "tr",
+        "recipe": {
+            "labels": [
+                "TurkishC ile",
+                "yapıldı"
+            ],
+            "colors": [
+                "#1F2937",
+                "#B01414"
+            ],
+            "textColors": [
+                "#FFFFFF",
+                "#FFFFFF"
+            ],
+            "lang": "tr"
+        }
+    },
+    {
         "filename": "typescript-ile-yapildi.svg",
         "path": "/badges/typescript-ile-yapildi.svg",
         "name": "TypeScript ile yapıldı",
@@ -3230,6 +3272,6 @@ export const badges: Badge[] = [
     }
 ];
 
-export const count = 221;
+export const count = 223;
 
 export default { badges, count };
