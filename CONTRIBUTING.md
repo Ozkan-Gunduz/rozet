@@ -32,7 +32,7 @@ pip install fonttools
 python3 scripts/build-badges.py --roboto "Roboto[wdth,wght].ttf" --montserrat "Montserrat[wght].ttf"
 ```
 
-Fontlar Google Fonts'tan (Roboto ve Montserrat, değişken font dosyaları). Bir rozetin başına `data/icons/` içindeki bir ikonu koymak için satıra `"icon": "dosya-adı"` ekle (ör. `ataturk-imza`). Metinler SVG yoluna çevrildiği için rozetler her yerde aynı görünür.
+Fontlar Google Fonts'tan (Roboto ve Montserrat, değişken font dosyaları). Bir rozetin başına `data/icons/` içindeki bir ikonu koymak için satıra `"icon": "dosya-adı"` ekle (ör. `ataturk-imza`). Logo kendi renkleriyle çizilsin istersen `"iconColors": "original"` da ekle (ör. `turkishc`); koleksiyonda renk değiştirince logo olduğu gibi kalır. Metinler SVG yoluna çevrildiği için rozetler her yerde aynı görünür.
 
 **Dinamik rozetlerin font çizgileri:** `/b/...` ve `/api/badges/generate` rozetleri metni `server/data/fontOutlines.ts` içindeki Roboto/Montserrat çizgileriyle çizer (Outlook, Teams, Confluence ve PNG çıktısında aynı görünsün diye). Desteklenen karakterleri ya da ağırlıkları değiştirirsen dosyayı yeniden üret:
 

@@ -15,6 +15,9 @@ Icons:
   "iconSlug": "springboot"      a Simple Icons icon (needs `npm install`,
                                 or --simple-icons path/to/icons)
   "iconPanel": 1                which panel gets the icon (default 0)
+  "iconColors": "original"      draw a data/icons logo in its own colours
+                                (all its paths) instead of the text colour;
+                                recolouring the badge leaves it as it is
 
 "textColors": [...] sets the text and icon colour of each panel (default white).
 
@@ -43,6 +46,7 @@ PADDING = 14
 
 ICON_HEIGHT = 25        # data/icons files (wide signature)
 SIMPLE_ICON_SIZE = 16   # Simple Icons (24x24 view box)
+LOGO_HEIGHT = 22        # data/icons logos drawn in their own colours
 ICON_GAP = 8
 DATA_FILES = ["tr-badges.json", "made-with.json"]
 
@@ -104,6 +108,21 @@ def load_icon(name):
     return d, (min(xs), min(ys), max(xs), max(ys))
 
 
+def load_logo(name):
+    """Reads every path of data/icons/<name>.svg with its fill, and their bounding box."""
+    with open(os.path.join(ROOT, "data", "icons", f"{name}.svg"), encoding="utf-8") as handle:
+        svg = handle.read()
+    shapes = []
+    for attrs in re.findall(r"<path\s([^>]*)/?>", svg):
+        d = re.search(r'\bd="([^"]+)"', attrs).group(1)
+        fill = re.search(r'\bfill="(#[0-9A-Fa-f]{3,8})"', attrs)
+        rule = re.search(r'\bfill-rule="(\w+)"', attrs)
+        shapes.append((d, fill.group(1) if fill else "#000000", rule.group(1) if rule else "nonzero"))
+    numbers = [float(n) for d, _, _ in shapes for n in re.findall(r"-?\d+(?:\.\d+)?", d)]
+    xs, ys = numbers[0::2], numbers[1::2]
+    return shapes, (min(xs), min(ys), max(xs), max(ys))
+
+
 def load_simple_icon(slug, icons_dir):
     """A Simple Icons icon: its path data and its 24x24 view box."""
     with open(os.path.join(icons_dir, f"{slug}.svg"), encoding="utf-8") as handle:
@@ -127,7 +146,11 @@ def build_badge(badge, faces, icons_dir):
         icon_width = 0.0
         icon_svg = ""
         if index == icon_panel and (badge.get("icon") or badge.get("iconSlug")):
-            if badge.get("icon"):
+            original_colors = badge.get("iconColors") == "original"
+            if badge.get("icon") and original_colors:
+                shapes, (x0, y0, x1, y1) = load_logo(badge["icon"])
+                height = LOGO_HEIGHT
+            elif badge.get("icon"):
                 d, (x0, y0, x1, y1) = load_icon(badge["icon"])
                 height = ICON_HEIGHT
             else:
@@ -137,8 +160,14 @@ def build_badge(badge, faces, icons_dir):
             icon_width = (x1 - x0) * scale + ICON_GAP
             tx = x + PADDING - x0 * scale
             ty = (HEIGHT - height) / 2 - y0 * scale
-            icon_svg = (f'  <path data-panel="{index}" fill="{text_color}" '
-                        f'transform="translate({fmt(tx)} {fmt(ty)}) scale({scale:.5f})" d="{d}"/>')
+            transform = f"translate({fmt(tx)} {fmt(ty)}) scale({scale:.5f})"
+            if badge.get("icon") and original_colors:
+                # no data-panel: /r/ recolouring must not paint over the logo
+                icon_svg = f'  <g transform="{transform}">' + "".join(
+                    f'<path fill="{fill}" fill-rule="{rule}" d="{d}"/>' for d, fill, rule in shapes) + "</g>"
+            else:
+                icon_svg = (f'  <path data-panel="{index}" fill="{text_color}" '
+                            f'transform="{transform}" d="{d}"/>')
         width = icon_width + face.measure(text) + PADDING * 2
         baseline = HEIGHT / 2 + face.cap_height * FONT_SIZE / face.upem / 2
         color = badge["colors"][index]

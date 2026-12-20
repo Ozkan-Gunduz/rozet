@@ -870,6 +870,54 @@
         "iconPanel": 0
     },
     {
+        "file": "made-with-turkishc",
+        "name": "Made with TurkishC",
+        "lang": "en",
+        "display": [
+            "MADE WITH",
+            "TURKISHC"
+        ],
+        "labels": [
+            "made with",
+            "TurkishC"
+        ],
+        "colors": [
+            "#B01414",
+            "#1F2937"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "icon": "turkishc",
+        "iconColors": "original",
+        "iconPanel": 1
+    },
+    {
+        "file": "turkishc-ile-yapildi",
+        "name": "TurkishC ile yapıldı",
+        "lang": "tr",
+        "display": [
+            "TURKISHC İLE",
+            "YAPILDI"
+        ],
+        "labels": [
+            "TurkishC ile",
+            "yapıldı"
+        ],
+        "colors": [
+            "#1F2937",
+            "#B01414"
+        ],
+        "textColors": [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        "icon": "turkishc",
+        "iconColors": "original",
+        "iconPanel": 0
+    },
+    {
         "file": "made-with-react",
         "name": "Made with React",
         "lang": "en",
