@@ -12,12 +12,27 @@ const SVG_HEADERS : Record<string, string> = {
     "X-Content-Type-Options": "nosniff",
 };
 
-export function setSvgHeaders(event : H3Event)
+function headersFor(maxAge ?: number) : Record<string, string>
 {
-    for (const [name, value] of Object.entries(SVG_HEADERS))
+    return maxAge === undefined
+        ? SVG_HEADERS
+        : { ...SVG_HEADERS, "Cache-Control": `public, max-age=${maxAge}` };
+}
+
+/** Badge headers; `maxAge` (seconds) for badges whose content changes, otherwise cached for a year. */
+export function setSvgHeaders(event : H3Event, maxAge ?: number)
+{
+    for (const [name, value] of Object.entries(headersFor(maxAge)))
     {
         setHeader(event, name, value);
     }
+}
+
+/** A rendered badge that may only be cached for `maxAge` seconds (dynamic badges). */
+export interface ExpiringSvg
+{
+    svg : string;
+    maxAge : number;
 }
 
 interface EdgeCache
@@ -37,7 +52,7 @@ function edgeCache() : EdgeCache | undefined
  * gives the same SVG, so the worker renders each badge once per location
  * instead of on every README view.
  */
-export async function cachedSvg(event : H3Event, render : () => Promise<string>) : Promise<string>
+export async function cachedSvg(event : H3Event, render : () => Promise<string | ExpiringSvg>) : Promise<string>
 {
     const cache = event.method === "GET" ? edgeCache() : undefined;
     const key = getRequestURL(event).toString();
@@ -47,17 +62,21 @@ export async function cachedSvg(event : H3Event, render : () => Promise<string>)
         const hit = await cache.match(key).catch(() => undefined);
         if (hit)
         {
-            setSvgHeaders(event);
+            for (const [name, value] of Object.entries(headersFor()))
+            {
+                setHeader(event, name, name === "Cache-Control" ? (hit.headers.get(name) ?? value) : value);
+            }
             return hit.text();
         }
     }
 
-    const svg = await render();
-    setSvgHeaders(event);
+    const rendered = await render();
+    const { svg, maxAge } = typeof rendered === "string" ? { svg: rendered, maxAge: undefined } : rendered;
+    setSvgHeaders(event, maxAge);
 
     if (cache)
     {
-        const stored = cache.put(key, new Response(svg, { headers: SVG_HEADERS })).catch(() => undefined);
+        const stored = cache.put(key, new Response(svg, { headers: headersFor(maxAge) })).catch(() => undefined);
         const waitUntil = (event as { waitUntil?: (promise : Promise<unknown>) => void }).waitUntil;
         if (waitUntil)
         {

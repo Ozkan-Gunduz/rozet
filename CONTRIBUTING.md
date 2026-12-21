@@ -51,3 +51,13 @@ python3 scripts/build-font-outlines.py --roboto "Roboto[wdth,wght].ttf" --montse
 3. Ne değiştiğini ve nedenini anlatan bir pull request aç.
 
 Lütfen [davranış kurallarına](CODE_OF_CONDUCT.md) uy.
+
+## Dinamik rozetler ve GitHub token'ı
+
+`/d/ci/...` rozetleri GitHub API'yi kullanır. Token olmadan GitHub IP başına saatte 60 istek tanır; Cloudflare'in paylaşılan IP'lerinde bu hemen dolar. Canlıda Worker'a `GITHUB_TOKEN` adında bir secret eklenir (hiçbir izni olmayan, yalnızca herkese açık verileri okuyan bir fine-grained token yeterli):
+
+```bash
+npx wrangler secret put GITHUB_TOKEN
+```
+
+Yerelde `GITHUB_TOKEN` ortam değişkeni kullanılır; yoksa rozetler yine çalışır, yalnızca sınır düşüktür. Maven Central için token gerekmez.

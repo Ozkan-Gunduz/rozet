@@ -64,6 +64,17 @@ URL'deki her parça bir panel, `_` boşluk demek:
 
 Boş bırakılan değer varsayılanı kullanır. Tüm seçenekler [API sayfasında](https://rozet.dev/api).
 
+### Dinamik rozetler
+
+Değeri canlı gelen rozetler; 10 dakikada bir yenilenir:
+
+```markdown
+![Maven Central](https://rozet.dev/d/maven/org.springframework.boot/spring-boot)
+![CI](https://rozet.dev/d/ci/Ozkan-Gunduz/rozet?workflow=ci.yml)
+```
+
+`workflow` ve `branch` isteğe bağlı; `label` sol paneldeki yazıyı değiştirir. Kısa URL parametrelerinin hepsi burada da çalışır.
+
 ### Geliştirme
 
 ```bash
@@ -107,6 +118,17 @@ Each path segment is a panel, `_` is a space:
 | `lang` | Casing rules: `tr` (default) or `en` | `lang=en` |
 
 An empty value keeps the default. Every option is on the [API page](https://rozet.dev/en/api).
+
+### Dynamic badges
+
+Badges with live values, refreshed every 10 minutes:
+
+```markdown
+![Maven Central](https://rozet.dev/d/maven/org.springframework.boot/spring-boot?lang=en)
+![CI](https://rozet.dev/d/ci/Ozkan-Gunduz/rozet?workflow=ci.yml&lang=en)
+```
+
+`workflow` and `branch` are optional; `label` renames the left panel. Every short URL parameter works here too.
 
 ### Development
 

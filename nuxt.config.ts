@@ -59,6 +59,14 @@ export default defineNuxtConfig(
                     headers: { crossOriginResourcePolicy: "cross-origin" },
                 },
             },
+            // dynamic badges (Maven Central, GitHub Actions); GitHub's image
+            // proxy fetches them from a few IPs, so no per-IP limit here
+            ["/d/**"]: {
+                security: {
+                    rateLimiter: false,
+                    headers: { crossOriginResourcePolicy: "cross-origin" },
+                },
+            },
             ["/badges/**"]: {
                 security: {
                     rateLimiter: false,
@@ -288,6 +296,7 @@ export default defineNuxtConfig(
                 "/api/",
                 "/b/",
                 "/r/",
+                "/d/",
             ],
             debug: process.env.NODE_ENV === "development",
         },
