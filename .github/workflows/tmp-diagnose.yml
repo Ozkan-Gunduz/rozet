@@ -1,0 +1,27 @@
+name: tmp-diagnose
+on:
+  push:
+    branches: [gecici-secret-testi]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - env:
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          echo "GITHUB_TOKEN=sahte-deger" > .dev.vars
+          npx wrangler dev --port 8787 > /tmp/w.log 2>&1 &
+          for i in $(seq 60); do curl -s -o /dev/null http://localhost:8787/badges/infinite-fun.svg && break; sleep 1; done
+          echo "RESULT $(curl -s "http://localhost:8787/d/ci/Ozkan-Gunduz/rozet" | grep -oE 'data-source-error="[^"]*"|<title>[^<]*' | tr '\n' ' ')"
+          grep "GITHUB_TOKEN" /tmp/w.log | sed 's/^/RESULT binding /'
