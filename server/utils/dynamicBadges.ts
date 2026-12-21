@@ -18,6 +18,8 @@ export interface DynamicValue
     value : string;
     color : string;
     ok : boolean;
+    /** Why there is no real data, e.g. "github-403"; written to the SVG as data-source-error. */
+    reason ?: string;
 }
 
 const TIMEOUT_MS = 5000;
@@ -71,6 +73,35 @@ export function isBranch(branch : string) : boolean
     return GITHUB_BRANCH.test(branch);
 }
 
+/**
+ * "Unknown" with its cause: logged, and kept as a short code such as
+ * "github-403" or "maven-TimeoutError". Never includes headers (token).
+ */
+function failed(lang : BadgeLang, source : string, cause : unknown) : DynamicValue
+{
+    const detail = cause instanceof Error ? `${cause.name}: ${cause.message}` : String(cause);
+    console.warn(`[dynamic badge] ${source}: ${detail}`);
+    const code = cause instanceof Error ? cause.name : String(cause);
+    return { ...unknownValue(lang), reason: `${source}-${code}`.replace(/[^A-Za-z0-9-]/g, "") };
+}
+
+/** A source that answered, but not with something usable. */
+class SourceError extends Error
+{
+    code : number | string;
+
+    constructor(code : number | string)
+    {
+        super(String(code));
+        this.code = code;
+    }
+}
+
+function causeOf(error : unknown) : unknown
+{
+    return error instanceof SourceError ? error.code : error;
+}
+
 async function getWithTimeout(fetcher : Fetcher, url : string, headers : Record<string, string>) : Promise<Response>
 {
     return fetcher(url, { headers, signal: AbortSignal.timeout(TIMEOUT_MS) });
@@ -78,34 +109,107 @@ async function getWithTimeout(fetcher : Fetcher, url : string, headers : Record<
 
 // ---- Maven Central ----
 
-/** Latest release from maven-metadata.xml on repo1.maven.org (no account or token needed). */
+const PRE_RELEASE = /^\d*(?:alpha|beta|milestone|snapshot|preview|pre|canary|nightly|eap|dev|ea|rc|cr|a|b|m)\d*$/i;
+
+/** "6.2.0-M1", "2.0.0-rc.1" and "1.0b4" are not stable; "33.8.0-jre" and "5.6.Final" are. */
+export function isStableVersion(version : string) : boolean
+{
+    return !version.split(/[.\-_+]/).some(part => PRE_RELEASE.test(part));
+}
+
+function compareVersions(a : string, b : string) : number
+{
+    const [left, right] = [a, b].map(version => (version.match(/^\d+(?:\.\d+)*/)?.[0] ?? "0").split(".").map(Number));
+    for (let i = 0; i < Math.max(left!.length, right!.length); i++)
+    {
+        const difference = (left![i] ?? 0) - (right![i] ?? 0);
+        if (difference !== 0)
+        {
+            return difference;
+        }
+    }
+    return 0;
+}
+
+/**
+ * The newest stable version in a maven-metadata.xml: <release> when it is
+ * stable, otherwise the highest stable one listed. Projects that have only
+ * ever published pre-releases show the newest of those.
+ */
+function latestStable(xml : string) : string | undefined
+{
+    const release = xml.match(/<release>\s*([^<\s]{1,64})\s*<\/release>/)?.[1]
+        ?? xml.match(/<latest>\s*([^<\s]{1,64})\s*<\/latest>/)?.[1];
+    if (release && isStableVersion(release))
+    {
+        return release;
+    }
+    const stable = [...xml.matchAll(/<version>\s*([^<\s]{1,64})\s*<\/version>/g)]
+        .map(match => match[1]!)
+        // some old projects have dates as versions (20030203.000550), which would always win
+        .filter(version => /^\d{1,5}(?:\D|$)/.test(version) && isStableVersion(version));
+    return stable.length > 0
+        ? stable.reduce((best, version) => (compareVersions(version, best) >= 0 ? version : best))
+        : release;
+}
+
+type MavenLookup = { version : string } | "missing";
+
+// Same files, different hosts: the second is asked only when the first refuses or fails.
+// (search.maven.org is not used: its index lags months behind.)
+const MAVEN_REPOSITORIES = [
+    "https://repo1.maven.org/maven2",
+    "https://maven-central.storage-download.googleapis.com/maven2",
+];
+
+/** Latest release from the maven-metadata.xml of one repository. */
+async function lookUpMaven(fetcher : Fetcher, repository : string, group : string, artifact : string) : Promise<MavenLookup>
+{
+    const url = `${repository}/${group.replace(/\./g, "/")}/${artifact}/maven-metadata.xml`;
+    const response = await getWithTimeout(fetcher, url, { "User-Agent": "rozet.dev badges" });
+    if (response.status === 404)
+    {
+        return "missing";
+    }
+    if (!response.ok)
+    {
+        throw new SourceError(response.status);
+    }
+    const xml = await response.text();
+    const version = latestStable(xml);
+    if (!version)
+    {
+        throw new SourceError("noversion");
+    }
+    return { version };
+}
+
+/** Latest version on Maven Central (no account or token needed). */
 export async function mavenCentralVersion(fetcher : Fetcher, group : string, artifact : string, lang : BadgeLang) : Promise<DynamicValue>
 {
     if (!isMavenCoordinate(group, artifact))
     {
         return unknownValue(lang, "notFound");
     }
-    const url = `https://repo1.maven.org/maven2/${group.replace(/\./g, "/")}/${artifact}/maven-metadata.xml`;
-    try
+    let firstFailure : DynamicValue | undefined;
+    for (const repository of MAVEN_REPOSITORIES)
     {
-        const response = await getWithTimeout(fetcher, url, { "User-Agent": "rozet.dev badges" });
-        if (response.status === 404)
+        try
         {
-            return unknownValue(lang, "notFound");
+            const found = await lookUpMaven(fetcher, repository, group, artifact);
+            return found === "missing"
+                ? unknownValue(lang, "notFound")
+                : { value: `v${found.version}`, color: COLORS.maven, ok: true };
         }
-        if (!response.ok)
+        catch (error)
         {
-            return unknownValue(lang);
+            const failure = failed(lang, "maven", causeOf(error));
+            firstFailure = firstFailure
+                ? { ...firstFailure, reason: `${firstFailure.reason}-${failure.reason}` }
+                : failure;
         }
-        const xml = await response.text();
-        const version = xml.match(/<release>\s*([^<\s]{1,64})\s*<\/release>/)?.[1]
-            ?? xml.match(/<latest>\s*([^<\s]{1,64})\s*<\/latest>/)?.[1];
-        return version ? { value: `v${version}`, color: COLORS.maven, ok: true } : unknownValue(lang);
     }
-    catch
-    {
-        return unknownValue(lang);
-    }
+    return firstFailure!;
 }
 
 // ---- GitHub Actions ----
@@ -143,7 +247,7 @@ async function defaultBranch(fetcher : Fetcher, owner : string, repo : string, t
     }
     if (!response.ok)
     {
-        return null;
+        throw new SourceError(response.status);
     }
     const data = await response.json() as { default_branch?: unknown };
     if (typeof data.default_branch !== "string" || !isBranch(data.default_branch))
@@ -191,7 +295,7 @@ export async function githubActionsStatus(
         }
         const base = `https://api.github.com/repos/${owner}/${repo}/actions`;
         const path = workflow ? `${base}/workflows/${encodeURIComponent(workflow)}/runs` : `${base}/runs`;
-        const url = `${path}?branch=${encodeURIComponent(branch)}&exclude_pull_requests=true&per_page=1`;
+        const url = `${path}?branch=${encodeURIComponent(branch)}&exclude_pull_requests=true&per_page=10`;
         const response = await getWithTimeout(fetcher, url, githubHeaders(token));
         if (response.status === 404)
         {
@@ -199,10 +303,11 @@ export async function githubActionsStatus(
         }
         if (!response.ok)
         {
-            return unknownValue(lang);
+            throw new SourceError(response.status);
         }
         const data = await response.json() as { workflow_runs?: WorkflowRun[] };
-        const run = data.workflow_runs?.[0];
+        // skipped runs (e.g. a workflow whose conditions did not match) say nothing about the build
+        const run = data.workflow_runs?.find(({ conclusion }) => conclusion !== "skipped" && conclusion !== "neutral");
         if (!run)
         {
             return unknownValue(lang);
@@ -225,8 +330,8 @@ export async function githubActionsStatus(
                 return unknownValue(lang);
         }
     }
-    catch
+    catch (error)
     {
-        return unknownValue(lang);
+        return failed(lang, token ? "github-token" : "github-notoken", causeOf(error));
     }
 }

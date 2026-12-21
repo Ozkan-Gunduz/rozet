@@ -99,7 +99,7 @@
     "dynamic_ci_title": "GitHub Actions status",
     "dynamic_ci_workflow": "one workflow file (e.g. ci.yml); without it, the latest run of any workflow in the repo.",
     "dynamic_label": "renames the left panel (e.g. label=build).",
-    "dynamic_maven_desc": "Put the groupId and artifactId after /d/maven/. The badge shows the latest release on Maven Central.",
+    "dynamic_maven_desc": "Put the groupId and artifactId after /d/maven/. The badge shows the latest stable version on Maven Central, skipping pre-releases such as M1, RC and beta.",
     "dynamic_maven_title": "Maven Central version",
     "dynamic_params": "Short URL parameters (c, t, i, lang, scale…) work here too; a panel you leave out of c keeps its status colour.",
     "dynamic_width_based_on_text_content": "Dynamic width based on text content, fixed 35px height",
