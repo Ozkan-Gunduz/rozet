@@ -109,6 +109,50 @@ async function getWithTimeout(fetcher : Fetcher, url : string, headers : Record<
 
 // ---- Maven Central ----
 
+const PRE_RELEASE = /^\d*(?:alpha|beta|milestone|snapshot|preview|pre|canary|nightly|eap|dev|ea|rc|cr|a|b|m)\d*$/i;
+
+/** "6.2.0-M1", "2.0.0-rc.1" and "1.0b4" are not stable; "33.8.0-jre" and "5.6.Final" are. */
+export function isStableVersion(version : string) : boolean
+{
+    return !version.split(/[.\-_+]/).some(part => PRE_RELEASE.test(part));
+}
+
+function compareVersions(a : string, b : string) : number
+{
+    const [left, right] = [a, b].map(version => (version.match(/^\d+(?:\.\d+)*/)?.[0] ?? "0").split(".").map(Number));
+    for (let i = 0; i < Math.max(left!.length, right!.length); i++)
+    {
+        const difference = (left![i] ?? 0) - (right![i] ?? 0);
+        if (difference !== 0)
+        {
+            return difference;
+        }
+    }
+    return 0;
+}
+
+/**
+ * The newest stable version in a maven-metadata.xml: <release> when it is
+ * stable, otherwise the highest stable one listed. Projects that have only
+ * ever published pre-releases show the newest of those.
+ */
+function latestStable(xml : string) : string | undefined
+{
+    const release = xml.match(/<release>\s*([^<\s]{1,64})\s*<\/release>/)?.[1]
+        ?? xml.match(/<latest>\s*([^<\s]{1,64})\s*<\/latest>/)?.[1];
+    if (release && isStableVersion(release))
+    {
+        return release;
+    }
+    const stable = [...xml.matchAll(/<version>\s*([^<\s]{1,64})\s*<\/version>/g)]
+        .map(match => match[1]!)
+        // some old projects have dates as versions (20030203.000550), which would always win
+        .filter(version => /^\d{1,5}(?:\D|$)/.test(version) && isStableVersion(version));
+    return stable.length > 0
+        ? stable.reduce((best, version) => (compareVersions(version, best) >= 0 ? version : best))
+        : release;
+}
+
 type MavenLookup = { version : string } | "missing";
 
 // Same files, different hosts: the second is asked only when the first refuses or fails.
@@ -132,8 +176,7 @@ async function lookUpMaven(fetcher : Fetcher, repository : string, group : strin
         throw new SourceError(response.status);
     }
     const xml = await response.text();
-    const version = xml.match(/<release>\s*([^<\s]{1,64})\s*<\/release>/)?.[1]
-        ?? xml.match(/<latest>\s*([^<\s]{1,64})\s*<\/latest>/)?.[1];
+    const version = latestStable(xml);
     if (!version)
     {
         throw new SourceError("noversion");

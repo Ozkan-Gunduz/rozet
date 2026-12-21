@@ -99,7 +99,7 @@
     "dynamic_ci_title": "GitHub Actions durumu",
     "dynamic_ci_workflow": "tek bir iş akışı dosyası (ör. ci.yml); verilmezse repodaki tüm iş akışlarının en son çalışması.",
     "dynamic_label": "sol paneldeki yazıyı değiştirir (ör. label=build).",
-    "dynamic_maven_desc": "/d/maven/ sonrasına groupId ve artifactId yaz. Rozet, Maven Central'daki son sürümü gösterir.",
+    "dynamic_maven_desc": "/d/maven/ sonrasına groupId ve artifactId yaz. Rozet, Maven Central'daki son kararlı sürümü gösterir; M1, RC, beta gibi ön sürümleri atlar.",
     "dynamic_maven_title": "Maven Central sürümü",
     "dynamic_params": "Kısa URL parametreleri (c, t, i, lang, scale…) burada da çalışır; c ile verilmeyen panel kendi durum rengini korur.",
     "dynamic_width_based_on_text_content": "Genişlik metne göre değişir, yükseklik sabit 35px",
