@@ -57,7 +57,11 @@ export async function renderDynamicBadge(
         i: mergePanels([icon, ""], i),
     });
 
-    const svg = await respondWithBadge(event, params);
+    let svg = await respondWithBadge(event, params);
+    if (result.reason)
+    {
+        svg = svg.replace("<svg ", `<svg data-source-error="${result.reason}" `);
+    }
     return { svg, maxAge: result.ok ? MAX_AGE_OK : MAX_AGE_ERROR };
 }
 

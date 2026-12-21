@@ -76,6 +76,38 @@ describe("mavenCentralVersion", () =>
     });
 });
 
+describe("fallback and failure reasons", () =>
+{
+    it("asks the mirror when the repository refuses", async () =>
+    {
+        const { fetcher, calls } = fakeFetch({
+            "https://repo1.maven.org/": () => new Response("no", { status: 403 }),
+            "https://maven-central.storage-download.googleapis.com/": () =>
+                new Response("<metadata><versioning><release>2.0.0</release></versioning></metadata>"),
+        });
+        expect((await mavenCentralVersion(fetcher, "a.b", "c", "tr")).value).toBe("v2.0.0");
+        expect(calls.length).toBe(2);
+    });
+
+    it("keeps the status codes when nothing answers", async () =>
+    {
+        const down = fakeFetch({ "https://": () => new Response("no", { status: 429 }) });
+        expect((await mavenCentralVersion(down.fetcher, "a.b", "c", "tr")).reason).toBe("maven-429-maven-429");
+        const github = { owner: "acme", repo: "down", branch: "main", lang: "tr" as const };
+        expect((await githubActionsStatus(down.fetcher, github)).reason).toBe("github-notoken-429");
+        expect((await githubActionsStatus(down.fetcher, { ...github, token: "s3cret" })).reason).toBe("github-token-429");
+    });
+
+    it("ignores skipped runs", async () =>
+    {
+        const { fetcher } = fakeFetch({ "https://api.github.com/": json({ workflow_runs: [
+            { status: "completed", conclusion: "skipped" },
+            { status: "completed", conclusion: "success" },
+        ] }) });
+        expect((await githubActionsStatus(fetcher, { owner: "acme", repo: "skip", branch: "main", lang: "en" })).value).toBe("PASSING");
+    });
+});
+
 describe("githubActionsStatus", () =>
 {
     const runs = (status : string, conclusion : string | null) => json({ workflow_runs: [{ status, conclusion }] });
