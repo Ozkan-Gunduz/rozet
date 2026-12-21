@@ -24,6 +24,7 @@
                 <li><a href="#overview" @click.prevent="scrollTo('overview')" :class="{ active: activeSection === 'overview' }">{{ $t('overview') }}</a></li>
                 <li><a href="#quickstart" @click.prevent="scrollTo('quickstart')" :class="{ active: activeSection === 'quickstart' }">{{ $t('quick_start') }}</a></li>
                 <li><a href="#short-urls" @click.prevent="scrollTo('short-urls')" :class="{ active: activeSection === 'short-urls' }">{{ $t('short_urls') }}</a></li>
+                <li><a href="#dynamic-badges" @click.prevent="scrollTo('dynamic-badges')" :class="{ active: activeSection === 'dynamic-badges' }">{{ $t('dynamic_badges') }}</a></li>
               </ul>
             </div>
             <div class="nav-section">
@@ -92,6 +93,35 @@ https://rozet.dev/b/spring_boot/ile?i=spring&amp;lang=en</code></pre>
               <li>{{ $t('short_urls_long_params') }}</li>
             </ul>
             <p><img :src="exampleBadges.short" :alt="$t('example_alt_short')" /></p>
+          </section>
+
+          <!-- Dynamic badges -->
+          <section id="dynamic-badges" class="doc-section">
+            <h2>{{ $t('dynamic_badges') }}</h2>
+            <p>{{ $t('dynamic_badges_intro') }}</p>
+
+            <h3>{{ $t('dynamic_maven_title') }}</h3>
+            <div class="code-block">
+              <pre><code>https://rozet.dev/d/maven/org.springframework.boot/spring-boot</code></pre>
+            </div>
+            <p>{{ $t('dynamic_maven_desc') }}</p>
+
+            <h3>{{ $t('dynamic_ci_title') }}</h3>
+            <div class="code-block">
+              <pre><code>https://rozet.dev/d/ci/Ozkan-Gunduz/rozet
+https://rozet.dev/d/ci/Ozkan-Gunduz/rozet?workflow=ci.yml&amp;branch=master&amp;lang=en</code></pre>
+            </div>
+            <ul>
+              <li><code>workflow</code> {{ $t('dynamic_ci_workflow') }}</li>
+              <li><code>branch</code> {{ $t('dynamic_ci_branch') }}</li>
+              <li>{{ $t('dynamic_ci_states') }}</li>
+            </ul>
+
+            <ul>
+              <li><code>label</code> {{ $t('dynamic_label') }}</li>
+              <li>{{ $t('dynamic_params') }}</li>
+              <li>{{ $t('dynamic_cache') }}</li>
+            </ul>
           </section>
 
           <!-- Endpoint -->
@@ -888,7 +918,7 @@ function scrollTo(sectionId: string) {
 
 // Track active section on scroll
 const handleScroll = () => {
-  const sections = ['overview', 'quickstart', 'short-urls', 'endpoint', 'parameters', 'response', 'examples', 'styling', 'errors'];
+  const sections = ['overview', 'quickstart', 'short-urls', 'dynamic-badges', 'endpoint', 'parameters', 'response', 'examples', 'styling', 'errors'];
   
   for (const sectionId of sections) {
     const element = document.getElementById(sectionId);
