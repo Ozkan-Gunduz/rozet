@@ -607,7 +607,8 @@
 </template>
 
 <script setup lang="ts">
-import { downloadBadgePng, saveBlob } from '~/utils/badgePng';
+import { saveBlob, svgToPngBlob } from '~/utils/badgePng';
+import { badgeHasColors } from '#shared/utils/badgeColors';
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue';
 import TextStyler from '~/components/TextStyler.vue';
 import IconPicker from '~/components/IconPicker.vue';
@@ -1153,49 +1154,84 @@ const previewAlt = computed(() => [primaryLabel.value, secondaryLabel.value, pan
     .filter(label => label !== '')
     .join(' ') || 'badge');
 let previewTimer: ReturnType<typeof setTimeout> | undefined;
-let previewRequest = 0;
+let localPreviewTimer: ReturnType<typeof setTimeout> | undefined;
+let previewAbort: AbortController | undefined;
 
-/** Loads the server badge for the current settings and swaps it in once it has loaded (no flicker). */
+const SERVER_TIMEOUT_MS = 8000;
+
+/**
+ * The badge as the server draws it, for the current settings. Throws when the
+ * network fails or answers with something else (e.g. a proxy's old copy).
+ */
+async function fetchServerBadge(signal?: AbortSignal): Promise<string> {
+    const colors = [primaryBGColor.value, secondaryBGColor.value];
+    if (panels.value === 3) colors.push(tertiaryBGColor.value);
+
+    const timeout = AbortSignal.timeout(SERVER_TIMEOUT_MS);
+    const response = await fetch(serverBadgePath(), { signal: signal ? AbortSignal.any([signal, timeout]) : timeout });
+    if (!response.ok) throw new Error(String(response.status));
+    const svg = await response.text();
+    if (!badgeHasColors(svg, colors)) throw new Error('Not the requested badge');
+    return svg;
+}
+
+/**
+ * Swaps in the server badge for the current settings. The old one never stays
+ * on screen for long: if the server has not answered within 400 ms, the local
+ * preview, which always follows the settings, takes over until it does.
+ */
 function refreshServerPreview() {
     if (!import.meta.client) return;
     clearTimeout(previewTimer);
-    previewTimer = setTimeout(() => {
-        const src = serverBadgePath();
-        const request = ++previewRequest;
-        const image = new Image();
-        image.onload = () => {
-            if (request === previewRequest) serverPreview.value = src;
-        };
-        image.onerror = () => {
-            // e.g. offline: fall back to the local preview
-            if (request === previewRequest) serverPreview.value = null;
-        };
-        image.src = src;
+    previewAbort?.abort();
+    localPreviewTimer ??= setTimeout(showLocalPreview, 400);
+
+    previewTimer = setTimeout(async () => {
+        const abort = new AbortController();
+        previewAbort = abort;
+        try {
+            const svg = await fetchServerBadge(abort.signal);
+            if (abort.signal.aborted) return;
+            clearTimeout(localPreviewTimer);
+            localPreviewTimer = undefined;
+            serverPreview.value = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+        } catch {
+            if (!abort.signal.aborted) showLocalPreview();
+        }
     }, 200);
+}
+
+function showLocalPreview() {
+    clearTimeout(localPreviewTimer);
+    localPreviewTimer = undefined;
+    serverPreview.value = null;
 }
 
 watch(apiUrl, refreshServerPreview);
 onMounted(refreshServerPreview);
-onBeforeUnmount(() => clearTimeout(previewTimer));
+onBeforeUnmount(() => {
+    clearTimeout(previewTimer);
+    clearTimeout(localPreviewTimer);
+    previewAbort?.abort();
+});
+
+/** The server version draws its text as outlines; the local one is the fallback. */
+async function badgeSource(): Promise<string> {
+    try {
+        return await fetchServerBadge();
+    } catch {
+        return new XMLSerializer().serializeToString(svgRef.value!);
+    }
+}
 
 async function downloadSVG() {
     if (!svgRef.value) return;
-
-    // The server version draws its text as outlines, so it does not depend on web fonts.
-    let source: string;
-    try {
-        const response = await fetch(serverBadgePath());
-        if (!response.ok) throw new Error(String(response.status));
-        source = await response.text();
-    } catch {
-        source = new XMLSerializer().serializeToString(svgRef.value);
-    }
-    saveBlob(new Blob([source], { type: 'image/svg+xml;charset=utf-8' }), badgeFilename('.svg'));
+    saveBlob(new Blob([await badgeSource()], { type: 'image/svg+xml;charset=utf-8' }), badgeFilename('.svg'));
 }
 
 async function downloadPNG() {
     try {
-        await downloadBadgePng(serverBadgePath(), badgeFilename('.png'));
+        saveBlob(await svgToPngBlob(await badgeSource()), badgeFilename('.png'));
         toastMessage.value = t('toast_png_downloaded');
         toastType.value = 'success';
     } catch {
